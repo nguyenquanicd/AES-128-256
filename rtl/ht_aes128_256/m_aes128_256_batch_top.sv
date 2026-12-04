@@ -3,7 +3,7 @@
  * Author       : Nguyen Hung Quan (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-10-29
+ * Date         : 2026-12-03
  * Description  : Structural top-level wrapper for the AES batch engine.
  */
 `timescale 1ns/1ps
@@ -17,6 +17,26 @@ module m_aes128_256_batch_top #(
   // Parameter values: legal values are 1 through 128; default is 32.
   // Parameter unit: bit
   parameter logic [31:0] PARA_CTR_WIDTH = 32,
+  // Parameter Description: lane architecture, 0 = unrolled pipeline, 1 = iterative lane.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_ARCH = 0,
+  // Parameter Description: S-box implementation, 0 = 256-entry table, 1 = composite field.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_SBOX_IMPL = 0,
+  // Parameter Description: cipher direction built, 0 = both, 1 = encrypt only, 2 = decrypt only.
+  // Parameter values: 0, 1 or 2; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
+  // Parameter Description: stages or clocks per AES round, 0 = one, 1 = two.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_RND_SPLIT = 0,
+  // Parameter Description: key-expansion steps per clock, 0 = combinational whole schedule.
+  // Parameter values: 0 to 13; default is 0.
+  // Parameter unit: step
+  parameter logic [31:0] PARA_AES_KEY_EXP_ITER = 0,
   localparam logic [31:0] LPARA_AES_BLOCK_W = 128,
   localparam logic [31:0] LPARA_AES_BATCH_W = PARA_AES_LANE_NUM * LPARA_AES_BLOCK_W
 ) (
@@ -61,7 +81,12 @@ module m_aes128_256_batch_top #(
   // The top directly exposes the core's complete configuration, stream, error, and zeroize ports.
   m_aes128_256_batch_core #(
     .PARA_AES_LANE_NUM (PARA_AES_LANE_NUM),
-    .PARA_CTR_WIDTH    (PARA_CTR_WIDTH)
+    .PARA_CTR_WIDTH        (PARA_CTR_WIDTH),
+    .PARA_AES_ARCH         (PARA_AES_ARCH),
+    .PARA_AES_SBOX_IMPL    (PARA_AES_SBOX_IMPL),
+    .PARA_AES_DIR_MODE     (PARA_AES_DIR_MODE),
+    .PARA_AES_RND_SPLIT    (PARA_AES_RND_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (PARA_AES_KEY_EXP_ITER)
   ) u_aes128_256_batch_core (
     .i_clk_core              (i_clk_core),
     .i_rst_n_core            (i_rst_n_core),

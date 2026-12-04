@@ -117,7 +117,7 @@ module m_aesgcm_xing #(
 );
 
   // Internal signal declarations
-  logic [31:0] w_out_unread_unused;
+  logic        w_out_unread_unused;
   logic        w_sts_done_unused;
   logic        w_wrsp_done_unused;
 
@@ -277,7 +277,7 @@ module m_aesgcm_xing #(
     .i_burst_bytes (i_out_burst_bytes),
     .o_empty       (o_out_empty),
     .o_dma_cond    (o_out_dma_cond),
-    .o_unread      (w_out_unread_unused),
+    .o_unread_nz   (w_out_unread_unused),
     .o_beat_valid  (o_obeat_valid),
     .i_beat_ready  (i_obeat_ready),
     .o_beat_data   (o_obeat_data)

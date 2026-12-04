@@ -3,7 +3,7 @@
  * Author       : Nguyen Hung Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-11-25
+ * Date         : 2026-12-03
  * Description  : AES-GCM accelerator wrapper without AXI4 ports (APB, PIO and DMA only)
  *                (spec 4, 5.1, 6.2, 14.2): reset synchronizers, generated CSR u_csr, BUS-domain
  *                structure u_bus_dom, crossings u_xing and CORE-domain structure u_core_dom.
@@ -38,6 +38,33 @@ module m_aesgcm_acc_apb_top #(
   // Parameter values: 0 or 1; default is 0.
   // Parameter unit: none
   parameter logic [31:0] PARA_GHASH_PIPE = 0,
+  // Parameter Description: structure of the parallel GHASH multiplier; 0 schoolbook array,
+  // 1 Karatsuba.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_GHASH_MUL_IMPL = 0,
+  // Parameter Description: AES lane architecture; 0 unrolled pipeline (one block per clock),
+  // 1 iterative lane (one round hardware, 10 or 14 clocks per block).
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_ARCH = 0,
+  // Parameter Description: AES S-box implementation; 0 table, 1 composite field.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_SBOX_IMPL = 0,
+  // Parameter Description: AES cipher direction built; 0 both, 1 encrypt only (ECB and CBC
+  // decryption are rejected with the configuration error), 2 decrypt only.
+  // Parameter values: 0, 1 or 2; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
+  // Parameter Description: stages or clocks per AES round; 0 one, 1 two.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_RND_SPLIT = 0,
+  // Parameter Description: key-expansion steps per clock; 0 whole schedule in one clock.
+  // Parameter values: 0 to 13; default is 0.
+  // Parameter unit: step
+  parameter logic [31:0] PARA_AES_KEY_EXP_ITER = 0,
   // Parameter Description: context storage; 0 internal slots, 1 export through the CSR.
   // Parameter values: 0 or 1; default is 0.
   // Parameter unit: none
@@ -541,6 +568,7 @@ module m_aesgcm_acc_apb_top #(
   m_aesgcm_bus_dom #(
     .PARA_AES_LANE_NUM   (PARA_AES_LANE_NUM),
     .PARA_AES_GCM_EN     (PARA_AES_GCM_EN),
+    .PARA_AES_DIR_MODE   (PARA_AES_DIR_MODE),
     .PARA_GCM_REL_POLICY (PARA_GCM_REL_POLICY),
     .PARA_GHASH_ARCH     (PARA_GHASH_ARCH),
     .PARA_GCM_CTX_MODE   (PARA_GCM_CTX_MODE),
@@ -784,6 +812,12 @@ module m_aesgcm_acc_apb_top #(
     .PARA_GHASH_ARCH    (PARA_GHASH_ARCH),
     .PARA_GHASH_DIGIT_W (PARA_GHASH_DIGIT_W),
     .PARA_GHASH_PIPE    (PARA_GHASH_PIPE),
+    .PARA_GHASH_MUL_IMPL (PARA_GHASH_MUL_IMPL),
+    .PARA_AES_ARCH      (PARA_AES_ARCH),
+    .PARA_AES_SBOX_IMPL (PARA_AES_SBOX_IMPL),
+    .PARA_AES_DIR_MODE  (PARA_AES_DIR_MODE),
+    .PARA_AES_RND_SPLIT (PARA_AES_RND_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (PARA_AES_KEY_EXP_ITER),
     .PARA_GCM_CTX_MODE  (PARA_GCM_CTX_MODE),
     .PARA_GCM_CTX_NUM   (PARA_GCM_CTX_NUM),
     .PARA_KEY_SIDE_EN   (PARA_KEY_SIDE_EN)

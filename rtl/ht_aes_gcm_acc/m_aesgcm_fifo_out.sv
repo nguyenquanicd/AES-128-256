@@ -8,8 +8,14 @@
  *                library FIFO of PARA_FIFO_DEPTH entries written by the CORE domain, and the
  *                bus-side unpacker m_aesgcm_unpack on its show-ahead read side. The FIFO software
  *                reset (flush) is in the CORE domain, the write domain of this FIFO.
- *                Structural module.
- * Decisions    : DEC-016, DEC-018, DEC-024 (spec section 20).
+ *                With more than one lane an entry can hold fewer blocks than a full entry (early
+ *                entry of the idle flush, DEC-026), and the unpacker sees only the head entry. A
+ *                second, narrow library FIFO of the same depth (the block-count FIFO, DEC-047)
+ *                carries the number of blocks of every entry written, in the same clock as the
+ *                entry, through the same kind of crossing and with the same software reset; the
+ *                unpacker adds the counts it reads and so knows exactly how many blocks the FIFO
+ *                holds. Structural module.
+ * Decisions    : DEC-016, DEC-018, DEC-024, DEC-047 (spec section 20).
  */
 `timescale 1ns/1ps
 
@@ -29,6 +35,8 @@ module m_aesgcm_fifo_out #(
   localparam logic [31:0] LPARA_BLK_W = 128,
   localparam logic [31:0] LPARA_ENT_W = PARA_LANE_NUM * LPARA_BLK_W + PARA_LANE_NUM + 1,
   localparam logic [31:0] LPARA_THR_W = $clog2(PARA_FIFO_DEPTH) + 1,
+  // Width of the block count of one entry (1 to 4 blocks).
+  localparam logic [31:0] LPARA_CNT_W = 3,
   // Synchronizer cell type of the asynchronous library FIFO (two flops).
   localparam logic [31:0] LPARA_CELL_TYPE = 2
 ) (
@@ -57,7 +65,7 @@ module m_aesgcm_fifo_out #(
   input  wire  [8:0]             i_burst_bytes,
   output logic                   o_empty,
   output logic                   o_dma_cond,
-  output logic [31:0]            o_unread,
+  output logic                   o_unread_nz,
 
   // BUS-side beat stream
   output logic                   o_beat_valid,
@@ -73,6 +81,15 @@ module m_aesgcm_fifo_out #(
   logic                   w_full_thr_unused;
   logic                   w_overflow_unused;
   logic                   w_underflow_unused;
+  logic                   w_data_full;
+  logic                   w_data_busy;
+  logic                   w_cnt_full_thr;
+  logic                   w_cnt_busy;
+  logic                   w_cnt_empty;
+  logic                   w_cnt_rd_en;
+  logic [LPARA_CNT_W-1:0] w_cnt_rd_data;
+  logic [LPARA_CNT_W-1:0] w_cnt_wr_data;
+  logic                   w_cnt_wr_en;
 
   if (PARA_CLK_ASYNC == 1) begin : gen_async
     // Asynchronous clocks: Gray-pointer FIFO of the library.
@@ -87,11 +104,11 @@ module m_aesgcm_fifo_out #(
       .i_wr_en       (i_wr_en),
       .i_wr_data     (i_wr_data),
       .i_full_thr    ({LPARA_THR_W{1'b0}}),
-      .o_full        (o_full),
+      .o_full        (w_data_full),
       .o_full_thr    (w_full_thr_unused),
       .o_overflow    (w_overflow_unused),
       .i_rst_n_sw    (~i_flush_core),
-      .o_sw_rst_busy (o_flush_busy),
+      .o_sw_rst_busy (w_data_busy),
       .i_clk_rd      (i_clk_bus),
       .i_rst_n_rd    (i_rst_n_bus),
       .i_rd_en       (w_rd_en),
@@ -114,11 +131,11 @@ module m_aesgcm_fifo_out #(
       .i_wr_en       (i_wr_en),
       .i_wr_data     (i_wr_data),
       .i_full_thr    ({LPARA_THR_W{1'b0}}),
-      .o_full        (o_full),
+      .o_full        (w_data_full),
       .o_full_thr    (w_full_thr_unused),
       .o_overflow    (w_overflow_unused),
       .i_rst_n_sw    (~i_flush_core),
-      .o_sw_rst_busy (o_flush_busy),
+      .o_sw_rst_busy (w_data_busy),
       .i_clk_rd      (i_clk_bus),
       .i_rst_n_rd    (i_rst_n_bus),
       .i_rd_en       (w_rd_en),
@@ -128,6 +145,88 @@ module m_aesgcm_fifo_out #(
       .o_empty_thr   (w_empty_thr_flag),
       .o_underflow   (w_underflow_unused)
     );
+  end
+
+  // Block count of the entry written in this clock: the prefix mask holds the valid blocks in its
+  // low bits, so the count is the index of the highest set bit plus one.
+  always_comb begin : p_com_cnt_wr
+    w_cnt_wr_data = '0;
+    for (int idx = 0; idx < PARA_LANE_NUM; idx++) begin
+      if (i_wr_data[PARA_LANE_NUM*LPARA_BLK_W + idx])
+        w_cnt_wr_data = LPARA_CNT_W'(idx + 1);
+    end
+  end
+
+  if (PARA_LANE_NUM > 1) begin : gen_cnt
+    // Block-count FIFO (DEC-047): written together with the entry, read by the unpacker.
+    // Write only when the data FIFO accepts the entry, so that both FIFOs hold the same entries.
+    assign w_cnt_wr_en = i_wr_en & ~o_full;
+    if (PARA_CLK_ASYNC == 1) begin : gen_async_cnt
+      m_vlsit_afifo_top #(
+        .PARA_AFIFO_DEPTH         (PARA_FIFO_DEPTH),
+        .PARA_AFIFO_DATA_W        (LPARA_CNT_W),
+        .PARA_AFIFO_CELL_TYPE     (LPARA_CELL_TYPE),
+        .PARA_AFIFO_MEM_USE_MACRO (32'd0)
+      ) u_afifo_cnt (
+        .i_clk_wr      (i_clk_core),
+        .i_rst_n_wr    (i_rst_n_core),
+        .i_wr_en       (w_cnt_wr_en),
+        .i_wr_data     (w_cnt_wr_data),
+        .i_full_thr    (LPARA_THR_W'(PARA_FIFO_DEPTH - 32'd2)),
+        .o_full        (),
+        .o_full_thr    (w_cnt_full_thr),
+        .o_overflow    (),
+        .i_rst_n_sw    (~i_flush_core),
+        .o_sw_rst_busy (w_cnt_busy),
+        .i_clk_rd      (i_clk_bus),
+        .i_rst_n_rd    (i_rst_n_bus),
+        .i_rd_en       (w_cnt_rd_en),
+        .i_empty_thr   ({LPARA_THR_W{1'b0}}),
+        .o_rd_data     (w_cnt_rd_data),
+        .o_empty       (w_cnt_empty),
+        .o_empty_thr   (),
+        .o_underflow   ()
+      );
+    end else begin : gen_sync_cnt
+      m_vlsit_sfifo_top #(
+        .PARA_SFIFO_DEPTH         (PARA_FIFO_DEPTH),
+        .PARA_SFIFO_DATA_W        (LPARA_CNT_W),
+        .PARA_SFIFO_PTR_RETIME    (32'd0),
+        .PARA_SFIFO_MEM_USE_MACRO (32'd0)
+      ) u_sfifo_cnt (
+        .i_clk_wr      (i_clk_core),
+        .i_rst_n_wr    (i_rst_n_core),
+        .i_wr_en       (w_cnt_wr_en),
+        .i_wr_data     (w_cnt_wr_data),
+        .i_full_thr    (LPARA_THR_W'(PARA_FIFO_DEPTH - 32'd2)),
+        .o_full        (),
+        .o_full_thr    (w_cnt_full_thr),
+        .o_overflow    (),
+        .i_rst_n_sw    (~i_flush_core),
+        .o_sw_rst_busy (w_cnt_busy),
+        .i_clk_rd      (i_clk_bus),
+        .i_rst_n_rd    (i_rst_n_bus),
+        .i_rd_en       (w_cnt_rd_en),
+        .i_empty_thr   ({LPARA_THR_W{1'b0}}),
+        .o_rd_data     (w_cnt_rd_data),
+        .o_empty       (w_cnt_empty),
+        .o_empty_thr   (),
+        .o_underflow   ()
+      );
+    end
+    // The writer stops when either FIFO is full; the count FIFO stops it two entries early, so
+    // the entries of the clocks in flight always fit.
+    assign o_full       = w_data_full | w_cnt_full_thr;
+    assign o_flush_busy = w_data_busy | w_cnt_busy;
+  end else begin : gen_nocnt
+    // One block per entry: every entry is full and the occupancy is the block count.
+    assign w_cnt_wr_en    = 1'b0;
+    assign w_cnt_full_thr = 1'b0;
+    assign w_cnt_busy     = 1'b0;
+    assign w_cnt_empty    = 1'b1;
+    assign w_cnt_rd_data  = '0;
+    assign o_full         = w_data_full;
+    assign o_flush_busy   = w_data_busy;
   end
 
   // Bus-side unpacker: entries to beats.
@@ -152,8 +251,11 @@ module m_aesgcm_fifo_out #(
     .o_beat_valid     (o_beat_valid),
     .i_beat_ready     (i_beat_ready),
     .o_beat_data      (o_beat_data),
+    .i_cnt_valid      (~w_cnt_empty),
+    .i_cnt_data       (w_cnt_rd_data),
+    .o_cnt_rd_en      (w_cnt_rd_en),
     .o_dma_cond       (o_dma_cond),
-    .o_unread         (o_unread)
+    .o_unread_nz      (o_unread_nz)
   );
 
 endmodule

@@ -38,7 +38,7 @@ Date: 2026-11-28. Design: RTL of branch feature/aes-gcm-acc (HEAD c22ff1d), test
 | # | Plan row | Fault run(s) | Testcase | Build | Named checker | Observed | Verdict | Date |
 |---|---|---|---|---|---|---|---|---|
 | 1 | TC-01 | F1 | TC-01 | full | POL-01 / POL-02 (POL-03 needs probes), TC01-C2 | TC01-C2 FAIL @4811927 | **DETECTED** | 2026-11-28 |
-| 2 | TC-01 (alt.) | F2 | TC-01 | full | TC01-C9 (no PROTO_ERR) | TC01-C9 PASS (all TC and FT also pass) | **NOT DETECTED** | 2026-11-28 |
+| 2 | TC-01 (alt.) | F2 | TC-01 | full | TC01-C9 (no PROTO_ERR) | first run: TC01-C9 PASS (all TC and FT also pass); after the testbench fix of 2026-12-03 (pass 1 before key_new): TC01-C9 FAIL @95691927 | **DETECTED after testbench fix (2026-12-03)** | 2026-11-28 / 2026-12-03 |
 | 3 | TC-02 | F3 | TC-02 | full | TC02-C2, TC02-C3 | TC02-C2 FAIL, TC02-C3 FAIL | **DETECTED** | 2026-11-28 |
 | 4 | TC-03 | F4 | TC-03 | full | TC03-C2, POL-04 | TC03-C2 FAIL | **DETECTED** | 2026-11-28 |
 | 5 | TC-04 | F5 | TC-04 | full | TC04-C5 | TC04-C5 FAIL | **DETECTED** | 2026-11-28 |
@@ -895,11 +895,21 @@ Analysis: The PERF-001 bound used by the testbench adds 2 X_c, the measured data
 
 ## NOT DETECTED / INVALID / demonstration cases
 
-- Row 2 (TC-01 alt., fault 2): NOT DETECTED, testbench gap (pass 1 -> key_new -> pass 2 is never run; the C9 sequence
-  follows a pass 2 that has already consumed the verified context).
-- Row 20 (TC-13, fault 21): NOT DETECTED as defined (CORE key store without reset); the key_new latch of the BUS domain
+- Row 2 (TC-01 alt., fault 2): NOT DETECTED on 2026-11-28 (testbench gap: pass 1 -> key_new -> pass 2 was never run; the C9
+  sequence followed a pass 2 that had already consumed the verified context). Fixed on 2026-12-03: `tc01` now runs a
+  good pass 1 before key_new. Clean RTL: TC01-C9 PASS (both checks). Fault 2 mutant (key_new term removed from the
+  `reg_vc_valid` clear in `m_aesgcm_seq`): TC01-C9 FAIL @95691927, TC-01 FAIL. Rows 20 and 24 remain as listed.
+- Row 20 (TC-13, fault 21): NOT DETECTED on 2026-11-28 (CORE key store without reset); the key_new latch of the BUS domain
   decides the start legality, so the omission is invisible through the registers. Fault 22 (latch retained too) is detected by TC13-C3.
-- Row 24 (TC-15, fault 27): NOT DETECTED, the PERF-001 bound has about 128 core clocks of slack at 280 bytes (detected from 128 clocks upward).
+  Fixed on 2026-12-03: check TC13-C7 reads the CORE key store through the probes (`reg_ld`, `reg_key`) after the reset;
+  fault 21 mutant: TC13-C7 FAIL, the other TC-13 checks PASS; clean RTL: PASS (probe-bound build).
+- Row 24 (TC-15, fault 27): NOT DETECTED on 2026-11-28 (the start-to-DONE bound has about 128 core clocks of slack at 280 bytes).
+  Fixed on 2026-12-04 (bug_ledger.md, TB-004): new check TC15-C4 bounds the tail from the last input beat to `o_int` by the
+  one-block formula plus 3 X_c. Clean RTL: PASS; fault 27 mutant (64 idle core clocks before the length block): TC15-C4 FAIL
+  @9811927, C1..C3 PASS. Applied to the unrolled AES lane only (`PARA_AES_ARCH` = 0): on the iterative lane the compute
+  backlog behind the last input beat is longer than one block, so only C1/C2 apply there. Measured on the iterative lane
+  (CFG-800 options): mutant TC-15 PASS (latency 2.59 / 4.26 µs against the bound 4.25 / 7.33 µs; clean 2.09 / 3.43 µs): the
+  delay is inside the budget of spec 13.2, so it needs a tighter requirement, not a testbench change.
 - INVALID attempts (all resolved by a refined fault): fault 9 (hang, row 9), fault 16 (does not manifest, row 15), fault 24 (hang, row 22).
 - Demonstrations of the known-bad type were not used (the two listed demonstrations in `fault_plan.md` are independent of this campaign and were not run).
 

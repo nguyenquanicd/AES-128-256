@@ -11,7 +11,7 @@
 
 ## 1. Coverage intent (R-047)
 
-The designer decided: **functional / requirement coverage only, no code coverage** (code coverage status `not_requested`). Targets:
+The designer first decided: **functional / requirement coverage only, no code coverage** (code coverage status `not_requested`). On 2026-12-03 the designer asked for a code coverage of at least 70 %; it was measured with Verilator (README, section Code coverage) and reached it. Targets:
 
 - 100 % of the section 15.2 rows that apply to the built configurations are mapped to an executable testcase with checks (section 4 below).
 - Every applicable assertion is exercised at least once over a full run (`+TEST=ALL`); the run fails when an assertion fails or, in a full run, when an applicable assertion was never exercised (R-025).

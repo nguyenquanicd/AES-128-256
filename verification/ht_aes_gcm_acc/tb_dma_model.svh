@@ -59,6 +59,7 @@ task automatic dma_in_channel(input int via, input int bcode, input int total_be
         for (int j = 0; j < 4; j++) word[8 * j +: 8] = tx_b[(sent + i) * 4 + j];
         apb_wr(A_PIO_DIN, word);
         tb_in_beats_sent++;
+        t_last_in = $time;
       end
     end
     sent += n;

@@ -3,20 +3,46 @@
  * Author       : Nguyen Hung Quan (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-10-29
- * Description  : One combinational forward or inverse AES round.
+ * Date         : 2026-12-03
+ * Description  : One combinational AES round, forward or inverse cipher, in two parts so that a
+ *                round can be cut into two pipeline stages.
+ *                Part A (substitution): forward SubBytes then ShiftRows, inverse InvShiftRows
+ *                then InvSubBytes (all byte permutations are wiring).
+ *                Part B (mixing and key): forward MixColumns then AddRoundKey, inverse AddRoundKey
+ *                then InvMixColumns; the final round has no MixColumns.
+ *                InvMixColumns is built from the forward MixColumns datapath with a small
+ *                pre-step (Daemen and Rijmen, "The Design of Rijndael", 4.1.3):
+ *                u = 4 (a0 + a2), v = 4 (a1 + a3), (a0 + u, a1 + v, a2 + u, a3 + v), so one mixer
+ *                serves both directions.
+ *                PARA_AES_ROUND_PART: 0 = part A then part B in one clock, 1 = part A only,
+ *                2 = part B only.
+ *                A round that is cut into two parts with the composite-field S-box and both cipher
+ *                directions is cut after the GF inversion (DEC-052, item X1): part A returns the
+ *                inversion result of every byte (128 bits), part B starts with the output map and
+ *                the row permutation. The register between the parts then holds that result.
  */
 `timescale 1ns/1ps
 
 module m_aes128_256_aes_round #(
-  // Parameter Description: zero-based AES round stage index inside the shared pipeline.
-  // Parameter values: legal values are 0 through 13; default is 0.
-  // Parameter unit: count
-  parameter logic [31:0] PARA_AES_ROUND_IDX = 0,
+  // Parameter Description: part of the round that this instance builds.
+  // Parameter values: 0 = whole round, 1 = substitution part, 2 = mixing and key part; default 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_ROUND_PART = 0,
+  // Parameter Description: S-box implementation, 0 = table, 1 = composite field.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_SBOX_IMPL = 0,
+  // Parameter Description: cipher direction built, 0 = both selected by i_decipher,
+  // 1 = encrypt only, 2 = decrypt only.
+  // Parameter values: 0, 1 or 2; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
+  // The cut moves into the S-box when the two parts are separate, the S-box is the composite
+  // field one and both directions are built.
+  localparam logic [31:0] LPARA_AES_CUT_INV =
+    ((PARA_AES_ROUND_PART != 32'd0) && (PARA_AES_SBOX_IMPL == 32'd1) &&
+     (PARA_AES_DIR_MODE == 32'd0)) ? 32'd1 : 32'd0,
   localparam logic [31:0] LPARA_AES_BYTE_W = 8,
-  localparam logic [31:0] LPARA_AES_BLOCK_W = 128,
-  localparam logic [31:0] LPARA_AES128_LAST_ROUND_IDX = 9,
-  localparam logic [31:0] LPARA_AES256_LAST_ROUND_IDX = 13,
   localparam logic [31:0] LPARA_AES_BYTE_COUNT = 16
 ) (
   // AES state and round key
@@ -25,96 +51,26 @@ module m_aes128_256_aes_round #(
   output logic [127:0] o_state,
 
   // Round operation selection
-  input  wire          i_key_size,
+  input  wire          i_final,
   input  wire          i_decipher
 );
 
   // Internal signal declarations
-  logic         w_is_final_round;
-  logic [127:0] w_sub_state;
-  logic [127:0] w_shift_state;
-  logic [127:0] w_mix_state;
+  logic         w_dec;
+  logic [127:0] w_sub_in;
+  logic [127:0] w_sub_out;
+  logic [127:0] w_part_a;
+  logic [127:0] w_part_b_in;
+  logic [127:0] w_map_out;
   logic [127:0] w_key_state;
+  logic [127:0] w_mix_in;
+  logic [127:0] w_mix_out;
+  logic [127:0] w_core;
+  logic [127:0] w_part_b;
 
-  // AES S-box lookup: rows select the high nibble and columns select the low nibble.
-  function automatic logic [7:0] f_aes_sbox(input logic [7:0] i_value);
-    logic [127:0] w_row;
-    begin
-      w_row = '0;
-      case (i_value[7:4])
-        4'h0: w_row = 128'h637c777bf26b6fc53001672bfed7ab76;
-        4'h1: w_row = 128'hca82c97dfa5947f0add4a2af9ca472c0;
-        4'h2: w_row = 128'hb7fd9326363ff7cc34a5e5f171d83115;
-        4'h3: w_row = 128'h04c723c31896059a071280e2eb27b275;
-        4'h4: w_row = 128'h09832c1a1b6e5aa0523bd6b329e32f84;
-        4'h5: w_row = 128'h53d100ed20fcb15b6acbbe394a4c58cf;
-        4'h6: w_row = 128'hd0efaafb434d338545f9027f503c9fa8;
-        4'h7: w_row = 128'h51a3408f929d38f5bcb6da2110fff3d2;
-        4'h8: w_row = 128'hcd0c13ec5f974417c4a77e3d645d1973;
-        4'h9: w_row = 128'h60814fdc222a908846eeb814de5e0bdb;
-        4'ha: w_row = 128'he0323a0a4906245cc2d3ac629195e479;
-        4'hb: w_row = 128'he7c8376d8dd54ea96c56f4ea657aae08;
-        4'hc: w_row = 128'hba78252e1ca6b4c6e8dd741f4bbd8b8a;
-        4'hd: w_row = 128'h703eb5664803f60e613557b986c11d9e;
-        4'he: w_row = 128'he1f8981169d98e949b1e87e9ce5528df;
-        4'hf: w_row = 128'h8ca1890dbfe6426841992d0fb054bb16;
-        default: w_row = '0;
-      endcase
-      f_aes_sbox = w_row[{~i_value[3:0], 3'b111} -: LPARA_AES_BYTE_W];
-    end
-  endfunction
-
-  // Inverse AES S-box lookup for the inverse cipher rounds.
-  function automatic logic [7:0] f_aes_inv_sbox(input logic [7:0] i_value);
-    logic [127:0] w_row;
-    begin
-      w_row = '0;
-      case (i_value[7:4])
-        4'h0: w_row = 128'h52096ad53036a538bf40a39e81f3d7fb;
-        4'h1: w_row = 128'h7ce339829b2fff87348e4344c4dee9cb;
-        4'h2: w_row = 128'h547b9432a6c2233dee4c950b42fac34e;
-        4'h3: w_row = 128'h082ea16628d924b2765ba2496d8bd125;
-        4'h4: w_row = 128'h72f8f66486689816d4a45ccc5d65b692;
-        4'h5: w_row = 128'h6c704850fdedb9da5e154657a78d9d84;
-        4'h6: w_row = 128'h90d8ab008cbcd30af7e45805b8b34506;
-        4'h7: w_row = 128'hd02c1e8fca3f0f02c1afbd0301138a6b;
-        4'h8: w_row = 128'h3a9111414f67dcea97f2cfcef0b4e673;
-        4'h9: w_row = 128'h96ac7422e7ad3585e2f937e81c75df6e;
-        4'ha: w_row = 128'h47f11a711d29c5896fb7620eaa18be1b;
-        4'hb: w_row = 128'hfc563e4bc6d279209adbc0fe78cd5af4;
-        4'hc: w_row = 128'h1fdda8338807c731b11210592780ec5f;
-        4'hd: w_row = 128'h60517fa919b54a0d2de57a9f93c99cef;
-        4'he: w_row = 128'ha0e03b4dae2af5b0c8ebbb3c83539961;
-        4'hf: w_row = 128'h172b047eba77d626e169146355210c7d;
-        default: w_row = '0;
-      endcase
-      f_aes_inv_sbox = w_row[{~i_value[3:0], 3'b111} -: LPARA_AES_BYTE_W];
-    end
-  endfunction
-
-  // Substitute each state byte using the forward AES S-box.
-  function automatic logic [127:0] f_sub_bytes(input logic [127:0] i_value);
-    logic [127:0] w_result;
-    begin
-      w_result = '0;
-      for (int idx = 0; idx < LPARA_AES_BYTE_COUNT; idx++)
-        w_result[(LPARA_AES_BLOCK_W - LPARA_AES_BYTE_W - (idx * LPARA_AES_BYTE_W)) +: LPARA_AES_BYTE_W] =
-          f_aes_sbox(i_value[(LPARA_AES_BLOCK_W - LPARA_AES_BYTE_W - (idx * LPARA_AES_BYTE_W)) +: LPARA_AES_BYTE_W]);
-      f_sub_bytes = w_result;
-    end
-  endfunction
-
-  // Substitute each state byte using the inverse AES S-box.
-  function automatic logic [127:0] f_inv_sub_bytes(input logic [127:0] i_value);
-    logic [127:0] w_result;
-    begin
-      w_result = '0;
-      for (int idx = 0; idx < LPARA_AES_BYTE_COUNT; idx++)
-        w_result[(LPARA_AES_BLOCK_W - LPARA_AES_BYTE_W - (idx * LPARA_AES_BYTE_W)) +: LPARA_AES_BYTE_W] =
-          f_aes_inv_sbox(i_value[(LPARA_AES_BLOCK_W - LPARA_AES_BYTE_W - (idx * LPARA_AES_BYTE_W)) +: LPARA_AES_BYTE_W]);
-      f_inv_sub_bytes = w_result;
-    end
-  endfunction
+  // A direction that is built alone makes the selection a constant.
+  assign w_dec = (PARA_AES_DIR_MODE == 32'd1) ? 1'b0 :
+                 ((PARA_AES_DIR_MODE == 32'd2) ? 1'b1 : i_decipher);
 
   // Shift AES rows left by their row number in the forward cipher.
   function automatic logic [127:0] f_shift_rows(input logic [127:0] i_value);
@@ -138,149 +94,121 @@ module m_aes128_256_aes_round #(
 
   // Multiply one byte by x in GF(2^8), reducing with the AES polynomial.
   function automatic logic [7:0] f_xtime(input logic [7:0] i_value);
-    if (i_value[7])
-      f_xtime = $bits(i_value)'((i_value << 1) ^ 8'h1b);
-    else
-      f_xtime = $bits(i_value)'(i_value << 1);
+    f_xtime = {i_value[6:0], 1'b0} ^ (i_value[7] ? 8'h1b : 8'h00);
   endfunction
 
-  function automatic logic [7:0] f_mul2(input logic [7:0] i_value);
-    f_mul2 = f_xtime(i_value);
-  endfunction
-
-  function automatic logic [7:0] f_mul3(input logic [7:0] i_value);
-    f_mul3 = $bits(i_value)'(f_xtime(i_value) ^ i_value);
-  endfunction
-
-  function automatic logic [7:0] f_mul9(input logic [7:0] i_value);
-    logic [7:0] w_x2;
-    logic [7:0] w_x4;
-    logic [7:0] w_x8;
+  // Pre-step that turns the forward MixColumns datapath into InvMixColumns.
+  function automatic logic [31:0] f_inv_pre_column(input logic [31:0] i_column);
+    logic [7:0] w_u;
+    logic [7:0] w_v;
     begin
-      w_x2 = f_xtime(i_value);
-      w_x4 = f_xtime(w_x2);
-      w_x8 = f_xtime(w_x4);
-      f_mul9 = $bits(i_value)'(w_x8 ^ i_value);
+      w_u = f_xtime(f_xtime(i_column[31:24] ^ i_column[15:8]));
+      w_v = f_xtime(f_xtime(i_column[23:16] ^ i_column[7:0]));
+      f_inv_pre_column = {i_column[31:24] ^ w_u, i_column[23:16] ^ w_v,
+                          i_column[15:8] ^ w_u, i_column[7:0] ^ w_v};
     end
   endfunction
 
-  function automatic logic [7:0] f_mul11(input logic [7:0] i_value);
-    logic [7:0] w_x2;
-    logic [7:0] w_x4;
-    logic [7:0] w_x8;
-    begin
-      w_x2 = f_xtime(i_value);
-      w_x4 = f_xtime(w_x2);
-      w_x8 = f_xtime(w_x4);
-      f_mul11 = $bits(i_value)'(w_x8 ^ w_x2 ^ i_value);
-    end
-  endfunction
-
-  function automatic logic [7:0] f_mul13(input logic [7:0] i_value);
-    logic [7:0] w_x2;
-    logic [7:0] w_x4;
-    logic [7:0] w_x8;
-    begin
-      w_x2 = f_xtime(i_value);
-      w_x4 = f_xtime(w_x2);
-      w_x8 = f_xtime(w_x4);
-      f_mul13 = $bits(i_value)'(w_x8 ^ w_x4 ^ i_value);
-    end
-  endfunction
-
-  function automatic logic [7:0] f_mul14(input logic [7:0] i_value);
-    logic [7:0] w_x2;
-    logic [7:0] w_x4;
-    logic [7:0] w_x8;
-    begin
-      w_x2 = f_xtime(i_value);
-      w_x4 = f_xtime(w_x2);
-      w_x8 = f_xtime(w_x4);
-      f_mul14 = $bits(i_value)'(w_x8 ^ w_x4 ^ w_x2);
-    end
-  endfunction
-
-  // Mix one AES column in the forward or inverse direction.
-  function automatic logic [31:0] f_mix_column(
-    input logic [31:0] i_column,
-    input logic        i_inverse
-  );
+  // Forward MixColumns of one column (row 0 in the most significant byte).
+  function automatic logic [31:0] f_mix_column(input logic [31:0] i_column);
     logic [7:0] w_a;
     logic [7:0] w_b;
     logic [7:0] w_c;
     logic [7:0] w_d;
-    logic [7:0] w_o0;
-    logic [7:0] w_o1;
-    logic [7:0] w_o2;
-    logic [7:0] w_o3;
     begin
       w_a = i_column[31:24];
       w_b = i_column[23:16];
       w_c = i_column[15:8];
       w_d = i_column[7:0];
-      w_o0 = '0;
-      w_o1 = '0;
-      w_o2 = '0;
-      w_o3 = '0;
-      if (i_inverse) begin
-        w_o0 = f_mul14(w_a) ^ f_mul11(w_b) ^ f_mul13(w_c) ^ f_mul9(w_d);
-        w_o1 = f_mul9(w_a) ^ f_mul14(w_b) ^ f_mul11(w_c) ^ f_mul13(w_d);
-        w_o2 = f_mul13(w_a) ^ f_mul9(w_b) ^ f_mul14(w_c) ^ f_mul11(w_d);
-        w_o3 = f_mul11(w_a) ^ f_mul13(w_b) ^ f_mul9(w_c) ^ f_mul14(w_d);
-      end else begin
-        w_o0 = f_mul2(w_a) ^ f_mul3(w_b) ^ w_c ^ w_d;
-        w_o1 = w_a ^ f_mul2(w_b) ^ f_mul3(w_c) ^ w_d;
-        w_o2 = w_a ^ w_b ^ f_mul2(w_c) ^ f_mul3(w_d);
-        w_o3 = f_mul3(w_a) ^ w_b ^ w_c ^ f_mul2(w_d);
-      end
-      f_mix_column = {w_o0, w_o1, w_o2, w_o3};
+      f_mix_column = {
+        f_xtime(w_a ^ w_b) ^ w_b ^ w_c ^ w_d,
+        f_xtime(w_b ^ w_c) ^ w_c ^ w_d ^ w_a,
+        f_xtime(w_c ^ w_d) ^ w_d ^ w_a ^ w_b,
+        f_xtime(w_d ^ w_a) ^ w_a ^ w_b ^ w_c
+      };
     end
   endfunction
 
-  // Mix each of the four columns independently.
-  function automatic logic [127:0] f_mix_columns(
-    input logic [127:0] i_value,
-    input logic         i_inverse
-  );
-    f_mix_columns = {
-      f_mix_column(i_value[127:96], i_inverse),
-      f_mix_column(i_value[95:64], i_inverse),
-      f_mix_column(i_value[63:32], i_inverse),
-      f_mix_column(i_value[31:0], i_inverse)
-    };
-  endfunction
+  // Part A: byte substitution and row permutation.
+  if (PARA_AES_ROUND_PART != 32'd2) begin : gen_part_a
+    // The row permutation precedes the S-box in the inverse cipher and follows it in the forward
+    // one; the S-boxes see the permuted state in the inverse cipher.
+    assign w_sub_in = w_dec ? f_inv_shift_rows(i_state) : i_state;
 
-  // Apply the selected AES round; final rounds omit MixColumns or InvMixColumns.
-  always_comb begin : p_com_round
-    w_is_final_round = 1'b0;
-    w_sub_state = '0;
-    w_shift_state = '0;
-    w_mix_state = '0;
-    w_key_state = '0;
+    for (genvar gen_idx = 0; gen_idx < LPARA_AES_BYTE_COUNT; gen_idx++) begin : gen_sbox
+      m_aes128_256_sbox #(
+        .PARA_AES_SBOX_IMPL  (PARA_AES_SBOX_IMPL),
+        .PARA_AES_SBOX_DIR   (PARA_AES_DIR_MODE),
+        .PARA_AES_SBOX_STAGE (LPARA_AES_CUT_INV)
+      ) u_aes128_256_sbox (
+        .i_x   (w_sub_in[gen_idx * LPARA_AES_BYTE_W +: LPARA_AES_BYTE_W]),
+        .i_dec (w_dec),
+        .o_y   (w_sub_out[gen_idx * LPARA_AES_BYTE_W +: LPARA_AES_BYTE_W])
+      );
+    end
+
+    if (LPARA_AES_CUT_INV == 32'd1) begin : gen_cut_inv
+      // Part A ends at the GF inversion; the output map and the row permutation are in part B.
+      assign w_part_a = w_sub_out;
+    end else begin : gen_cut_sub
+      assign w_part_a = w_dec ? w_sub_out : f_shift_rows(w_sub_out);
+    end
+  end else begin : gen_no_part_a
+    assign w_sub_in  = '0;
+    assign w_sub_out = '0;
+    assign w_part_a  = i_state;
+  end
+
+  // Output map of the S-box and row permutation at the start of part B (cut after the inversion).
+  if ((LPARA_AES_CUT_INV == 32'd1) && (PARA_AES_ROUND_PART == 32'd2)) begin : gen_part_b_map
+    for (genvar gen_idx = 0; gen_idx < LPARA_AES_BYTE_COUNT; gen_idx++) begin : gen_sbox_out
+      m_aes128_256_sbox #(
+        .PARA_AES_SBOX_IMPL  (PARA_AES_SBOX_IMPL),
+        .PARA_AES_SBOX_DIR   (PARA_AES_DIR_MODE),
+        .PARA_AES_SBOX_STAGE (32'd2)
+      ) u_aes128_256_sbox (
+        .i_x   (w_part_a[gen_idx * LPARA_AES_BYTE_W +: LPARA_AES_BYTE_W]),
+        .i_dec (w_dec),
+        .o_y   (w_map_out[gen_idx * LPARA_AES_BYTE_W +: LPARA_AES_BYTE_W])
+      );
+    end
+    assign w_part_b_in = w_dec ? w_map_out : f_shift_rows(w_map_out);
+  end else begin : gen_part_b_plain
+    assign w_map_out   = '0;
+    assign w_part_b_in = w_part_a;
+  end
+
+  // Part B: MixColumns and AddRoundKey, in the order of the selected direction.
+  assign w_key_state = w_part_b_in ^ i_round_key;
+
+  always_comb begin : p_com_part_b
+    w_mix_in = '0;
+    w_mix_out = '0;
+    w_core = '0;
+    // The inverse cipher adds the round key first, then mixes.
+    w_mix_in = w_dec ? w_key_state : w_part_b_in;
+    if (w_dec) begin
+      for (int idx = 0; idx < 4; idx++)
+        w_mix_in[idx * 32 +: 32] = f_inv_pre_column(w_key_state[idx * 32 +: 32]);
+    end
+    for (int idx = 0; idx < 4; idx++)
+      w_mix_out[idx * 32 +: 32] = f_mix_column(w_mix_in[idx * 32 +: 32]);
+    // The final round has no MixColumns.
+    if (i_final)
+      w_core = w_dec ? w_key_state : w_part_b_in;
+    else
+      w_core = w_mix_out;
+    // The forward cipher adds the round key last.
+    w_part_b = w_dec ? w_core : (w_core ^ i_round_key);
+  end
+
+  // Select the output of the requested part.
+  always_comb begin : p_com_out
     o_state = '0;
-
-    if (!i_key_size && (PARA_AES_ROUND_IDX == LPARA_AES128_LAST_ROUND_IDX))
-      w_is_final_round = 1'b1;
-    else if (i_key_size && (PARA_AES_ROUND_IDX == LPARA_AES256_LAST_ROUND_IDX))
-      w_is_final_round = 1'b1;
-
-    if (i_decipher) begin
-      w_shift_state = f_inv_shift_rows(i_state);
-      w_sub_state = f_inv_sub_bytes(w_shift_state);
-      w_key_state = $bits(w_key_state)'(w_sub_state ^ i_round_key);
-      if (w_is_final_round)
-        o_state = w_key_state;
-      else
-        o_state = f_mix_columns(w_key_state, 1'b1);
-    end else begin
-      w_sub_state = f_sub_bytes(i_state);
-      w_shift_state = f_shift_rows(w_sub_state);
-      if (w_is_final_round)
-        w_mix_state = w_shift_state;
-      else
-        w_mix_state = f_mix_columns(w_shift_state, 1'b0);
-      o_state = $bits(o_state)'(w_mix_state ^ i_round_key);
-    end
+    case (PARA_AES_ROUND_PART)
+      32'd1:   o_state = w_part_a;
+      default: o_state = w_part_b;
+    endcase
   end
 
 endmodule

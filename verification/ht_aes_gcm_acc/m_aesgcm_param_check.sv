@@ -20,6 +20,12 @@ module m_aesgcm_param_check #(
   parameter logic [31:0] PARA_GHASH_ARCH = 1,
   parameter logic [31:0] PARA_GHASH_DIGIT_W = 16,
   parameter logic [31:0] PARA_GHASH_PIPE = 0,
+  parameter logic [31:0] PARA_GHASH_MUL_IMPL = 0,
+  parameter logic [31:0] PARA_AES_ARCH = 0,
+  parameter logic [31:0] PARA_AES_SBOX_IMPL = 0,
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
+  parameter logic [31:0] PARA_AES_RND_SPLIT = 0,
+  parameter logic [31:0] PARA_AES_KEY_EXP_ITER = 0,
   parameter logic [31:0] PARA_GCM_CTX_MODE = 0,
   parameter logic [31:0] PARA_GCM_CTX_NUM = 2,
   parameter logic [31:0] PARA_KEY_SIDE_EN = 0,
@@ -67,6 +73,19 @@ module m_aesgcm_param_check #(
   end
   if ((PARA_GCM_CTX_MODE == 1) && (PARA_AES_GCM_EN == 0)) begin : gen_err_ctx_mode
     $error("PARA_GCM_CTX_MODE = 1 needs PARA_AES_GCM_EN = 1");
+  end
+  if ((PARA_GHASH_MUL_IMPL > 1) || (PARA_AES_ARCH > 1) || (PARA_AES_SBOX_IMPL > 1) ||
+      (PARA_AES_RND_SPLIT > 1)) begin : gen_err_opt
+    $error("PARA_GHASH_MUL_IMPL, PARA_AES_ARCH, PARA_AES_SBOX_IMPL, PARA_AES_RND_SPLIT: 0 or 1");
+  end
+  if (PARA_AES_DIR_MODE > 2) begin : gen_err_dir
+    $error("PARA_AES_DIR_MODE must be 0, 1 or 2");
+  end
+  if (PARA_AES_KEY_EXP_ITER > 13) begin : gen_err_ksi
+    $error("PARA_AES_KEY_EXP_ITER must be 0 to 13");
+  end
+  if ((PARA_AES_DIR_MODE == 2) && (PARA_AES_GCM_EN == 1)) begin : gen_err_dir_gcm
+    $error("PARA_AES_DIR_MODE = 2 (decrypt only) needs PARA_AES_GCM_EN = 0: GCM uses the forward cipher");
   end
 
 endmodule

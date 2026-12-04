@@ -3,22 +3,37 @@
  * Author       : Nguyen Hung Quan (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-10-29
+ * Date         : 2026-12-03
  * Description  : One block lane with an input capture and a shared 14-round pipeline.
+ *                PARA_AES_RND_SPLIT = 1 cuts every round into two registered stages (substitution,
+ *                then mixing and key addition); the result is then taken from a register.
  */
 `timescale 1ns/1ps
 
 module m_aes128_256_pipe_lane #(
+  // Parameter Description: S-box implementation, 0 = table, 1 = composite field.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_SBOX_IMPL = 0,
+  // Parameter Description: cipher direction built, 0 = both, 1 = encrypt only, 2 = decrypt only.
+  // Parameter values: 0, 1 or 2; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
+  // Parameter Description: pipeline stages per round, 0 = one, 1 = two.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_RND_SPLIT = 0,
   localparam logic [31:0] LPARA_AES_BLOCK_W = 128,
   localparam logic [31:0] LPARA_AES_ROUND_NUM = 14,
+  localparam logic [31:0] LPARA_AES_UNIT_NUM = (PARA_AES_RND_SPLIT != 0) ? 28 : 14,
   localparam logic [31:0] LPARA_AES128_ROUND_NUM = 10,
   localparam logic [31:0] LPARA_AES128_LAST_ROUND_IDX = 9,
   localparam logic [31:0] LPARA_AES256_LAST_ROUND_IDX = 13,
-  localparam logic [31:0] LPARA_AES128_LAST_PIPE_IDX = 8,
-  localparam logic [31:0] LPARA_AES256_LAST_PIPE_IDX = 12,
+  localparam logic [31:0] LPARA_AES128_LAST_PIPE_IDX = (PARA_AES_RND_SPLIT != 0) ? 19 : 8,
+  localparam logic [31:0] LPARA_AES256_LAST_PIPE_IDX = (PARA_AES_RND_SPLIT != 0) ? 27 : 12,
   localparam logic [31:0] LPARA_AES128_KEY_NUM = 11,
   localparam logic [31:0] LPARA_AES256_KEY_NUM = 15,
-  localparam logic [31:0] LPARA_AES_PIPE_REG_NUM = 13
+  localparam logic [31:0] LPARA_AES_PIPE_REG_NUM = (PARA_AES_RND_SPLIT != 0) ? 28 : 13
 ) (
   // Clock, reset, and clear
   input  wire           i_clk_core,
@@ -68,26 +83,32 @@ module m_aes128_256_pipe_lane #(
   logic [LPARA_AES_PIPE_REG_NUM-1:0]        w_stage_active_nxt;
   logic [LPARA_AES_PIPE_REG_NUM-1:0]        w_stage_last_nxt;
   logic [LPARA_AES_PIPE_REG_NUM-1:0][127:0] w_stage_post_xor_nxt;
-  logic [127:0]  w_round_state [0:LPARA_AES_ROUND_NUM-1];
-  logic [127:0]  w_round_input [0:LPARA_AES_ROUND_NUM-1];
-  logic [127:0]  w_round_key [0:LPARA_AES_ROUND_NUM-1];
-  logic          w_round_valid [0:LPARA_AES_ROUND_NUM-1];
-  logic          w_round_active [0:LPARA_AES_ROUND_NUM-1];
-  logic          w_round_last [0:LPARA_AES_ROUND_NUM-1];
-  logic [127:0]  w_round_post_xor [0:LPARA_AES_ROUND_NUM-1];
+  logic [127:0]  w_round_state [LPARA_AES_UNIT_NUM-1:0];
+  logic [127:0]  w_round_input [LPARA_AES_UNIT_NUM-1:0];
+  logic [127:0]  w_round_key [LPARA_AES_ROUND_NUM-1:0];
+  logic          w_round_final [LPARA_AES_ROUND_NUM-1:0];
+  logic          w_dec;
+  logic          w_round_valid [LPARA_AES_UNIT_NUM-1:0];
+  logic          w_round_active [LPARA_AES_UNIT_NUM-1:0];
+  logic          w_round_last [LPARA_AES_UNIT_NUM-1:0];
+  logic [127:0]  w_round_post_xor [LPARA_AES_UNIT_NUM-1:0];
   logic          w_input_ready;
   logic [127:0]  w_initial_key;
+
+  // A direction that is built alone makes the selection a constant.
+  assign w_dec = (PARA_AES_DIR_MODE == 32'd1) ? 1'b0 :
+                 ((PARA_AES_DIR_MODE == 32'd2) ? 1'b1 : i_decipher);
 
   // Select the initial AddRoundKey value for the configured key size and direction.
   always_comb begin : p_com_initial_key
     w_initial_key = '0;
     if (i_key_size) begin
-      if (i_decipher)
+      if (w_dec)
         w_initial_key = i_round_keys[((LPARA_AES256_KEY_NUM - 1) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W];
       else
         w_initial_key = i_round_keys[0 +: LPARA_AES_BLOCK_W];
     end else begin
-      if (i_decipher)
+      if (w_dec)
         w_initial_key = i_round_keys[((LPARA_AES128_KEY_NUM - 1) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W];
       else
         w_initial_key = i_round_keys[0 +: LPARA_AES_BLOCK_W];
@@ -97,17 +118,45 @@ module m_aes128_256_pipe_lane #(
   // The registered pipeline freezes together when the core cannot capture its final result.
   assign w_input_ready = !reg_input_valid || i_ready;
 
-  // Transfer each block and its sideband through the unrolled round functions.
-  for (genvar gen_idx = 0; gen_idx < LPARA_AES_ROUND_NUM; gen_idx++) begin : gen_round
-    if (gen_idx == 0) begin : gen_first_round_input
-      // Round zero consumes the input-capture register after the initial AddRoundKey.
+  // Round keys and the final-round flag of each round; they are shared by both halves of a round.
+  for (genvar gen_rnd = 0; gen_rnd < LPARA_AES_ROUND_NUM; gen_rnd++) begin : gen_round_key
+    if (gen_rnd < LPARA_AES128_ROUND_NUM) begin : gen_dual_key_sel
+      // AES-128 and AES-256 use key indexes selected by the configured direction.
+      assign w_round_key[gen_rnd] = i_key_size
+        ? (w_dec
+          ? i_round_keys[((LPARA_AES256_LAST_ROUND_IDX - gen_rnd) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W]
+          : i_round_keys[((gen_rnd + 1) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W])
+        : (w_dec
+          ? i_round_keys[((LPARA_AES128_LAST_ROUND_IDX - gen_rnd) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W]
+          : i_round_keys[((gen_rnd + 1) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W]);
+    end else begin : gen_aes256_key_sel
+      // AES-128 does not use stages beyond its tenth round.
+      assign w_round_key[gen_rnd] = w_dec
+        ? i_round_keys[((LPARA_AES256_LAST_ROUND_IDX - gen_rnd) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W]
+        : i_round_keys[((gen_rnd + 1) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W];
+    end
+
+    // Round 9 is the last round of AES-128, round 13 is the last round of AES-256.
+    if (gen_rnd == LPARA_AES128_LAST_ROUND_IDX) begin : gen_final_128
+      assign w_round_final[gen_rnd] = ~i_key_size;
+    end else if (gen_rnd == LPARA_AES256_LAST_ROUND_IDX) begin : gen_final_256
+      assign w_round_final[gen_rnd] = 1'b1;
+    end else begin : gen_final_none
+      assign w_round_final[gen_rnd] = 1'b0;
+    end
+  end
+
+  // Transfer each block and its sideband through the unrolled units.
+  for (genvar gen_idx = 0; gen_idx < LPARA_AES_UNIT_NUM; gen_idx++) begin : gen_unit
+    if (gen_idx == 0) begin : gen_first_input
+      // Unit zero consumes the input-capture register after the initial AddRoundKey.
       assign w_round_input[gen_idx] = $bits(w_round_input[gen_idx])'(reg_input_data ^ w_initial_key);
       assign w_round_valid[gen_idx] = reg_input_valid;
       assign w_round_active[gen_idx] = reg_input_active;
       assign w_round_last[gen_idx] = reg_input_last;
       assign w_round_post_xor[gen_idx] = reg_input_post_xor;
-    end else begin : gen_following_round_input
-      // Later rounds consume the preceding round register and its aligned sideband.
+    end else begin : gen_following_input
+      // Later units consume the preceding register and its aligned sideband.
       assign w_round_input[gen_idx] = reg_stage_data[gen_idx - 1];
       assign w_round_valid[gen_idx] = reg_stage_valid[gen_idx - 1];
       assign w_round_active[gen_idx] = reg_stage_active[gen_idx - 1];
@@ -115,32 +164,34 @@ module m_aes128_256_pipe_lane #(
       assign w_round_post_xor[gen_idx] = reg_stage_post_xor[gen_idx - 1];
     end
 
-    if (gen_idx < LPARA_AES128_ROUND_NUM) begin : gen_dual_key_sel
-      // AES-128 and AES-256 use key indexes selected by the configured direction.
-      assign w_round_key[gen_idx] = i_key_size
-        ? (i_decipher
-          ? i_round_keys[((LPARA_AES256_LAST_ROUND_IDX - gen_idx) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W]
-          : i_round_keys[((gen_idx + 1) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W])
-        : (i_decipher
-          ? i_round_keys[((LPARA_AES128_LAST_ROUND_IDX - gen_idx) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W]
-          : i_round_keys[((gen_idx + 1) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W]);
-    end else begin : gen_aes256_key_sel
-      // AES-128 does not use stages beyond its tenth round.
-      assign w_round_key[gen_idx] = i_decipher
-        ? i_round_keys[((LPARA_AES256_LAST_ROUND_IDX - gen_idx) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W]
-        : i_round_keys[((gen_idx + 1) * LPARA_AES_BLOCK_W) +: LPARA_AES_BLOCK_W];
+    if (PARA_AES_RND_SPLIT == 32'd0) begin : gen_whole_round
+      // One combinational AES round for this registered stage.
+      m_aes128_256_aes_round #(
+        .PARA_AES_ROUND_PART (32'd0),
+        .PARA_AES_SBOX_IMPL  (PARA_AES_SBOX_IMPL),
+        .PARA_AES_DIR_MODE   (PARA_AES_DIR_MODE)
+      ) u_aes128_256_aes_round (
+        .i_state      (w_round_input[gen_idx]),
+        .i_round_key  (w_round_key[gen_idx]),
+        .o_state      (w_round_state[gen_idx]),
+        .i_final      (w_round_final[gen_idx]),
+        .i_decipher   (i_decipher)
+      );
+    end else begin : gen_half_round
+      // Even units hold the substitution half, odd units the mixing and key half of round
+      // gen_idx / 2.
+      m_aes128_256_aes_round #(
+        .PARA_AES_ROUND_PART (((gen_idx & 1) == 0) ? 32'd1 : 32'd2),
+        .PARA_AES_SBOX_IMPL  (PARA_AES_SBOX_IMPL),
+        .PARA_AES_DIR_MODE   (PARA_AES_DIR_MODE)
+      ) u_aes128_256_aes_round (
+        .i_state      (w_round_input[gen_idx]),
+        .i_round_key  (w_round_key[gen_idx / 2]),
+        .o_state      (w_round_state[gen_idx]),
+        .i_final      (w_round_final[gen_idx / 2]),
+        .i_decipher   (i_decipher)
+      );
     end
-
-    // One combinational AES transform is used for this registered round stage.
-    m_aes128_256_aes_round #(
-      .PARA_AES_ROUND_IDX (gen_idx)
-    ) u_aes128_256_aes_round (
-      .i_state      (w_round_input[gen_idx]),
-      .i_round_key  (w_round_key[gen_idx]),
-      .o_state      (w_round_state[gen_idx]),
-      .i_key_size   (i_key_size),
-      .i_decipher   (i_decipher)
-    );
   end
 
   // Compute input-capture and round-stage next state with shared pipeline backpressure.
@@ -242,9 +293,15 @@ module m_aes128_256_pipe_lane #(
   assign o_valid = i_key_size ? reg_stage_valid[LPARA_AES256_LAST_PIPE_IDX]
                               : reg_stage_valid[LPARA_AES128_LAST_PIPE_IDX];
 
-  // The selected final round transforms the registered state combinationally.
-  assign o_data = i_key_size ? w_round_state[LPARA_AES256_LAST_ROUND_IDX]
-                             : w_round_state[LPARA_AES128_LAST_ROUND_IDX];
+  // Without the round split the selected final round transforms the registered state
+  // combinationally; with the split the result is a register.
+  if (PARA_AES_RND_SPLIT == 32'd0) begin : gen_tap_comb
+    assign o_data = i_key_size ? w_round_state[LPARA_AES256_LAST_ROUND_IDX]
+                               : w_round_state[LPARA_AES128_LAST_ROUND_IDX];
+  end else begin : gen_tap_reg
+    assign o_data = i_key_size ? reg_stage_data[LPARA_AES256_LAST_PIPE_IDX]
+                               : reg_stage_data[LPARA_AES128_LAST_PIPE_IDX];
+  end
 
   // Sideband fields use the same selected stage as the block result.
   assign o_lane_active = i_key_size ? reg_stage_active[LPARA_AES256_LAST_PIPE_IDX]

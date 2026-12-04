@@ -147,8 +147,74 @@ follows every task header (see Build notes); the committed sources are unchanged
 
 Not done yet: the waveform evidence of R-033 (dumps, WaveJSON and comparison with the specification
 figure for every WF scenario: `vlsit_sim_evidence.py check` reports the missing files), the fault
-detection run of `fault_plan.md` (R-096), coverage closure, the probe-based assertions (probes not
-bound) and the engineer review (`review_ledger.md`, PENDING).
+detection run of `fault_plan.md` (R-096), the probe-based assertions (probes not
+bound) and the engineer review (`review_ledger.md`, PENDING). Code coverage was measured on 2026-12-03 (next
+section).
+
+## Checks added on 2026-12-03 (defect ledger: `bug_ledger.md`)
+
+| Check | What it adds | Build | Clean RTL | Mutant |
+|---|---|---|---|---|
+| TC01-C9 (first line) | a good pass 1 before `key_new`, then pass 2 must give PROTO_ERR | any GCM build | PASS | key_new term removed from the verified-context clear: FAIL |
+| TC10-C7 and the last record of TC-10 | 12-block CTR message with acknowledge delay up to 15 bus clocks; the census counts the output FIFO entries that hold fewer blocks than lanes (12 of 12 observed) | `TB_PROBE_BIND` (+ `TB_PROBE_HAS_CTX`), more than one lane | PASS | count FIFO written with the full lane count: TC-10 FAIL |
+| TC13-C7 | CORE key store (`reg_ld`, `reg_key`) is empty after a reset in the payload phase | `TB_PROBE_BIND` | PASS | key store without reset: FAIL (all other TC-13 checks PASS) |
+| TC15-C4 (added 2026-12-04) | tail latency (last input beat to `o_int`) <= one-block formula + 3 X_c; unrolled lane only (`PARA_AES_ARCH` = 0) | any GCM build | PASS | fault 27 (64 idle core clocks before the length block): TC15-C4 FAIL, C1..C3 PASS |
+
+The census also needs the build with `TB_PROBE_BIND`; the other builds run the same record (the new vectors move the
+random data of the later records, so every build was rerun: default 49 / 0 / 5, CFG-800 async 49 / 0 / 5,
+CFG-MIN with the options 32 / 0 / 22, probe-bound default and probe-bound sync + iterative 49 / 0 / 5, all with 0
+assertion failures).
+
+## Option builds on the final RTL (2026-12-03)
+
+All with the CFG-800 options (`TB_GHASH_MUL_IMPL=1 TB_AES_ARCH=1 TB_AES_SBOX=1 TB_AES_SPLIT=1 TB_AES_KSI=1`),
+`+TEST=ALL +SEED=1`, after DEC-047 (block-count FIFO).
+Rerun on 2026-12-04 with the final testbench and vectors (new TC-10 record, TC10-C7, TC13-C7, TC01-C9); same results.
+Rerun again at 01:48 on 2026-12-04 on the testbench with TC15-C4 (logs `logs/cfg_g1_1.log` EXPORT, `cfg_g2_1.log`
+LEGACY, `cfg_g3_1.log` AXI128, `cfg_g4_1..3.log` metastability seeds 1..3): same numbers, 0 assertion failures.
+
+| Build | Defines added | PASS | FAIL | SKIP | Assertion failures | Never exercised |
+|---|---|---|---|---|---|---|
+| EXPORT (context export) | `TB_CFG_EXPORT` | 50 | 0 | 4 | 0 | 0 |
+| LEGACY (no GCM) | `TB_CFG_LEGACY` | 10 | 0 | 44 | 0 | 0 |
+| AXI 128-bit, one lane | `TB_AXI_DATA_W=128 TB_AES_LANE_NUM=1` | 46 | 0 | 8 | 0 | 0 |
+| Metastability model, seeds 1, 2, 3 | filelist without `VLSIT_SYNTHESIS`, `+AFIFO_MSYNC_SEED=n` | 49 each | 0 | 5 | 0 | 0 |
+
+`vlsit_sim_evidence.py cdc` passes (synthesis run plus seeds 1, 2, 3). Resource-reduction profiles of 2026-12-04 (`logs/cfg_m0_1..3.log` CFG-800-LITE, `cfg_m1_1..3.log` CFG-800-MIN, both `TB_CFG_MIN` with the CFG-800 options and `TB_AES_DIR=1` for MIN): 32 / 0 / 22 for each of seeds 1, 2, 3, 0 assertion failures, none unexercised; unrolled CFG-800-PERF options (`cfg_pf_1.log`): 49 / 0 / 5. The metastability model also wraps the
+synchronizers of the block-count FIFO (`u_afifo_cnt`). Sync + iterative builds (TC-10 included) are listed in
+`doc/ht_aes_gcm_acc/timing_area_analysis_800MHz.md`, section 7.
+
+## Code coverage (2026-12-03)
+
+Requested target: at least 70 %. Method: Verilator 5.053 `--coverage-line` (line and branch points; the toggle
+build adds `--coverage-toggle`), one `+TEST=ALL +SEED=1` run per build, merged with `covsum.py` (a source point is
+covered when any instance in any run was hit; only elaborated code is counted, so a branch of a generate block that
+a build does not elaborate is not in that build's denominator). Files counted: the RTL of `rtl/ht_aes_gcm_acc` and
+`rtl/ht_aes128_256` plus the library FIFO modules they instantiate, including the generated CSR; library cells excluded.
+
+| Builds merged | Line | Branch | Toggle |
+|---|---|---|---|
+| Default (4 lanes, asynchronous) | 94.9 % (636/670) | 88.4 % (981/1110) | not measured |
+| Default + CFG-800 (iterative, composite, split, KSI 1, Karatsuba) | 95.9 % (699/729) | 89.4 % (1055/1180) | not measured |
+| Default + CFG-800 + synchronous PIPE 1 + Karatsuba | **95.9 % (748/780)** | **89.6 % (1111/1240)** | not measured |
+| CFG-800, toggle build | 95.9 % (632/659) | 89.0 % (993/1116) | **78.9 % (63647/80678)** |
+
+Re-measured on the final testbench (2026-12-04; probe-bound builds, the same three configurations, with TC10-C7,
+TC13-C7 and the new TC01-C9 line): line 95.9 % (748/780), branch 89.8 % (1113/1240), 49 / 0 / 5 and 0 assertion
+failures in each of the three builds.
+
+Final re-measure after the TC15-C4 edit (2026-12-04, all on the final testbench): default 94.9 % line / 88.6 % branch;
++ CFG-800 95.9 % / 89.6 %; + sync PIPE 1 + Karatsuba **95.9 % (748/780) / 89.8 % (1113/1240)**; toggle build (CFG-800,
+probe-bound) line 95.9 %, branch 89.2 %, **toggle 78.7 % (62865/79868, counted per instance)**. Each of the builds gave
+49 / 0 / 5 and 0 assertion failures; CFG-MIN 32 / 0 / 22 and CFG-LINK 33 / 0 / 21, also 0 assertion failures. The
+fault 27 mutant fails TC15-C4 on this testbench.
+
+Every module is at 86 % line or better (lowest: `m_aesgcm_ctx` 86 %, `m_aesgcm_dma_ch` 86 %). The toggle total
+includes the generated CSR (40 %, many write-only configuration bits); `m_aesgcm_xing_bdl` (28 %) and
+`m_aesgcm_ctx` (40 %) are the lowest modules. Not covered: unreachable defaults of `case` statements and error
+branches of `m_aesgcm_bus_ctl` and `m_aesgcm_seq` listed by `python covsum.py --lines <file> <dat...>`. No waiver was
+written. Rebuild: Verilator with `--coverage-line` (`--coverage-toggle`), link `verilated_cov.cpp`, run with
+`+verilator+coverage+file+<path>`, then `python covsum.py <dat files>`.
 
 ## Probes and waveform evidence
 

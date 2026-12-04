@@ -139,6 +139,8 @@ int          r_out_bad = 0;
 bit          r_timeout = 1'b0;
 bit          run_ok    = 1'b0;
 int unsigned r_t0_bus, r_t0_core, r_lat_bus, r_lat_core;
+time         t_int_rise = 0, t_last_in = 0;  // last rising edge of o_int_aesgcm; time of the last input burst accepted (TC-15)
+int unsigned pe_total = 0, pe_partial = 0;   // output FIFO entries written / with fewer blocks than lanes (probe build)
 
 // ------------------------------------------------------------------------------ assertion shadows
 logic [31:0] sh_cfg     = 32'h0;

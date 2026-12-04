@@ -21,12 +21,14 @@ def main() -> None:
     parser.add_argument("--cxx", default="g++")
     parser.add_argument("--build-dir", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--define", action="append", default=[], help="extra -D macro, e.g. TB_AES_ARCH=1")
+    parser.add_argument("--tag", default="", help="suffix of the build log name")
     args = parser.parse_args()
 
     build_dir = (HERE / args.build_dir).resolve()
     output = build_dir / args.output
     build_dir.mkdir(parents=True, exist_ok=True)
-    log_path = HERE / "logs" / f"verilator_build_n{args.lanes}.log"
+    log_path = HERE / "logs" / f"verilator_build_n{args.lanes}{args.tag}.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
     verilator = shutil.which(args.verilator) or args.verilator
@@ -44,6 +46,7 @@ def main() -> None:
     ]
     if args.lanes == 1:
         command.append("-DTB_LANES=1")
+    command.extend(f"-D{d}" for d in args.define)
     command.extend(["-f", "filelist.f", str(HERE / "tb_aes128_256_batch.sv")])
 
     with log_path.open("w", encoding="utf-8") as log:

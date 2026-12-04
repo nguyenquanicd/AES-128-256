@@ -32,7 +32,15 @@ module m_aesgcm_tag #(
   // Tag-length code 0 to 4 keeps the leftmost 128 - 8 x code bits (128, 120, 112, 104, 96);
   // reserved codes are rejected before the message starts, here they compare as code 4 (96 bits).
   assign w_len_code = (i_tag_len > LPARA_TLEN_CODE_MAX[2:0]) ? LPARA_TLEN_CODE_MAX[2:0] : i_tag_len;
-  assign w_mask     = {LPARA_BLK_W{1'b1}} << {w_len_code, 3'b000};
+
+  // Mask bit i is set when the byte it belongs to (i / 8) is at or above the code: a compare with
+  // a constant per bit, no variable shifter (DEC-052, item D6).
+  always_comb begin : p_com_mask
+    w_mask = '0;
+    for (int idx = 0; idx < LPARA_BLK_W; idx++) begin
+      w_mask[idx] = ({1'b0, w_len_code} <= 4'(idx / 8));
+    end
+  end
 
   // The full tag is reported; the match compares only the leading t bits.
   assign o_tag   = i_s ^ i_ej0;

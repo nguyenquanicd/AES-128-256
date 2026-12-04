@@ -1,0 +1,117 @@
+/*
+ * Project      : AES-GCM Accelerator
+ * Author       : Nguyen Hung Quan and Claude (user)
+ * AI Flow      : VLSIT RTL Generator AI Automation Flow
+ * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
+ * Date         : 2026-12-04
+ * Description  : 32-bit down counter of remaining bytes, built from four 8-bit parts so that no
+ *                path has a borrow chain longer than 8 bits (DEC-052, item C2). The low part is
+ *                updated every clock by the bytes taken (below 256); its borrow is registered and
+ *                applied to the next part one clock later, and so on up the chain. The exact
+ *                value is the stored value minus the pending borrows, so the flags that control
+ *                logic needs are exact in every clock: value is zero, value is at least 256, at
+ *                least 512, and bit 8 of the value. The full 32-bit value is exact only when no
+ *                borrow is pending (o_settled). The caller never takes more than the value holds.
+ *                The bytes taken may be given as two candidates with a late select (i_dec_alt_*).
+ * Decisions    : DEC-052 (spec section 20).
+ */
+`timescale 1ns/1ps
+
+module m_aesgcm_cnt_dn (
+  // Clock and reset
+  input  wire         i_clk_cnt,
+  input  wire         i_rst_n_cnt,
+
+  // Load and decrement; load has priority
+  input  wire         i_load,
+  input  wire  [31:0] i_load_val,
+  input  wire         i_dec_en,
+  input  wire  [7:0]  i_dec_val,
+  input  wire  [7:0]  i_dec_alt_val,
+  input  wire         i_dec_alt_sel,
+
+  // Exact flags and values
+  output logic [7:0]  o_lo,
+  output logic        o_bit8,
+  output logic        o_big,
+  output logic        o_ge512,
+  output logic        o_zero,
+  output logic        o_settled,
+  output logic [31:0] o_val
+);
+
+  // Internal signal declarations
+  logic [7:0] reg_p0;
+  logic [7:0] reg_p1;
+  logic [7:0] reg_p2;
+  logic [7:0] reg_p3;
+  logic       reg_pb1;
+  logic       reg_pb2;
+  logic       reg_pb3;
+  logic [7:0] w_sub_a;
+  logic [7:0] w_sub_b;
+  logic [7:0] w_lo_nxt;
+  logic       w_borrow;
+  logic       w_hi_zero;
+  logic       w_hi_one;
+
+  // The bytes taken in this clock are i_dec_val, or i_dec_alt_val when i_dec_alt_sel is 1. Both
+  // differences and both borrows are formed from registered values, and the late select and the
+  // enable only pick the result, so the select does not wait for an adder.
+  assign w_sub_a   = reg_p0 - i_dec_val;
+  assign w_sub_b   = reg_p0 - i_dec_alt_val;
+  assign w_lo_nxt  = i_dec_en ? (i_dec_alt_sel ? w_sub_b : w_sub_a) : reg_p0;
+  assign w_borrow  = i_dec_en & (i_dec_alt_sel ? (reg_p0 < i_dec_alt_val) : (reg_p0 < i_dec_val));
+
+  // The exact upper value is {p3, p2, p1} minus pb1, pb2 * 2^8 and pb3 * 2^16. Every part is
+  // 8 bits and a pending borrow is 1 bit, so the upper value is zero exactly when each part
+  // equals its pending borrow, and one exactly when the lowest part is 1 + pb1 and the others
+  // equal their borrows.
+  // Upper value is zero or one.
+  assign w_hi_zero = (reg_p1 == {7'd0, reg_pb1}) & (reg_p2 == {7'd0, reg_pb2}) &
+                     (reg_p3 == {7'd0, reg_pb3});
+  assign w_hi_one  = (reg_p1 == (8'd1 + {7'd0, reg_pb1})) & (reg_p2 == {7'd0, reg_pb2}) &
+                     (reg_p3 == {7'd0, reg_pb3});
+
+  // Exact outputs: flags are derived from the stored parts and the pending borrows.
+  assign o_lo      = reg_p0;
+  assign o_bit8    = reg_p1[0] ^ reg_pb1;
+  assign o_big     = ~w_hi_zero;
+  assign o_ge512   = ~w_hi_zero & ~w_hi_one;
+  assign o_zero    = w_hi_zero & (reg_p0 == 8'd0);
+  assign o_settled = ~reg_pb1 & ~reg_pb2 & ~reg_pb3;
+  assign o_val     = {reg_p3, reg_p2, reg_p1, reg_p0};
+
+  // The four parts and the three pending borrows.
+  always_ff @(posedge i_clk_cnt, negedge i_rst_n_cnt) begin : p_ff_cnt
+    if (!i_rst_n_cnt) begin
+      reg_p0  <= 8'd0;
+      reg_p1  <= 8'd0;
+      reg_p2  <= 8'd0;
+      reg_p3  <= 8'd0;
+      reg_pb1 <= 1'b0;
+      reg_pb2 <= 1'b0;
+      reg_pb3 <= 1'b0;
+    end else if (i_load) begin
+      reg_p0  <= i_load_val[7:0];
+      reg_p1  <= i_load_val[15:8];
+      reg_p2  <= i_load_val[23:16];
+      reg_p3  <= i_load_val[31:24];
+      reg_pb1 <= 1'b0;
+      reg_pb2 <= 1'b0;
+      reg_pb3 <= 1'b0;
+    end else begin
+      reg_p0  <= w_lo_nxt;
+      reg_pb1 <= w_borrow;
+      if (reg_pb1)
+        reg_p1 <= reg_p1 - 8'd1;
+      reg_pb2 <= reg_pb1 & (reg_p1 == 8'd0);
+      if (reg_pb2)
+        reg_p2 <= reg_p2 - 8'd1;
+      reg_pb3 <= reg_pb2 & (reg_p2 == 8'd0);
+      if (reg_pb3)
+        reg_p3 <= reg_p3 - 8'd1;
+    end
+  end
+
+endmodule

@@ -22,6 +22,11 @@ module m_aesgcm_bus_dom #(
   // Parameter values: 0 or 1; default is 1.
   // Parameter unit: none
   parameter logic [31:0] PARA_AES_GCM_EN = 1,
+  // Parameter Description: AES cipher direction built; 0 both, 1 encrypt only (ECB and CBC
+  // decryption are rejected with the configuration error), 2 decrypt only.
+  // Parameter values: 0, 1 or 2; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
   // Parameter Description: release policy; 0 policy A only, 1 policy C only, 2 both.
   // Parameter values: 0, 1 or 2; default is 0.
   // Parameter unit: none
@@ -252,6 +257,7 @@ module m_aesgcm_bus_dom #(
   m_aesgcm_bus_ctl #(
     .PARA_AES_LANE_NUM   (PARA_AES_LANE_NUM),
     .PARA_AES_GCM_EN     (PARA_AES_GCM_EN),
+    .PARA_AES_DIR_MODE   (PARA_AES_DIR_MODE),
     .PARA_GCM_REL_POLICY (PARA_GCM_REL_POLICY),
     .PARA_GHASH_ARCH     (PARA_GHASH_ARCH),
     .PARA_GCM_CTX_MODE   (PARA_GCM_CTX_MODE),

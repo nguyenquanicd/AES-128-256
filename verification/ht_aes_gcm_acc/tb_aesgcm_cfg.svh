@@ -92,3 +92,36 @@ localparam int C_HAS_EXP = (C_GCM_EN == 1) && (C_CTX_MODE == 1); // export (REQ-
 localparam int C_DW_CODE = (C_DW == 32) ? 0 : ((C_DW == 64) ? 1 : 2);
 // FIFO capacity in blocks = depth x lanes (spec 8, DEC-018).
 localparam int C_FIFO_BLOCKS = C_DEPTH * C_LANES;
+
+// Timing and area options of the AES core and the GHASH multiplier (spec section 20, DEC-040..046).
+// Overrides: TB_GHASH_MUL_IMPL, TB_AES_ARCH, TB_AES_SBOX, TB_AES_DIR, TB_AES_SPLIT, TB_AES_KSI.
+`ifdef TB_GHASH_MUL_IMPL
+  localparam int C_MUL_IMPL = `TB_GHASH_MUL_IMPL;
+`else
+  localparam int C_MUL_IMPL = 0;
+`endif
+`ifdef TB_AES_ARCH
+  localparam int C_AES_ARCH = `TB_AES_ARCH;
+`else
+  localparam int C_AES_ARCH = 0;
+`endif
+`ifdef TB_AES_SBOX
+  localparam int C_AES_SBOX = `TB_AES_SBOX;
+`else
+  localparam int C_AES_SBOX = 0;
+`endif
+`ifdef TB_AES_DIR
+  localparam int C_AES_DIR = `TB_AES_DIR;
+`else
+  localparam int C_AES_DIR = 0;
+`endif
+`ifdef TB_AES_SPLIT
+  localparam int C_AES_SPLIT = `TB_AES_SPLIT;
+`else
+  localparam int C_AES_SPLIT = 0;
+`endif
+`ifdef TB_AES_KSI
+  localparam int C_AES_KSI = `TB_AES_KSI;
+`else
+  localparam int C_AES_KSI = 0;
+`endif

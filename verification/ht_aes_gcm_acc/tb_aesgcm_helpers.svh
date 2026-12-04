@@ -60,7 +60,29 @@ function automatic int perf001_core(input int ksz, input int aad, input int dlen
     default: begin g_a = ceil_div(a, n); g_p = ceil_div(p, n); g_1 = 1; ph = n - 1; end
   endcase
   maxp = (ceil_div(p, n) > g_p) ? ceil_div(p, n) : g_p;
-  return 2 + (2 + 2 + l) + ph + g_a + (2 + l + maxp) + g_1 + 3;
+  return 2 + (2 + 2 + l) + ph + g_a + (2 + l + maxp) + g_1 + 3 + aes_opt_extra(ksz, p, n);
+endfunction
+
+// Extra core clocks of PERF-001 for the AES timing options (spec section 13.2, DEC-040..046): the
+// AES block latency grows from L to L + 1 (iterative lane), 2L + 1 (split round, either lane); an
+// iterative lane takes one block per lane every latency clocks, so the payload and the two setup
+// blocks (H and J0) are serialised; an iterative key expansion keeps the batch input closed for
+// ceil((steps + 1) / steps per clock) + 1 clocks. Zero for the default options.
+function automatic int aes_opt_extra(input int ksz, input int p, input int n);
+  int l, lat, ex, bat, pay;
+  l = (ksz == 1) ? 14 : 10;
+  lat = (C_AES_SPLIT == 1) ? (2 * l + 1) : ((C_AES_ARCH == 1) ? (l + 1) : l);
+  bat = ceil_div(p, n);                    // batches of the payload
+  if (C_AES_ARCH == 0) begin
+    ex = 2 * (lat - l);                    // the setup latency and the payload latency grow
+  end else begin
+    ex = 2 * lat - l;                      // H and J0 take the lane one after the other
+    pay = bat * lat - (l + bat);           // each batch occupies the lane for a whole latency
+    ex = ex + ((pay > 0) ? pay : 0);
+  end
+  if (C_AES_KSI != 0)
+    ex = ex + (l / C_AES_KSI) + 2;         // the batch input is closed while the schedule is written
+  return ex;
 endfunction
 
 // Decryption with the policy of the build for a tag-result check: pass 1 when policy A is built

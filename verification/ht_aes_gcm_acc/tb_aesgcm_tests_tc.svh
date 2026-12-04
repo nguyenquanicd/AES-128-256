@@ -93,7 +93,12 @@ task automatic tc01();
            (r_err[3:0] == ERRC_TAG), "modified ciphertext: TAG_FAIL, tag_ok=0, failcnt+1, code 6");
   tc_check("TC01-C7", r_out_bad == 0, "released plaintext equals the model of the modified input");
   // ---- key_new invalidates the verified context: pass 2 without pass 1 is rejected
+  // A good pass 1 first, so that a verified context exists when key_new arrives (a pass 2 already
+  // clears the context, which would hide a key_new that does not invalidate it; fault_results row 2).
   load_msg(0);
+  run_msg(PATH_DMA_AXI, 1, 1, 1'b0, 2, 2);
+  tc_check("TC01-C9", r_sts[STS_VER_OK] && raw(EV_DONE) && (r_err[3:0] == ERRC_NONE),
+           "pass 1 before key_new: ver_ok=1, DONE, code 0 (verified context present)");
   sw_key_new();
   sh_side_window = 1'b1;
   run_expect_error(PATH_AXI_INCR, 2, 10'h1 << EV_PERR, seen);

@@ -9,6 +9,56 @@ module tb_aes128_256_batch;
 `endif
   localparam integer LPARA_AES_BATCH_W = LPARA_AES_BLOCK_W * LPARA_AES_LANE_NUM;
   localparam integer LPARA_MAX_BLOCKS = 256;
+  // Architecture options of the device under test (defaults are the original design).
+`ifndef TB_AES_ARCH
+  `define TB_AES_ARCH 0
+`endif
+`ifndef TB_AES_SBOX
+  `define TB_AES_SBOX 0
+`endif
+`ifndef TB_AES_DIR
+  `define TB_AES_DIR 0
+`endif
+`ifndef TB_AES_SPLIT
+  `define TB_AES_SPLIT 0
+`endif
+`ifndef TB_AES_KSI
+  `define TB_AES_KSI 0
+`endif
+  localparam integer LPARA_TB_ARCH  = `TB_AES_ARCH;
+  localparam integer LPARA_TB_SBOX  = `TB_AES_SBOX;
+  localparam integer LPARA_TB_DIR   = `TB_AES_DIR;
+  localparam integer LPARA_TB_SPLIT = `TB_AES_SPLIT;
+  localparam integer LPARA_TB_KSI   = `TB_AES_KSI;
+  // Only the unrolled pipeline accepts and returns one batch per clock.
+  localparam integer LPARA_TB_PIPELINED = (LPARA_TB_ARCH == 0) ? 1 : 0;
+  // Clocks from the accepted batch to the first result: R for the unrolled pipeline (its last round is
+  // combinational), R + 1 for the iterative lane, 2R + 1 with the round split in either architecture.
+  function automatic integer f_exp_latency(input integer key_size);
+    integer w_rounds;
+    begin
+      w_rounds = (key_size == 1) ? 14 : 10;
+      if (LPARA_TB_SPLIT != 0)
+        f_exp_latency = 2 * w_rounds + 1;
+      else
+        f_exp_latency = w_rounds + ((LPARA_TB_ARCH != 0) ? 1 : 0);
+    end
+  endfunction
+
+  // True when this build has only one cipher direction and the message needs the other one:
+  // ECB and CBC decryption need the inverse cipher, every other message the forward cipher.
+  function automatic bit f_dir_unbuilt(input integer mode_value, input integer decipher_value);
+    bit w_needs_inv;
+    begin
+      w_needs_inv = ((mode_value == 0) || (mode_value == 1)) && (decipher_value != 0);
+      if (LPARA_TB_DIR == 1)
+        f_dir_unbuilt = w_needs_inv;
+      else if (LPARA_TB_DIR == 2)
+        f_dir_unbuilt = !w_needs_inv;
+      else
+        f_dir_unbuilt = 1'b0;
+    end
+  endfunction
 
   logic i_clk_core = 1'b0;
   logic i_rst_n_core = 1'b0;
@@ -50,7 +100,12 @@ module tb_aes128_256_batch;
 
   m_aes128_256_batch_top #(
     .PARA_AES_LANE_NUM (LPARA_AES_LANE_NUM),
-    .PARA_CTR_WIDTH    (32)
+    .PARA_CTR_WIDTH    (32),
+    .PARA_AES_ARCH         (LPARA_TB_ARCH),
+    .PARA_AES_SBOX_IMPL    (LPARA_TB_SBOX),
+    .PARA_AES_DIR_MODE     (LPARA_TB_DIR),
+    .PARA_AES_RND_SPLIT    (LPARA_TB_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (LPARA_TB_KSI)
   ) u_dut (
     .i_clk_core             (i_clk_core),
     .i_rst_n_core           (i_rst_n_core),
@@ -273,6 +328,7 @@ module tb_aes128_256_batch;
     integer lane_idx;
     integer chunk_count;
     integer batch_idx;
+    integer wait_ready_idx;
     integer input_cycle;
     integer first_input_cycle;
     integer output_cycle;
@@ -314,6 +370,15 @@ module tb_aes128_256_batch;
           $display("ERROR: malformed vector header in %0s", path);
           assertion_failures = assertion_failures + 1;
           $fclose(fd);
+        end else if (f_dir_unbuilt(mode_value, decipher_value)) begin
+          // A build with one cipher direction must reject a message that needs the other one.
+          $fclose(fd);
+          configure_message(1'(key_size), key_value, 3'(mode_value),
+                            1'(decipher_value), iv_value, 4'(segment_value), cfg_cycle);
+          wait_error(4'h1, "DIR_UNBUILT_CONFIG_ERR");
+          consume_error_checked();
+          $display("VECTOR PASS %0s key_size=%0d mode=%0d decipher=%0d rejected (direction not built)",
+                   path, key_size, mode_value, decipher_value);
         end else begin
           for (block_idx = 0; block_idx < block_count; block_idx = block_idx + 1) begin
             rc = $fscanf(fd, "%h %h %h\n", data_mem[block_idx],
@@ -327,14 +392,14 @@ module tb_aes128_256_batch;
 
           configure_message(1'(key_size), key_value, 3'(mode_value),
                             1'(decipher_value), iv_value, 4'(segment_value), cfg_cycle);
-          exp_latency = (key_size == 1) ? 14 : 10;
+          exp_latency = f_exp_latency(key_size);
           effective_lanes = LPARA_AES_LANE_NUM;
           previous_output_cycle = -1;
           if ((mode_value == 1 && (decipher_value == 0)) ||
               (mode_value == 2) || (mode_value == 3))
             effective_lanes = 1;
 
-          if (concurrent_mode) begin
+          if (concurrent_mode && (LPARA_TB_PIPELINED != 0)) begin
             first_input_cycle = -1;
             for (batch_idx = 0; batch_idx < 3; batch_idx = batch_idx + 1) begin
               chunk_count = effective_lanes;
@@ -354,6 +419,16 @@ module tb_aes128_256_batch;
               expected_batch_mem[batch_idx] = expected_batch;
               compare_batch_mem[batch_idx] = compare_batch;
               expected_lane_mask_mem[batch_idx] = expected_lane_mask;
+              // An iterative key expansion keeps the batch input closed until the schedule is
+              // written; wait for it before the first batch (the check below applies after that).
+              if ((LPARA_TB_KSI != 0) && (batch_idx == 0)) begin
+                wait_ready_idx = 0;
+                while (!o_batch_ready && (wait_ready_idx < 40)) begin
+                  @(negedge i_clk_core);
+                  #0.1;
+                  wait_ready_idx = wait_ready_idx + 1;
+                end
+              end
               @(negedge i_clk_core);
               i_batch_data = batch_data;
               i_batch_lane_valid = batch_mask;
@@ -694,6 +769,15 @@ module tb_aes128_256_batch;
           $display("ERROR: malformed vector header in %0s", path);
           assertion_failures = assertion_failures + 1;
           $fclose(fd);
+        end else if (f_dir_unbuilt(mode_value, decipher_value)) begin
+          // A build with one cipher direction must reject a message that needs the other one.
+          $fclose(fd);
+          configure_message(1'(key_size), key_value, 3'(mode_value),
+                            1'(decipher_value), iv_value, 4'(segment_value), cfg_cycle);
+          wait_error(4'h1, "DIR_UNBUILT_CONFIG_ERR");
+          consume_error_checked();
+          $display("VECTOR PASS %0s key_size=%0d mode=%0d decipher=%0d rejected (direction not built)",
+                   path, key_size, mode_value, decipher_value);
         end else begin
           for (block_idx = 0; block_idx < block_count; block_idx = block_idx + 1) begin
             rc = $fscanf(fd, "%h %h %h\n", data_mem[block_idx],
@@ -1124,10 +1208,16 @@ module tb_aes128_256_batch;
       repeat (3) @(negedge i_clk_core);
     end else begin
       run_manifest();
-      run_error_protocol_checks();
-      run_extra_checks(vector_dir);
+      // The directed protocol and extra checks use the forward cipher; a decrypt-only build
+      // (TB_AES_DIR = 2) runs the vector manifests only.
+      if (LPARA_TB_DIR != 2) begin
+        run_error_protocol_checks();
+        run_extra_checks(vector_dir);
+      end else begin
+        $display("NOTE: directed protocol and extra checks skipped (decrypt-only build)");
+      end
       run_stream_manifest(vector_dir);
-      check_named("MINIMUM_DISTINCT_CHECK_NAMES", seen_names.num() >= 40,
+      check_named("MINIMUM_DISTINCT_CHECK_NAMES", seen_names.num() >= ((LPARA_TB_DIR != 2) ? 40 : 12),
                   "the testbench must execute at least 40 distinct named checks");
       $display("DISTINCT_CHECK_NAMES=%0d", seen_names.num());
     end

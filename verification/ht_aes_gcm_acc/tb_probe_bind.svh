@@ -22,13 +22,13 @@
 `define TB_PROBE_ACK_CORE       (u_dut.u_xing.u_xing_cfg.reg_fsm_hsr_current_state == 2'b10)
 
 // ---- sequencer and AES core
-`define TB_PROBE_SEQ_STATE       8'(u_dut.u_core_dom.u_seq.reg_fsm_seq_current_state)
-`define TB_PROBE_SEQ_IDLE        (u_dut.u_core_dom.u_seq.reg_fsm_seq_current_state == 4'h0)
+`define TB_PROBE_SEQ_STATE       8'(u_dut.u_core_dom.u_seq.w_seq_phase)
+`define TB_PROBE_SEQ_IDLE        (u_dut.u_core_dom.u_seq.w_seq_phase == 4'h0)
 `define TB_PROBE_CORE_CFG_VALID  u_dut.u_core_dom.w_aes_cfg_valid
 `define TB_PROBE_CORE_BATCH_VALID u_dut.u_core_dom.w_aes_in_valid
 `define TB_PROBE_CORE_OUT_VALID  u_dut.u_core_dom.w_aes_out_valid
 `define TB_PROBE_GHASH_VALID     (u_dut.u_core_dom.gen_gcm.u_ghash.i_valid & u_dut.u_core_dom.gen_gcm.u_ghash.o_ready)
-`define TB_PROBE_TAG_VALID       (u_dut.u_core_dom.u_seq.reg_fsm_seq_current_state == 4'h9)
+`define TB_PROBE_TAG_VALID       (u_dut.u_core_dom.u_seq.w_seq_phase == 4'h9)
 `define TB_PROBE_SEQ_DONE        u_dut.u_core_dom.u_seq.w_done_clr
 `define TB_PROBE_OUT_FIFO_PUSH   u_dut.u_core_dom.o_out_wr_en
 `define TB_PROBE_TAG_MATCH       u_dut.u_core_dom.u_seq.i_tag_match

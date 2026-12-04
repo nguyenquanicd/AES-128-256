@@ -60,6 +60,12 @@ module tb_aesgcm_top;
     .PARA_GHASH_ARCH     (C_ARCH),
     .PARA_GHASH_DIGIT_W  (C_DIGIT),
     .PARA_GHASH_PIPE     (C_PIPE),
+    .PARA_GHASH_MUL_IMPL (C_MUL_IMPL),
+    .PARA_AES_ARCH       (C_AES_ARCH),
+    .PARA_AES_SBOX_IMPL  (C_AES_SBOX),
+    .PARA_AES_DIR_MODE   (C_AES_DIR),
+    .PARA_AES_RND_SPLIT  (C_AES_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (C_AES_KSI),
     .PARA_GCM_CTX_MODE   (C_CTX_MODE),
     .PARA_GCM_CTX_NUM    (C_CTX_NUM),
     .PARA_KEY_SIDE_EN    (C_KEY_SIDE),
@@ -118,6 +124,12 @@ module tb_aesgcm_top;
     .PARA_GHASH_ARCH     (C_ARCH),
     .PARA_GHASH_DIGIT_W  (C_DIGIT),
     .PARA_GHASH_PIPE     (C_PIPE),
+    .PARA_GHASH_MUL_IMPL (C_MUL_IMPL),
+    .PARA_AES_ARCH       (C_AES_ARCH),
+    .PARA_AES_SBOX_IMPL  (C_AES_SBOX),
+    .PARA_AES_DIR_MODE   (C_AES_DIR),
+    .PARA_AES_RND_SPLIT  (C_AES_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (C_AES_KSI),
     .PARA_GCM_CTX_MODE   (C_CTX_MODE),
     .PARA_GCM_CTX_NUM    (C_CTX_NUM),
     .PARA_KEY_SIDE_EN    (C_KEY_SIDE),
@@ -195,6 +207,12 @@ module tb_aesgcm_top;
     .PARA_GHASH_ARCH     (C_ARCH),
     .PARA_GHASH_DIGIT_W  (C_DIGIT),
     .PARA_GHASH_PIPE     (C_PIPE),
+    .PARA_GHASH_MUL_IMPL (C_MUL_IMPL),
+    .PARA_AES_ARCH       (C_AES_ARCH),
+    .PARA_AES_SBOX_IMPL  (C_AES_SBOX),
+    .PARA_AES_DIR_MODE   (C_AES_DIR),
+    .PARA_AES_RND_SPLIT  (C_AES_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (C_AES_KSI),
     .PARA_GCM_CTX_MODE   (C_CTX_MODE),
     .PARA_GCM_CTX_NUM    (C_CTX_NUM),
     .PARA_KEY_SIDE_EN    (C_KEY_SIDE),
@@ -302,6 +320,22 @@ module tb_aesgcm_top;
     .o_fail_cnt      (a_fail),
     .o_never_cnt     (a_never)
   );
+
+  always @(posedge o_int_aesgcm) t_int_rise = $time;
+
+  // ------------------------------------------------------------------------------ output entry census
+  // Probe build only: counts the entries written to the output FIFO and those that hold fewer blocks than
+  // there are lanes (early entries of the packer idle flush, DEC-026, and message tails).
+`ifdef TB_PROBE_BIND
+  if (C_LANES > 1) begin : g_pe_census
+    always @(posedge clk_core) begin
+      if (u_dut.u_xing.u_fifo_out.w_cnt_wr_en) begin
+        pe_total <= pe_total + 1;
+        if (int'(u_dut.u_xing.u_fifo_out.w_cnt_wr_data) != C_LANES) pe_partial <= pe_partial + 1;
+      end
+    end
+  end
+`endif
 
   // ------------------------------------------------------------------------------ waveform view
   logic [31:0] wv_pio_din = 32'h0;

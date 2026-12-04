@@ -3,7 +3,7 @@
  * Author       : Nguyen Hung Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-11-25
+ * Date         : 2026-12-03
  * Description  : BUS-domain control (spec 5.1, 5.3 message start, 6.4, 11.3, 12): command decode
  *                of aesgcm_ctrl, legality check at start (ERR-001, the start-time part of ERR-002
  *                and ERR-005), configuration snapshot into the CDC-001 bundle, command bundle of
@@ -26,6 +26,11 @@ module m_aesgcm_bus_ctl #(
   // Parameter values: 0 or 1; default is 1.
   // Parameter unit: none
   parameter logic [31:0] PARA_AES_GCM_EN = 1,
+  // Parameter Description: AES cipher direction built; 0 both, 1 encrypt only (ECB and CBC
+  // decryption are rejected with the configuration error), 2 decrypt only.
+  // Parameter values: 0, 1 or 2; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
   // Parameter Description: release policy; 0 policy A only, 1 policy C only, 2 both.
   // Parameter values: 0, 1 or 2; default is 0.
   // Parameter unit: none
@@ -255,6 +260,9 @@ module m_aesgcm_bus_ctl #(
   logic                     w_start_req;
   logic                     w_res_req;
   logic                     w_cfg_err;
+  logic                     w_cfg_err_nxt;
+  logic                     reg_cfg_err;
+  logic                     w_inv_cipher;
   logic                     w_len_err;
   logic                     w_start_perr;
   logic                     w_res_perr;
@@ -272,6 +280,10 @@ module m_aesgcm_bus_ctl #(
   logic [8:0]               w_in_burst_bytes;
   logic [8:0]               w_out_burst_bytes;
   logic [9:0]               w_in_need;
+  logic [9:0]               reg_in_need;
+  logic [2:0]               w_bpb_log2;
+  logic [9:0]               w_in_blk;
+  logic [9:0]               w_in_ent;
   logic [LPARA_BLK_W-1:0]   w_iv_blk;
   logic [LPARA_BLK_W-1:0]   w_tag_blk;
   logic [LPARA_KEY_W-1:0]   w_key_blk;
@@ -340,8 +352,30 @@ module m_aesgcm_bus_ctl #(
 
   // Bytes per block, blocks per entry, beat width and burst sizes of the configured message.
   assign w_gcm      = (i_cfg_mode == 3'(LPARA_MODE_GCM));
+  assign w_inv_cipher = ((i_cfg_mode == 3'(LPARA_MODE_ECB)) | (i_cfg_mode == 3'(LPARA_MODE_CBC))) &
+                        i_cfg_decipher;
   assign w_feedback = ((i_cfg_mode == 3'(LPARA_MODE_CBC)) & ~i_cfg_decipher) |
                       (i_cfg_mode == 3'(LPARA_MODE_CFB)) | (i_cfg_mode == 3'(LPARA_MODE_OFB));
+
+  // Quotient of a 10-bit value divided by 3, one base-4 digit per step (remainder 0 to 2): five
+  // short steps instead of a divider (DEC-052, item C4).
+  function automatic logic [9:0] f_div3(input logic [9:0] i_value);
+    logic [1:0] w_rm3;
+    logic [3:0] w_val;
+    logic [9:0] w_quo;
+    w_rm3 = 2'd0;
+    w_quo = '0;
+    for (int dig = 4; dig >= 0; dig--) begin
+      w_val = {w_rm3, i_value[2*dig +: 2]};
+      case (w_val)
+        4'd0, 4'd1, 4'd2:   begin w_quo[2*dig +: 2] = 2'd0; w_rm3 = w_val[1:0];          end
+        4'd3, 4'd4, 4'd5:   begin w_quo[2*dig +: 2] = 2'd1; w_rm3 = 2'(w_val - 4'd3);    end
+        4'd6, 4'd7, 4'd8:   begin w_quo[2*dig +: 2] = 2'd2; w_rm3 = 2'(w_val - 4'd6);    end
+        default:            begin w_quo[2*dig +: 2] = 2'd3; w_rm3 = 2'(w_val - 4'd9);    end
+      endcase
+    end
+    return w_quo;
+  endfunction
 
   always_comb begin : p_com_format
     w_bpb = 5'(LPARA_BLK_BYTES);
@@ -355,48 +389,84 @@ module m_aesgcm_bus_ctl #(
     w_out_burst_bytes = 9'(w_beat_bytes) << i_dma_out_burst;
     // Entries needed for one input burst plus the entry being packed.
     // A burst is at most 256 bytes and an entry at most 64 bytes (10-bit by 7-bit divider).
-    w_in_need = ((10'(w_in_burst_bytes) + 10'(7'(w_bpb) * 7'(w_bpe)) - 10'd1) /
-                 10'(7'(w_bpb) * 7'(w_bpe))) + 10'd1;
+    // The entry size is 2^a bytes times 1 to 4 blocks, so
+    // ceil(n / (2^a b)) = ceil(ceil(n / 2^a) / b) and no divider is needed.
+    w_bpb_log2 = 3'd4;
+    if ((i_cfg_mode == 3'(LPARA_MODE_CFB)) && (i_cfg_cfb_seg < 4'd4))
+      w_bpb_log2 = 3'd0;
+    else if (i_cfg_mode == 3'(LPARA_MODE_CFB))
+      w_bpb_log2 = 3'(i_cfg_cfb_seg - 4'd3);
+    // Blocks of the burst, rounded up: the bytes shifted right plus one when low bits are left.
+    w_in_blk = (10'(w_in_burst_bytes) >> w_bpb_log2) +
+               10'(|(w_in_burst_bytes[3:0] & ((4'd1 << w_bpb_log2) - 4'd1)));
+    w_in_ent = '0;
+    case (w_bpe)
+      3'd1:    w_in_ent = w_in_blk;
+      3'd2:    w_in_ent = (w_in_blk + 10'd1) >> 1;
+      3'd3:    w_in_ent = f_div3(w_in_blk + 10'd2);
+      3'd4:    w_in_ent = (w_in_blk + 10'd3) >> 2;
+      default: w_in_ent = '0;
+    endcase
+    w_in_need = w_in_ent + 10'd1;
   end
 
   // ------------------------------------------------------------------- start legality
 
   // Configuration errors of ERR-001 checked at start.
   always_comb begin : p_com_cfg_err
-    w_cfg_err = 1'b0;
+    w_cfg_err_nxt = 1'b0;
     if (i_cfg_mode > 3'(LPARA_MODE_GCM))
-      w_cfg_err = 1'b1;
+      w_cfg_err_nxt = 1'b1;
     if (w_gcm && (PARA_AES_GCM_EN == 0))
-      w_cfg_err = 1'b1;
+      w_cfg_err_nxt = 1'b1;
+    // A build with one AES direction rejects a message that needs the other one: ECB and CBC
+    // decryption need the inverse cipher, every other message the forward cipher.
+    if ((PARA_AES_DIR_MODE == 1) && w_inv_cipher)
+      w_cfg_err_nxt = 1'b1;
+    if ((PARA_AES_DIR_MODE == 2) && !w_inv_cipher)
+      w_cfg_err_nxt = 1'b1;
     if ((i_cfg_mode == 3'(LPARA_MODE_CFB)) && (i_cfg_cfb_seg > 4'(LPARA_CFB_MAX)))
-      w_cfg_err = 1'b1;
+      w_cfg_err_nxt = 1'b1;
     if (!i_cfg_dat_src && (PARA_AXI_EN == 0))
-      w_cfg_err = 1'b1;
-    if (i_dma_in_en && (w_in_need > 10'(PARA_FIFO_DEPTH)))
-      w_cfg_err = 1'b1;
+      w_cfg_err_nxt = 1'b1;
+    if (i_dma_in_en && (reg_in_need > 10'(PARA_FIFO_DEPTH)))
+      w_cfg_err_nxt = 1'b1;
     if (w_gcm) begin
       if ((i_cfg_tag_len > 3'(LPARA_TLEN_MAX)) || (i_cfg_gcm_pass == 2'd3))
-        w_cfg_err = 1'b1;
+        w_cfg_err_nxt = 1'b1;
       if (!reg_klat_vld || (reg_klat_size != i_cfg_key_size) || (reg_klat_tlen != i_cfg_tag_len))
-        w_cfg_err = 1'b1;
+        w_cfg_err_nxt = 1'b1;
       if (!i_cfg_decipher && (i_cfg_gcm_pass != 2'd0))
-        w_cfg_err = 1'b1;
+        w_cfg_err_nxt = 1'b1;
       if (i_cfg_decipher && (i_cfg_gcm_pass == 2'd0) &&
           ((PARA_GCM_REL_POLICY == 0) || i_sec_only))
-        w_cfg_err = 1'b1;
+        w_cfg_err_nxt = 1'b1;
       if (i_cfg_decipher && (i_cfg_gcm_pass != 2'd0) && (PARA_GCM_REL_POLICY == 1))
-        w_cfg_err = 1'b1;
+        w_cfg_err_nxt = 1'b1;
       if ((i_cfg_gcm_pass == 2'd2) && (i_aad_len != '0))
-        w_cfg_err = 1'b1;
+        w_cfg_err_nxt = 1'b1;
       if ((PARA_GCM_CTX_MODE == 0) && (PARA_GCM_CTX_NUM > 0) &&
           (32'(i_cfg_ctx_id) >= PARA_GCM_CTX_NUM))
-        w_cfg_err = 1'b1;
+        w_cfg_err_nxt = 1'b1;
     end else if (i_aad_len != '0) begin
-      w_cfg_err = 1'b1;
+      w_cfg_err_nxt = 1'b1;
     end
   end
 
-  // Length errors detectable at start (ERR-002) and protocol errors of a start (ERR-005).
+    // The configuration check is registered. The configuration registers are written at least one
+  // clock before a start is requested (one bus write per clock, the same assumption as the entry
+  // count of item C4), so the flag holds the check of the final configuration when the start is
+  // judged. It resets to 1 so that no start is accepted before the first check (DEC-052, R3).
+  always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_cfg_err
+    if (!i_rst_n_bus)
+      reg_cfg_err <= 1'b1;
+    else
+      reg_cfg_err <= w_cfg_err_nxt;
+  end
+
+  assign w_cfg_err = reg_cfg_err;
+
+// Length errors detectable at start (ERR-002) and protocol errors of a start (ERR-005).
   assign w_len_err    = ~w_gcm & ((i_data_len == '0) |
                                   (((i_cfg_mode == 3'(LPARA_MODE_ECB)) | (i_cfg_mode == 3'(LPARA_MODE_CBC))) &
                                    (i_data_len[3:0] != 4'd0)));
@@ -494,7 +564,7 @@ module m_aesgcm_bus_ctl #(
   assign o_bpe             = w_start_ok ? w_bpe : 3'(PARA_AES_LANE_NUM);
   assign o_beat_bytes      = w_beat_bytes;
   assign o_out_burst_bytes = w_out_burst_bytes;
-  assign o_in_full_thr     = LPARA_THR_W'(32'(PARA_FIFO_DEPTH) + 32'd1 - 32'(w_in_need));
+  assign o_in_full_thr     = LPARA_THR_W'(32'(PARA_FIFO_DEPTH) + 32'd1 - 32'(reg_in_need));
 
   // DMA conditions of spec 6.3.4.
   assign o_dma_in_cond  = i_dma_in_en & i_in_active & ~i_in_full_thr;
@@ -581,7 +651,12 @@ module m_aesgcm_bus_ctl #(
       reg_klat_tlen  <= '0;
       reg_knew_p     <= 1'b0;
       reg_dat_src    <= 1'b1;
+      reg_in_need    <= '0;
     end else begin
+      // The entry count of one burst is registered: the configuration registers are written at
+      // least two clocks before a start, so the register holds the value of the configuration
+      // when the start is judged (DEC-052, item C4).
+      reg_in_need    <= w_in_need;
       if (w_start_ok || w_res_go || (w_res_ok && (PARA_GCM_CTX_MODE == 1)))
         reg_busy <= 1'b1;
       else if (i_sts_valid && (w_s_msg_end || (w_s_ack && (|reg_cmd_sent[3:2]))))
