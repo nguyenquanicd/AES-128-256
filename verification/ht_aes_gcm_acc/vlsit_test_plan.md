@@ -11,7 +11,7 @@
 
 ## 1. Coverage intent (R-047)
 
-The designer decided: **functional / requirement coverage only, no code coverage** (code coverage status `not_requested`). Targets:
+The designer first decided: **functional / requirement coverage only, no code coverage** (code coverage status `not_requested`). On 2026-12-03 the designer asked for a code coverage of at least 70 %; it was measured with Verilator (README, section Code coverage) and reached it. Targets:
 
 - 100 % of the section 15.2 rows that apply to the built configurations are mapped to an executable testcase with checks (section 4 below).
 - Every applicable assertion is exercised at least once over a full run (`+TEST=ALL`); the run fails when an assertion fails or, in a full run, when an applicable assertion was never exercised (R-025).
@@ -104,6 +104,8 @@ A testcase that does not apply to a build reports **SKIP with the reason from th
 | TEST-034 | TC-08, WF-023 | GCM builds | |
 | TEST-035 | TC-06, FT-011 (export words) | CTX_NUM > 0 | |
 | TEST-036 | TC-02 (Ex. 6), FT-036 (Ex. 5) | Ex. 5 only in build (h) | |
+| TEST-017 (second write address) | FT-038 | AXI builds | |
+| TEST-037 | FT-037 (DEC-026 Ex. 3: pause of the stream with N > 1); TC-06 and TC-07 rely on the same flush | skipped when PARA_AES_LANE_NUM = 1 | |
 
 ## 5. Integrated testcases (R-048)
 

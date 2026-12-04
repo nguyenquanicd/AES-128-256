@@ -172,6 +172,7 @@ task automatic axi_push(input int src, input int nbeats, input int max_beats, in
     end
     done_beats += len;
     tb_in_beats_sent += len;
+    t_last_in = $time;
   end
 endtask
 

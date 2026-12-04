@@ -312,7 +312,7 @@ task automatic pio_move(input int in_words, input int out_words, output bit ok);
     end else if ((pushed < in_words) && !fs[FIFO_IN_FULL]) begin
       for (int j = 0; j < 4; j++) w[8 * j +: 8] = tx_b[pushed * 4 + j];
       apb_wr(A_PIO_DIN, w);
-      pushed++; tb_in_beats_sent++; idle = 0;
+      pushed++; tb_in_beats_sent++; t_last_in = $time; idle = 0;
     end else idle++;
   end
   if (idle >= 20000) begin
@@ -361,6 +361,22 @@ task automatic run_msg(input int path, input int gpass, input int ksrc, input bi
              ev_ok);
   end
 endtask
+
+// A build with one AES direction (PARA_AES_DIR_MODE 1 or 2) rejects with CFG_ERR a legacy message
+// that needs the other direction: ECB and CBC decryption need the inverse cipher; every other
+// message (ECB and CBC encryption, CFB, OFB, CTR and GCM) uses the forward cipher.
+function automatic bit f_msg_dir_unbuilt();
+  bit w_needs_inv;
+  begin
+    w_needs_inv = ((m_mode == M_ECB) || (m_mode == M_CBC)) && (m_dec != 0);
+    if (C_AES_DIR == 1)
+      f_msg_dir_unbuilt = w_needs_inv;
+    else if (C_AES_DIR == 2)
+      f_msg_dir_unbuilt = !w_needs_inv;
+    else
+      f_msg_dir_unbuilt = 1'b0;
+  end
+endfunction
 
 // Start a message whose start is expected to be rejected or to end with an error before data.
 // Data is offered only when the error event does not come within the first polls.

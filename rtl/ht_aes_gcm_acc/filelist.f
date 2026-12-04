@@ -28,9 +28,12 @@
 ../../../VLSIT_OPEN_IP_CORE/010_Async4PhaseHandshake/rtl/m_vlsit_ahs4_src.sv
 ../../../VLSIT_OPEN_IP_CORE/010_Async4PhaseHandshake/rtl/m_vlsit_ahs4_dst.sv
 ../../../VLSIT_OPEN_IP_CORE/010_Async4PhaseHandshake/rtl/m_vlsit_ahs4_top.sv
-../ht_aes128_256/m_aes128_256_aes_round.sv
+../ht_aes128_256/m_aes128_256_sbox.sv
 ../ht_aes128_256/m_aes128_256_key_expand.sv
+../ht_aes128_256/m_aes128_256_key_expand_iter.sv
+../ht_aes128_256/m_aes128_256_aes_round.sv
 ../ht_aes128_256/m_aes128_256_pipe_lane.sv
+../ht_aes128_256/m_aes128_256_iter_lane.sv
 ../ht_aes128_256/m_aes128_256_lane_array.sv
 ../ht_aes128_256/m_aes128_256_batch_core.sv
 ../ht_aes128_256/m_aes128_256_batch_top.sv
@@ -49,11 +52,13 @@ m_aesgcm_pio.sv
 m_aesgcm_axi_win.sv
 m_aesgcm_bus_ctl.sv
 m_aesgcm_bus_dom.sv
+m_aesgcm_clmul.sv
 m_aesgcm_ghash_mul.sv
 m_aesgcm_hpow.sv
 m_aesgcm_ghash.sv
 m_aesgcm_tag.sv
 m_aesgcm_key_sel.sv
+m_aesgcm_cnt_dn.sv
 m_aesgcm_fmt_in.sv
 m_aesgcm_fmt_out.sv
 m_aesgcm_ctx.sv

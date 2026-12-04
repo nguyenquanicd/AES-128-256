@@ -3,13 +3,13 @@
  * Author       : Nguyen Hung Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-11-25
+ * Date         : 2026-12-03
  * Description  : AES-GCM accelerator wrapper with the AXI4 data window
  *                (spec 4, 5.1, 6.2, 14.2): reset synchronizers, generated CSR u_csr, BUS-domain
  *                structure u_bus_dom, crossings u_xing and CORE-domain structure u_core_dom.
  *                Structural top. Illegal parameter values are reported by the verification
  *                checker m_aesgcm_param_check (decision of 2026-11-25, rule P14).
- * Decisions    : DEC-016, DEC-019, DEC-020, DEC-024 (spec section 20).
+ * Decisions    : DEC-016, DEC-019, DEC-020, DEC-024, DEC-027 (spec section 20).
  */
 `timescale 1ns/1ps
 
@@ -38,6 +38,33 @@ module m_aesgcm_acc_axi_top #(
   // Parameter values: 0 or 1; default is 0.
   // Parameter unit: none
   parameter logic [31:0] PARA_GHASH_PIPE = 0,
+  // Parameter Description: structure of the parallel GHASH multiplier; 0 schoolbook array,
+  // 1 Karatsuba.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_GHASH_MUL_IMPL = 0,
+  // Parameter Description: AES lane architecture; 0 unrolled pipeline (one block per clock),
+  // 1 iterative lane (one round hardware, 10 or 14 clocks per block).
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_ARCH = 0,
+  // Parameter Description: AES S-box implementation; 0 table, 1 composite field.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_SBOX_IMPL = 0,
+  // Parameter Description: AES cipher direction built; 0 both, 1 encrypt only (ECB and CBC
+  // decryption are rejected with the configuration error), 2 decrypt only.
+  // Parameter values: 0, 1 or 2; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
+  // Parameter Description: stages or clocks per AES round; 0 one, 1 two.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_RND_SPLIT = 0,
+  // Parameter Description: key-expansion steps per clock; 0 whole schedule in one clock.
+  // Parameter values: 0 to 13; default is 0.
+  // Parameter unit: step
+  parameter logic [31:0] PARA_AES_KEY_EXP_ITER = 0,
   // Parameter Description: context storage; 0 internal slots, 1 export through the CSR.
   // Parameter values: 0 or 1; default is 0.
   // Parameter unit: none
@@ -181,6 +208,7 @@ module m_aesgcm_acc_axi_top #(
   logic [31:0]                            w_b_in_data_len;
   logic                                   w_b_in_drop;
   logic                                   w_b_in_flush;
+  logic                                   w_b_in_hold;
   logic                                   w_b_in_full;
   logic [LPARA_THR_W-1:0]                 w_b_in_full_thr;
   logic                                   w_b_in_full_thr_flag;
@@ -569,6 +597,7 @@ module m_aesgcm_acc_axi_top #(
   m_aesgcm_bus_dom #(
     .PARA_AES_LANE_NUM   (PARA_AES_LANE_NUM),
     .PARA_AES_GCM_EN     (PARA_AES_GCM_EN),
+    .PARA_AES_DIR_MODE   (PARA_AES_DIR_MODE),
     .PARA_GCM_REL_POLICY (PARA_GCM_REL_POLICY),
     .PARA_GHASH_ARCH     (PARA_GHASH_ARCH),
     .PARA_GCM_CTX_MODE   (PARA_GCM_CTX_MODE),
@@ -661,6 +690,7 @@ module m_aesgcm_acc_axi_top #(
     .i_wrsp_valid      (w_b_wrsp_valid),
     .i_wrsp            (w_b_wrsp),
     .o_in_flush        (w_b_in_flush),
+    .o_in_hold         (w_b_in_hold),
     .o_in_load         (w_b_in_load),
     .o_in_aad_len      (w_b_in_aad_len),
     .o_in_data_len     (w_b_in_data_len),
@@ -752,6 +782,7 @@ module m_aesgcm_acc_axi_top #(
     .o_wrsp            (w_b_wrsp),
     .o_sec_only_bus    (w_b_sec_only),
     .i_in_flush        (w_b_in_flush),
+    .i_in_hold         (w_b_in_hold),
     .i_in_load         (w_b_in_load),
     .i_in_aad_len      (w_b_in_aad_len),
     .i_in_data_len     (w_b_in_data_len),
@@ -810,6 +841,12 @@ module m_aesgcm_acc_axi_top #(
     .PARA_GHASH_ARCH    (PARA_GHASH_ARCH),
     .PARA_GHASH_DIGIT_W (PARA_GHASH_DIGIT_W),
     .PARA_GHASH_PIPE    (PARA_GHASH_PIPE),
+    .PARA_GHASH_MUL_IMPL (PARA_GHASH_MUL_IMPL),
+    .PARA_AES_ARCH      (PARA_AES_ARCH),
+    .PARA_AES_SBOX_IMPL (PARA_AES_SBOX_IMPL),
+    .PARA_AES_DIR_MODE  (PARA_AES_DIR_MODE),
+    .PARA_AES_RND_SPLIT (PARA_AES_RND_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (PARA_AES_KEY_EXP_ITER),
     .PARA_GCM_CTX_MODE  (PARA_GCM_CTX_MODE),
     .PARA_GCM_CTX_NUM   (PARA_GCM_CTX_NUM),
     .PARA_KEY_SIDE_EN   (PARA_KEY_SIDE_EN)

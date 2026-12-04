@@ -3,7 +3,7 @@
  * Author       : Nguyen Hung Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-11-25
+ * Date         : 2026-12-03
  * Description  : GHASH accumulator of SP 800-38D Algorithm 2 (spec 9.3, 13.1, DEC-017).
  *                PARA_GHASH_ARCH = 2: aggregated, one entry of k <= PARA_LANE_NUM blocks per
  *                clock, Y <- (Y xor X1) H^k xor X2 H^(k-1) xor ... xor Xk H.
@@ -40,6 +40,10 @@ module m_aesgcm_ghash #(
   // Parameter values: 0 or 1; default is 0; used only for PARA_GHASH_ARCH = 1 or 2.
   // Parameter unit: none
   parameter logic [31:0] PARA_GHASH_PIPE = 0,
+  // Parameter Description: structure of the parallel multiplier; 0 schoolbook array, 1 Karatsuba.
+  // Parameter values: 0 or 1; default is 0; used by PARA_GHASH_ARCH = 1 or 2.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_GHASH_MUL_IMPL = 0,
   localparam logic [31:0] LPARA_BLK_W = 128,
   localparam logic [31:0] LPARA_DATA_W = PARA_LANE_NUM * LPARA_BLK_W,
   localparam logic [31:0] LPARA_POW_NUM = (PARA_GHASH_ARCH == 2) ? PARA_LANE_NUM : 1,
@@ -131,7 +135,8 @@ module m_aesgcm_ghash #(
       // One parallel multiplier per lane.
       m_aesgcm_ghash_mul #(
         .PARA_MUL_SERIAL (32'd0),
-        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W)
+        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W),
+        .PARA_MUL_IMPL   (PARA_GHASH_MUL_IMPL)
       ) u_ghash_mul (
         .i_clk_core   (i_clk_core),
         .i_rst_n_core (i_rst_n_core),
@@ -208,7 +213,8 @@ module m_aesgcm_ghash #(
 
       m_aesgcm_ghash_mul #(
         .PARA_MUL_SERIAL (32'd0),
-        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W)
+        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W),
+        .PARA_MUL_IMPL   (PARA_GHASH_MUL_IMPL)
       ) u_ghash_mul_y (
         .i_clk_core   (i_clk_core),
         .i_rst_n_core (i_rst_n_core),
@@ -342,7 +348,8 @@ module m_aesgcm_ghash #(
 
       m_aesgcm_ghash_mul #(
         .PARA_MUL_SERIAL (32'd0),
-        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W)
+        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W),
+        .PARA_MUL_IMPL   (PARA_GHASH_MUL_IMPL)
       ) u_ghash_mul_0 (
         .i_clk_core   (i_clk_core),
         .i_rst_n_core (i_rst_n_core),
@@ -383,7 +390,8 @@ module m_aesgcm_ghash #(
 
       m_aesgcm_ghash_mul #(
         .PARA_MUL_SERIAL (32'd0),
-        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W)
+        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W),
+        .PARA_MUL_IMPL   (PARA_GHASH_MUL_IMPL)
       ) u_ghash_mul_0 (
         .i_clk_core   (i_clk_core),
         .i_rst_n_core (i_rst_n_core),
@@ -398,7 +406,8 @@ module m_aesgcm_ghash #(
 
       m_aesgcm_ghash_mul #(
         .PARA_MUL_SERIAL (32'd0),
-        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W)
+        .PARA_DIGIT_W    (PARA_GHASH_DIGIT_W),
+        .PARA_MUL_IMPL   (PARA_GHASH_MUL_IMPL)
       ) u_ghash_mul_y (
         .i_clk_core   (i_clk_core),
         .i_rst_n_core (i_rst_n_core),

@@ -3,7 +3,7 @@
  * Author       : Nguyen Hung Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-11-25
+ * Date         : 2026-12-03
  * Description  : CORE-domain structure (spec 5.1, 14.2): sequencer, key store, input and output
  *                formatters, GHASH, tag unit, context engine and the existing AES core
  *                m_aes128_256_batch_top (REF-008). With PARA_AES_GCM_EN = 0 the GHASH unit, the
@@ -35,6 +35,33 @@ module m_aesgcm_core_dom #(
   // Parameter values: 0 or 1; default is 0.
   // Parameter unit: none
   parameter logic [31:0] PARA_GHASH_PIPE = 0,
+  // Parameter Description: structure of the parallel GHASH multiplier; 0 schoolbook array,
+  // 1 Karatsuba.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_GHASH_MUL_IMPL = 0,
+  // Parameter Description: AES lane architecture; 0 unrolled pipeline (one block per clock),
+  // 1 iterative lane (one round hardware, 10 or 14 clocks per block).
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_ARCH = 0,
+  // Parameter Description: AES S-box implementation; 0 table, 1 composite field.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_SBOX_IMPL = 0,
+  // Parameter Description: AES cipher direction built; 0 both, 1 encrypt only (ECB and CBC
+  // decryption are rejected with the configuration error), 2 decrypt only.
+  // Parameter values: 0, 1 or 2; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
+  // Parameter Description: stages or clocks per AES round; 0 one, 1 two.
+  // Parameter values: 0 or 1; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_RND_SPLIT = 0,
+  // Parameter Description: key-expansion steps per clock; 0 whole schedule in one clock.
+  // Parameter values: 0 to 13; default is 0.
+  // Parameter unit: step
+  parameter logic [31:0] PARA_AES_KEY_EXP_ITER = 0,
   // Parameter Description: context storage; 0 internal slots, 1 export through the CSR.
   // Parameter values: 0 or 1; default is 0.
   // Parameter unit: none
@@ -136,17 +163,19 @@ module m_aesgcm_core_dom #(
   logic                         w_aes_zeroize;
   logic                         w_aes_zeroize_done;
   logic                         w_fin_seg;
-  logic [31:0]                  w_fin_rem;
+  logic [7:0]                   w_fin_rem_lo;
+  logic                         w_fin_rem_big;
   logic [4:0]                   w_bpb;
   logic [LPARA_DATA_W-1:0]      w_fin_data;
   logic [PARA_AES_LANE_NUM-1:0] w_fin_mask;
   logic [2:0]                   w_fin_cnt;
-  logic [31:0]                  w_fin_bytes;
+  logic [7:0]                   w_fin_bytes;
   logic                         w_fin_seg_end_unused;
   logic                         w_fin_seg_err;
-  logic [31:0]                  w_fout_rem;
+  logic [7:0]                   w_fout_rem_lo;
+  logic                         w_fout_rem_big;
   logic [LPARA_DATA_W-1:0]      w_fout_data;
-  logic [31:0]                  w_fout_bytes;
+  logic [7:0]                   w_fout_bytes;
   logic                         w_fout_last_unused;
   logic                         w_gh_zeroize;
   logic                         w_gh_clr;
@@ -222,14 +251,16 @@ module m_aesgcm_core_dom #(
     .i_in_empty         (i_in_empty),
     .o_in_rd_en         (o_in_rd_en),
     .o_fin_seg          (w_fin_seg),
-    .o_fin_rem          (w_fin_rem),
+    .o_fin_rem_lo       (w_fin_rem_lo),
+    .o_fin_rem_big      (w_fin_rem_big),
     .o_bpb              (w_bpb),
     .i_fin_data         (w_fin_data),
     .i_fin_mask         (w_fin_mask),
     .i_fin_cnt          (w_fin_cnt),
     .i_fin_bytes        (w_fin_bytes),
     .i_fin_seg_err      (w_fin_seg_err),
-    .o_fout_rem         (w_fout_rem),
+    .o_fout_rem_lo      (w_fout_rem_lo),
+    .o_fout_rem_big     (w_fout_rem_big),
     .i_fout_data        (w_fout_data),
     .i_fout_bytes       (w_fout_bytes),
     .i_out_full         (i_out_full),
@@ -298,7 +329,8 @@ module m_aesgcm_core_dom #(
   ) u_fmt_in (
     .i_ent     (i_in_ent),
     .i_seg_exp (w_fin_seg),
-    .i_rem     (w_fin_rem),
+    .i_rem_lo  (w_fin_rem_lo),
+    .i_rem_big (w_fin_rem_big),
     .i_bpb     (w_bpb),
     .o_data    (w_fin_data),
     .o_mask    (w_fin_mask),
@@ -314,7 +346,8 @@ module m_aesgcm_core_dom #(
   ) u_fmt_out (
     .i_data  (w_aes_out_data),
     .i_mask  (w_aes_out_lane),
-    .i_rem   (w_fout_rem),
+    .i_rem_lo  (w_fout_rem_lo),
+    .i_rem_big (w_fout_rem_big),
     .i_bpb   (w_bpb),
     .o_data  (w_fout_data),
     .o_bytes (w_fout_bytes),
@@ -328,7 +361,8 @@ module m_aesgcm_core_dom #(
       .PARA_LANE_NUM      (PARA_AES_LANE_NUM),
       .PARA_GHASH_ARCH    (PARA_GHASH_ARCH),
       .PARA_GHASH_DIGIT_W (PARA_GHASH_DIGIT_W),
-      .PARA_GHASH_PIPE    (PARA_GHASH_PIPE)
+      .PARA_GHASH_PIPE    (PARA_GHASH_PIPE),
+      .PARA_GHASH_MUL_IMPL (PARA_GHASH_MUL_IMPL)
     ) u_ghash (
       .i_clk_core   (i_clk_core),
       .i_rst_n_core (i_rst_n_core),
@@ -406,7 +440,12 @@ module m_aesgcm_core_dom #(
   // Existing AES core (REF-008) with a 32-bit counter field for inc32.
   m_aes128_256_batch_top #(
     .PARA_AES_LANE_NUM (PARA_AES_LANE_NUM),
-    .PARA_CTR_WIDTH    (LPARA_CTR_W)
+    .PARA_CTR_WIDTH    (LPARA_CTR_W),
+    .PARA_AES_ARCH         (PARA_AES_ARCH),
+    .PARA_AES_SBOX_IMPL    (PARA_AES_SBOX_IMPL),
+    .PARA_AES_DIR_MODE     (PARA_AES_DIR_MODE),
+    .PARA_AES_RND_SPLIT    (PARA_AES_RND_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (PARA_AES_KEY_EXP_ITER)
   ) u_aes_core (
     .i_clk_core             (i_clk_core),
     .i_rst_n_core           (i_rst_n_core),

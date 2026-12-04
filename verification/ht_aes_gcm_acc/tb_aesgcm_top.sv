@@ -60,6 +60,12 @@ module tb_aesgcm_top;
     .PARA_GHASH_ARCH     (C_ARCH),
     .PARA_GHASH_DIGIT_W  (C_DIGIT),
     .PARA_GHASH_PIPE     (C_PIPE),
+    .PARA_GHASH_MUL_IMPL (C_MUL_IMPL),
+    .PARA_AES_ARCH       (C_AES_ARCH),
+    .PARA_AES_SBOX_IMPL  (C_AES_SBOX),
+    .PARA_AES_DIR_MODE   (C_AES_DIR),
+    .PARA_AES_RND_SPLIT  (C_AES_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (C_AES_KSI),
     .PARA_GCM_CTX_MODE   (C_CTX_MODE),
     .PARA_GCM_CTX_NUM    (C_CTX_NUM),
     .PARA_KEY_SIDE_EN    (C_KEY_SIDE),
@@ -118,6 +124,12 @@ module tb_aesgcm_top;
     .PARA_GHASH_ARCH     (C_ARCH),
     .PARA_GHASH_DIGIT_W  (C_DIGIT),
     .PARA_GHASH_PIPE     (C_PIPE),
+    .PARA_GHASH_MUL_IMPL (C_MUL_IMPL),
+    .PARA_AES_ARCH       (C_AES_ARCH),
+    .PARA_AES_SBOX_IMPL  (C_AES_SBOX),
+    .PARA_AES_DIR_MODE   (C_AES_DIR),
+    .PARA_AES_RND_SPLIT  (C_AES_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (C_AES_KSI),
     .PARA_GCM_CTX_MODE   (C_CTX_MODE),
     .PARA_GCM_CTX_NUM    (C_CTX_NUM),
     .PARA_KEY_SIDE_EN    (C_KEY_SIDE),
@@ -195,6 +207,12 @@ module tb_aesgcm_top;
     .PARA_GHASH_ARCH     (C_ARCH),
     .PARA_GHASH_DIGIT_W  (C_DIGIT),
     .PARA_GHASH_PIPE     (C_PIPE),
+    .PARA_GHASH_MUL_IMPL (C_MUL_IMPL),
+    .PARA_AES_ARCH       (C_AES_ARCH),
+    .PARA_AES_SBOX_IMPL  (C_AES_SBOX),
+    .PARA_AES_DIR_MODE   (C_AES_DIR),
+    .PARA_AES_RND_SPLIT  (C_AES_SPLIT),
+    .PARA_AES_KEY_EXP_ITER (C_AES_KSI),
     .PARA_GCM_CTX_MODE   (C_CTX_MODE),
     .PARA_GCM_CTX_NUM    (C_CTX_NUM),
     .PARA_KEY_SIDE_EN    (C_KEY_SIDE),
@@ -216,6 +234,8 @@ module tb_aesgcm_top;
     .AW       (C_AW),
     .AXI_EN   (C_AXI),
     .KEY_SIDE (C_KEY_SIDE),
+    .POLICY   (C_POLICY),
+    .GCM_EN   (C_GCM_EN),
     .PROBES   (C_PROBES)
   ) u_chk (
     .clk_bus         (clk_bus),
@@ -301,6 +321,22 @@ module tb_aesgcm_top;
     .o_never_cnt     (a_never)
   );
 
+  always @(posedge o_int_aesgcm) t_int_rise = $time;
+
+  // ------------------------------------------------------------------------------ output entry census
+  // Probe build only: counts the entries written to the output FIFO and those that hold fewer blocks than
+  // there are lanes (early entries of the packer idle flush, DEC-026, and message tails).
+`ifdef TB_PROBE_BIND
+  if (C_LANES > 1) begin : g_pe_census
+    always @(posedge clk_core) begin
+      if (u_dut.u_xing.u_fifo_out.w_cnt_wr_en) begin
+        pe_total <= pe_total + 1;
+        if (int'(u_dut.u_xing.u_fifo_out.w_cnt_wr_data) != C_LANES) pe_partial <= pe_partial + 1;
+      end
+    end
+  end
+`endif
+
   // ------------------------------------------------------------------------------ waveform view
   logic [31:0] wv_pio_din = 32'h0;
   logic [31:0] wv_pio_dout = 32'h0;
@@ -370,7 +406,7 @@ module tb_aesgcm_top;
   `include "tb_aesgcm_wf.svh"
 
   // ------------------------------------------------------------------------------ dispatcher
-  localparam int NTESTS = 52;
+  localparam int NTESTS = 54;
   string test_list [0:NTESTS-1];
   initial begin
     test_list[0]  = "TC-01"; test_list[1]  = "TC-02"; test_list[2]  = "TC-03";
@@ -382,8 +418,8 @@ module tb_aesgcm_top;
     test_list[18] = "FT-014"; test_list[19] = "FT-015"; test_list[20] = "FT-016";
     test_list[21] = "FT-018"; test_list[22] = "FT-026"; test_list[23] = "FT-028";
     test_list[24] = "FT-029"; test_list[25] = "FT-030"; test_list[26] = "FT-031";
-    test_list[27] = "FT-033"; test_list[28] = "FT-036";
-    for (int i = 0; i < 23; i++) test_list[29 + i] = $sformatf("WF-%03d", i + 1);
+    test_list[27] = "FT-033"; test_list[28] = "FT-036"; test_list[29] = "FT-037"; test_list[30] = "FT-038";
+    for (int i = 0; i < 23; i++) test_list[31 + i] = $sformatf("WF-%03d", i + 1);
   end
 
   time test_t0 = 0;
@@ -434,6 +470,8 @@ module tb_aesgcm_top;
     else if (id == "FT-031") ft031();
     else if (id == "FT-033") ft033();
     else if (id == "FT-036") ft036();
+    else if (id == "FT-037") ft037();
+    else if (id == "FT-038") ft038();
     else if (id == "WF-001") wf001();
     else if (id == "WF-002") wf002();
     else if (id == "WF-003") wf003();

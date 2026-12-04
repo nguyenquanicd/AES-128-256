@@ -3,9 +3,11 @@
  * Author       : Nguyen Hung Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-11-25
+ * Date         : 2026-12-03
  * Description  : GF(2^128) multiplier of GHASH, X * Y of NIST SP 800-38D Algorithm 1.
- *                PARA_MUL_SERIAL = 0: one product per clock, combinational.
+ *                PARA_MUL_SERIAL = 0: one product per clock, combinational; PARA_MUL_IMPL = 1
+ *                builds the carry-less product with Karatsuba (about 46 % of the gates of the
+ *                schoolbook array, a few more logic levels) and a closed-form reduction.
  *                PARA_MUL_SERIAL = 1: digit-serial, PARA_DIGIT_W bits of X per clock (FSM ghs).
  *                Bit 127 of a block is the leftmost bit x0 of SP 800-38D (spec section 9.1).
  */
@@ -20,6 +22,11 @@ module m_aesgcm_ghash_mul #(
   // Parameter values: 4, 8, 16, 32 or 64; default is 16; unused when PARA_MUL_SERIAL = 0.
   // Parameter unit: bit
   parameter logic [31:0] PARA_DIGIT_W = 16,
+  // Parameter Description: structure of the parallel multiplier; 0 = schoolbook AND/XOR array,
+  // 1 = Karatsuba carry-less multiplier with a closed-form reduction.
+  // Parameter values: 0 or 1; default is 0; used only for PARA_MUL_SERIAL = 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_MUL_IMPL = 0,
   localparam logic [31:0] LPARA_BLK_W = 128,
   localparam logic [31:0] LPARA_DIGIT_NUM = LPARA_BLK_W / PARA_DIGIT_W,
   localparam logic [31:0] LPARA_DCNT_W = (LPARA_DIGIT_NUM > 1) ? $clog2(LPARA_DIGIT_NUM) : 1,
@@ -67,11 +74,59 @@ module m_aesgcm_ghash_mul #(
     end
   endfunction
 
+  // x^k mod (x^128 + x^7 + x^2 + x + 1) for k >= 128, built by repeated multiplication by x; used
+  // as an elaboration constant by the Karatsuba structure (a constant function must be declared
+  // at module level).
+  function automatic logic [127:0] f_xpow(input integer i_k);
+    logic [127:0] w_row;
+    begin
+      w_row = 128'h87;
+      for (int idx = 128; idx < i_k; idx++)
+        w_row = {w_row[126:0], 1'b0} ^ (w_row[127] ? 128'h87 : 128'h0);
+      f_xpow = w_row;
+    end
+  endfunction
+
   if (PARA_MUL_SERIAL == 0) begin : gen_parallel
     // Parallel structure: the product is combinational and valid in the same clock as the request.
     assign o_ready = 1'b1;
     assign o_valid = i_valid;
-    assign o_p     = f_gf_mul(i_x, i_y);
+
+    if (PARA_MUL_IMPL == 32'd0) begin : gen_school
+      assign o_p = f_gf_mul(i_x, i_y);
+    end else begin : gen_kar
+      // Reflected bit order: bit 127 of a block is the coefficient of x^0. The 255-bit product is
+      // reduced with x^k mod (x^128 + x^7 + x^2 + x + 1), one constant row per k >= 128.
+      logic [127:0] w_a;
+      logic [127:0] w_b;
+      logic [254:0] w_c;
+      logic [127:0] w_z;
+      logic [127:0] w_term [254:128];
+      logic [127:0] w_acc [254:127];
+
+      for (genvar gen_idx = 0; gen_idx < LPARA_BLK_W; gen_idx++) begin : gen_rev
+        assign w_a[gen_idx] = i_x[LPARA_BLK_W - 1 - gen_idx];
+        assign w_b[gen_idx] = i_y[LPARA_BLK_W - 1 - gen_idx];
+        assign o_p[gen_idx] = w_z[LPARA_BLK_W - 1 - gen_idx];
+      end
+
+      m_aesgcm_clmul #(.PARA_CLMUL_W (LPARA_BLK_W), .PARA_CLMUL_BASE (32'd8)) u_clmul (
+        .i_a (w_a),
+        .i_b (w_b),
+        .o_p (w_c)
+      );
+
+      for (genvar gen_k = 128; gen_k < 255; gen_k++) begin : gen_red
+        assign w_term[gen_k] = w_c[gen_k] ? f_xpow(gen_k) : 128'h0;
+      end
+
+      // XOR of the low half of the product with every selected reduction row.
+      assign w_acc[127] = w_c[127:0];
+      for (genvar gen_r = 128; gen_r < 255; gen_r++) begin : gen_acc
+        assign w_acc[gen_r] = w_acc[gen_r - 1] ^ w_term[gen_r];
+      end
+      assign w_z = w_acc[254];
+    end
   end else begin : gen_serial
     // FSM ghs states: IDLE accepts operands, RUN consumes PARA_DIGIT_W bits of X per clock, DONE
     // presents the product for one clock. The unused encoding 2'b11 recovers to IDLE.

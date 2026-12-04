@@ -7,17 +7,18 @@
 // =================================================================================================
 // TC-09  AXI4 window robustness inside a live GCM message
 //   Priority     : P1
-//   Objective    : illegal bursts (WRAP, reserved type, wrong AxSIZE, wrong window, early WLAST) to
+//   Objective    : illegal bursts (WRAP, reserved type, wrong AxSIZE, wrong window) to
 //                  both windows are answered with SLVERR, consumed completely and leave the FIFOs
 //                  unchanged, while legal FIXED/INCR bursts (up to 256 beats) of the same message
-//                  produce the model output and tag; IDs are echoed; no interrupt event is raised.
-//   Requirements : REQ-IF-002, REQ-IF-003, ERR-008, 6.3.2; IHI0022H A3.2, A3.4.1, Table A3-5, A5.2;
+//                  produce the model output and tag; IDs are echoed; no interrupt event is raised. A separate
+//                  message checks the early-WLAST burst (SLVERR, abort recovers; DEC-029, ERR-010).
+//   Requirements : REQ-IF-002, REQ-IF-003, ERR-008, ERR-010, 6.3.2; IHI0022H A3.2, A3.4.1, Table A3-5, A5.2;
 //                  TEST-017, TEST-031
 //   Config/state : AXI wrapper; reset; BREADY/RREADY back-pressure by seed.
 //   SW sequence  : S04/S05 AES-256 GCM encrypt aad 40, len 2048, dat_src 0; S07; AXI traffic below;
 //                  S10; S11.
 //   Stimulus     : legal INCR AAD burst; WRAP/len 4, reserved/len 2, INCR with size-1, INCR to the
-//                  read window, early WLAST; illegal reads WRAP, wrong size, write window; then the
+//                  read window; illegal reads WRAP, wrong size, write window; then the
 //                  payload in INCR bursts of up to 256 beats with FIXED/INCR reads in parallel.
 //   Failure mode : illegal data pushed or popped, response wrong, ID lost, deadlock, PROTO_ERR.
 //   Method       : AXI-* assertions (AXI-16, AXI-21, AXI-14, AXI-18, AXI-19), model compare.
@@ -32,6 +33,7 @@
 // =================================================================================================
 task automatic tc09();
   bit ok, okw, okr, ev, all1, all2, all3, zd;
+  logic [31:0] v;
   logic [1:0] br, rr;
   logic [C_IW-1:0] bi, id;
   int beat, aad_beats, pay_beats, junk, done_b, len;
@@ -64,9 +66,7 @@ task automatic tc09();
   if (!(ok && (br == 2'b10) && (bi == 4'h7))) all1 = 1'b0;
   axi_write_burst(4'h8, AXI_RD_WIN, 1, AXI_SIZE_FULL, BURST_INCR, junk, 1'b0, br, bi, ok);
   if (!(ok && (br == 2'b10) && (bi == 4'h8))) all1 = 1'b0;
-  axi_write_burst(4'h9, AXI_WR_WIN, 3, AXI_SIZE_FULL, BURST_INCR, junk, 1'b1, br, bi, ok);
-  if (!(ok && (br == 2'b10) && (bi == 4'h9))) all1 = 1'b0;
-  tc_check("TC09-C1", all1, "WRAP, reserved, wrong size, read-window and early-WLAST writes: SLVERR");
+  tc_check("TC09-C1", all1, "WRAP, reserved, wrong size and read-window writes: SLVERR");
   // illegal reads
   axi_read_burst(4'hA, AXI_RD_WIN, 3, AXI_SIZE_FULL, BURST_WRAP, 0, 1'b0, 2000, rr, zd, ok);
   if (!(ok && (rr == 2'b10) && zd)) all2 = 1'b0;
@@ -102,6 +102,18 @@ task automatic tc09();
   tc_check("TC09-C5", tag_full_ok(), "tag = model");
   tc_check("TC09-C6", !raw(EV_PERR) && !raw(EV_LERR) && raw(EV_DONE),
            "no PROTO_ERR or LEN_ERR from bus responses (ERR-008: bus response only)");
+  // Early WLAST (DEC-029, ERR-010): SLVERR, the beats already accepted stay in the stream, so the
+  // message is ended with abort.
+  clear_events();
+  load_msg(0);
+  start_only(PATH_AXI_INCR, 0, 1'b1, 0);
+  axi_write_burst(4'h9, AXI_WR_WIN, 3, AXI_SIZE_FULL, BURST_INCR, junk, 1'b1, br, bi, ok);
+  tc_check("TC09-C7", ok && (br == 2'b10) && (bi == 4'h9),
+           "write burst with an early WLAST: SLVERR after the last beat, BID echoed (ERR-010)");
+  cmd(CTRL_ABORT);
+  apb_poll(A_CTRL, CTRL_ABORT, 32'h0, 400, v, ok);
+  sh_msg_active = 1'b0;
+  tc_check("TC09-C8", ok, "abort accepted after the early-WLAST burst");
   tc_end();
 endtask
 
@@ -133,7 +145,10 @@ endtask
 task automatic tc10();
   bit okall1, okall2, okall3, okall4, okall6, seen_dinr, seen_dour, out_ok, tag_ok;
   int ib, ob, bi0, nmsg, beats;
+  bit dir_ph, ran_dir;
+  int unsigned pe0, pt0, dir_early, dir_total;
   tc_begin("TC-10", 5);
+  ran_dir = 1'b0; dir_early = 0; dir_total = 0;
   load_vectors("TC-10");
   set_pin(1'b0);
   sw_enable((10'h1 << EV_DONE) | EV_ERRS);
@@ -143,9 +158,17 @@ task automatic tc10();
   for (int r = 0; r < v_nrec; r++) begin
     load_msg(r);
     if ((m_mode == M_GCM) && (C_GCM_EN == 0)) continue;
+    if (f_msg_dir_unbuilt()) continue;   // direction not built: covered by TC-11
     ib = r % 4;
     ob = (r % 4) + 1;
     dma_ack_dly_max = (r % 2 == 0) ? 0 : 8;
+    // Directed phase (last record, 12 blocks): an acknowledge delay of up to 15 bus clocks (the limit of
+    // DMA-*-06) on the rise and on the fall leaves gaps of more than the 16-clock idle window of the packer
+    // (DEC-026), so the output FIFO receives early entries with fewer blocks than lanes (DEC-047); the DMA
+    // output condition must still count them exactly.
+    dir_ph = (r == v_nrec - 1);
+    if (dir_ph) begin ib = 0; ob = 1; dma_ack_dly_max = 15; end
+    pe0 = pe_partial; pt0 = pe_total;
     bi0 = dma_bursts_in;
     beats = ceil_div(m_aadlen, 4) + ceil_div(m_dlen, 4);
     if ((m_mode == M_GCM) && m_dec) begin
@@ -173,6 +196,13 @@ task automatic tc10();
     repeat (50) @(posedge clk_bus);
     if ((o_dma_in_req !== 1'b0) || (o_dma_out_req !== 1'b0)) okall6 = 1'b0;
     nmsg++;
+`ifdef TB_PROBE_BIND
+    if (dir_ph && (C_LANES > 1)) begin
+      ran_dir = 1'b1;
+      dir_early = (pe_partial - pe0);
+      dir_total = (pe_total - pt0);
+    end
+`endif
   end
   dma_ack_dly_max = 3;
   tc_check("TC10-C1", okall1 && (nmsg > 0), $sformatf("output = model for %0d messages", nmsg));
@@ -181,6 +211,12 @@ task automatic tc10();
   tc_check("TC10-C4", okall4, "no PROTO_ERR: no PIO overrun or underrun under DMA control");
   tc_check("TC10-C5", seen_dinr && seen_dour, "DMA_IN_RDY and DMA_OUT_RDY raw events raised");
   tc_check("TC10-C6", okall6, "both DMA requests low after the message ended");
+`ifdef TB_PROBE_BIND
+  if ((C_LANES > 1) && ran_dir)
+    tc_check("TC10-C7", dir_early > 0,
+             $sformatf("directed phase: %0d of %0d output entries held fewer blocks than lanes (output = model, C1)",
+                       dir_early, dir_total));
+`endif
   tc_end();
 endtask
 
@@ -193,7 +229,10 @@ endtask
 //                  the next message is correct.
 //   Requirements : REQ-FUNC-001, REQ-ERR-001, ERR-001, ERR-002, 9.2 (CFB bytes); TEST-001, TEST-013
 //                  (dat_src on APB wrapper), TEST-026
-//   Config/state : every build (CFG-LEGACY included); reset.
+//   Config/state : every build (CFG-LEGACY included); reset. With PARA_AES_DIR_MODE 1 or 2 a message
+//                  that needs the removed direction (ECB/CBC decryption, or everything else) must
+//                  end with CFG_ERR code 1 (counted in TC11-C4); the last two records are recovery
+//                  messages, one per direction.
 //   SW sequence  : per record S04 key + key_new, S05 mode, decipher, cfb_seg, IV (4 words), datalen,
 //                  aadlen 0; S07; S08; S10. Error records: ECB len 20, CTR len 0 (LEN_ERR); mode 6,
 //                  aadlen 16, cfb_seg 9 (CFG_ERR); APB wrapper: dat_src = 0 (CFG_ERR).
@@ -212,14 +251,14 @@ endtask
 //   Seed/replay  : +SEED=<n>; +TEST=TC-11
 // =================================================================================================
 task automatic tc11();
-  bit seen, a1, a2, a3, a4, a6;
+  bit seen, a1, a2, a3, a4, a5, a6;
   int path, last;
   tc_begin("TC-11", 5);
   load_vectors("TC-11");
   set_pin(1'b0);
   sw_enable((10'h1 << EV_DONE) | EV_ERRS);
-  a1 = 1'b1; a2 = 1'b1; a3 = 1'b1; a4 = 1'b1; a6 = 1'b1;
-  last = v_nrec - 1;
+  a1 = 1'b1; a2 = 1'b1; a3 = 1'b1; a4 = 1'b1; a5 = 1'b1; a6 = 1'b1;
+  last = v_nrec - 2;   // the last two records are recovery messages (forward and inverse cipher)
   for (int r = 0; r < v_nrec; r++) begin
     load_msg(r);
     path = ((C_AXI == 1) && (r % 2 == 1)) ? PATH_AXI_MIX : PATH_PIO;
@@ -228,14 +267,14 @@ task automatic tc11();
       if (!(seen && (r_err[3:0] == ERRC_LEN))) a3 = 1'b0;
       cmd(CTRL_ABORT);   // ERR-002 recovery: abort, then restart
       repeat (cmd_bound_bus()) @(posedge clk_bus);
-    end else if (m_action != 0) begin
+    end else if ((m_action != 0) || f_msg_dir_unbuilt()) begin
+      // Illegal start, or a message that needs the AES direction this build does not have.
       run_expect_error(path, 0, 10'h1 << EV_CERR, seen);
       if (!(seen && (r_err[3:0] == ERRC_CFG))) a4 = 1'b0;
     end else begin
       run_msg(path, 0, 0, 1'b1, 0, 0);
-      if (r == last) begin
-        tc_check("TC11-C5", run_ok && (r_out_bad == 0) && (r_err[3:0] == ERRC_NONE),
-                 "recovery message after the errors correct, err_code cleared");
+      if (r >= last) begin
+        if (!(run_ok && (r_out_bad == 0) && (r_err[3:0] == ERRC_NONE))) a5 = 1'b0;
       end else if (m_mode == M_CFB) begin
         if (!(run_ok && (r_out_bad == 0))) a2 = 1'b0;
       end else begin
@@ -244,6 +283,7 @@ task automatic tc11();
       if (!raw(EV_DONE) || ((r_raw[9:0] & EV_ERRS) != 0)) a6 = 1'b0;
     end
   end
+  tc_check("TC11-C5", a5, "recovery messages after the errors correct, err_code cleared");
   tc_check("TC11-C1", a1, "ECB, CBC, OFB, CTR outputs equal the model (both directions, key sizes)");
   tc_check("TC11-C2", a2, "CFB segment sizes 1..128 equal the model (DEC-021 byte packing)");
   tc_check("TC11-C3", a3, "ECB tail and CTR length 0: LEN_ERR, code 2");
@@ -420,6 +460,12 @@ task automatic tc13();
     apb_rd(A_TAGIN + 4 * k, v);  if (v != 32'h0) rv_ok = 1'b0;
   end
   tc_check("TC13-C1", rv_ok, "register reset values of the workbook after a reset in the payload phase");
+`ifdef TB_PROBE_BIND
+  // The key valid flag is also reported through a crossing and the BUS key latch decides the start legality,
+  // so a CORE key store that survives a reset is only visible at the store itself (fault_results row 20).
+  tc_check("TC13-C7", (pr_key_ld === 1'b0) && (pr_key_store === 256'h0),
+           "CORE key store emptied by the reset (valid flag and key bits 0)");
+`endif
   sw_enable((10'h1 << EV_DONE) | EV_ERRS);
   load_msg(1);
   sw_program(0, 0, path_dsrc(path), -1, 1'b1, 1'b0, 0);
@@ -491,6 +537,7 @@ task automatic tc14();
   for (int r = 0; r < v_nrec; r++) begin
     load_msg(r);
     if ((m_mode == M_GCM) && (C_GCM_EN == 0)) continue;
+    if (f_msg_dir_unbuilt()) continue;   // direction not built: covered by TC-11
     path = ((C_AXI == 1) && (r != 1)) ? PATH_AXI_MIX : PATH_PIO;
     if ((m_mode == M_GCM) && m_dec) begin
       run_dec_full(path, 1'b1, 0, 0, out_ok, tag_ok);
@@ -545,13 +592,16 @@ endtask
 //     TC15-C1 | PERF-001, PERF-005 | DONE observed | latency <= bound (formula + 2 X_c + data time + polling) | tc_check | at end | above
 //     TC15-C2 | PERF-001 | DONE observed (1 KB) | latency <= bound | tc_check | at end | above
 //     TC15-C3 | REQ-FUNC-002 | each end | output and tag = model | tc_check | 4000 polls | differs
+//     TC15-C4 | PERF-001 | interrupt line rises | unrolled AES lane: last input burst accepted to o_int_aesgcm <= one-block formula + 3 X_c | tc_check | at end | above
 //   Seed/replay  : +SEED=<n>; +TEST=TC-15
 // =================================================================================================
+localparam int TAIL_XC = 3;   // crossings of the tail bound: input, status and the interrupt line
 task automatic tc15();
   bit ok, ev, a3;
   int path, beat, wg, rd;
-  longint lat_ps, bound_ps, t_ps0, t_move;
-  tc_begin("TC-15", 3);
+  longint lat_ps, bound_ps, t_ps0, t_move, tail_ps, tail_bound_ps;
+  bit a4;
+  tc_begin("TC-15", 4);
   tc_skip_if(C_GCM_EN == 0, "GCM not built");
   if (tc_skip != "") begin tc_end(); return; end
   load_vectors("TC-15");
@@ -561,7 +611,7 @@ task automatic tc15();
   sw_enable((10'h1 << EV_DONE) | EV_ERRS);
   wg = axi_wgap_max; rd = axi_rready_dly_max;
   axi_wgap_max = 0; axi_rready_dly_max = 0;
-  a3 = 1'b1;
+  a3 = 1'b1; a4 = 1'b1;
   for (int r = 0; r < 2; r++) begin
     load_msg(r);
     sw_program(0, 0, path_dsrc(path), -1, 1'b1, 1'b1, 0);
@@ -580,12 +630,24 @@ task automatic tc15();
                longint'(8 * (apb_gap_max + 4)) * t_bus_per;
     $display("  PERF-001: latency %0d ps, bound %0d ps (formula %0d core clocks, data %0d ps)",
              lat_ps, bound_ps, perf001_core(m_ksz, m_aadlen, m_dlen), t_move);
+    // Tail latency, read at the interrupt pin (no polling in it): the payload is processed while it arrives, so
+    // what follows the last accepted input burst is the last batch, the length block and the tag, that is the
+    // formula of spec 13.2 for a message of one block, plus the two crossings and the line.
+    tail_ps = longint'(t_int_rise) - longint'(t_last_in);
+    tail_bound_ps = longint'(perf001_core(m_ksz, 0, 16)) * t_core_per +
+                    TAIL_XC * longint'(xc_bus()) * t_bus_per;
+    $display("  PERF-001 tail: %0d ps from the last input burst to o_int, bound %0d ps", tail_ps, tail_bound_ps);
+    // With the iterative AES lane the computation is slower than the data arrives, so the tail is the backlog
+    // of the whole message and spec 13.2 gives no tail bound smaller than C1 and C2: the check is for the
+    // unrolled lane, where the input is the limit.
+    if ((C_AES_ARCH == 0) && !(ev && (tail_ps > 0) && (tail_ps <= tail_bound_ps))) a4 = 1'b0;
     tc_check((r == 0) ? "TC15-C1" : "TC15-C2", ev && (lat_ps <= bound_ps),
              $sformatf("start-to-DONE latency within PERF-001 bound (%0d <= %0d ps)", lat_ps,
                        bound_ps));
     if (!(ok && (cmp_out(0, 0, m_dlen, beat, 1'b1) == 0) && tag_full_ok())) a3 = 1'b0;
   end
   tc_check("TC15-C3", a3, "outputs and tags = model");
+  tc_check("TC15-C4", a4, "tail latency (last input burst to o_int) within the one-block formula + crossings");
   axi_wgap_max = wg; axi_rready_dly_max = rd;
   tc_end();
 endtask

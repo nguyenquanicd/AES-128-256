@@ -93,7 +93,12 @@ task automatic tc01();
            (r_err[3:0] == ERRC_TAG), "modified ciphertext: TAG_FAIL, tag_ok=0, failcnt+1, code 6");
   tc_check("TC01-C7", r_out_bad == 0, "released plaintext equals the model of the modified input");
   // ---- key_new invalidates the verified context: pass 2 without pass 1 is rejected
+  // A good pass 1 first, so that a verified context exists when key_new arrives (a pass 2 already
+  // clears the context, which would hide a key_new that does not invalidate it; fault_results row 2).
   load_msg(0);
+  run_msg(PATH_DMA_AXI, 1, 1, 1'b0, 2, 2);
+  tc_check("TC01-C9", r_sts[STS_VER_OK] && raw(EV_DONE) && (r_err[3:0] == ERRC_NONE),
+           "pass 1 before key_new: ver_ok=1, DONE, code 0 (verified context present)");
   sw_key_new();
   sh_side_window = 1'b1;
   run_expect_error(PATH_AXI_INCR, 2, 10'h1 << EV_PERR, seen);
@@ -516,8 +521,9 @@ task automatic tc07();
   sh_msg_active = 1'b0;
   apb_wr(A_CFG, cfg_word(m_mode, m_dec, m_ksz, 0, path_dsrc(path), 0, m_seg, m_tlc, 0));
   cmd(CTRL_FREE);
-  repeat (50) @(posedge clk_bus);
-  apb_rd(A_STS, v);
+  // The spec gives no latency for free (one core clock per context word plus the crossing): poll
+  // aesgcm_sts.ctx_vld of the slot until it reads 0 before resuming it.
+  apb_poll(A_STS, 32'h0001_0000, 32'h0, 400, v, ok);
   clear_events();
   cmd(CTRL_RESUME);
   wait_event(10'h1 << EV_PERR, 60, seen);

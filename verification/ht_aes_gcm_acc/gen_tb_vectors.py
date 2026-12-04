@@ -235,7 +235,8 @@ def build_sets(g: Gen) -> dict[str, list[Rec]]:
                   g.gcm(0, 1, 0, 0, 32)]
     s["TC-09"] = [g.gcm(0, 1, 0, 40, 2048)]
     s["TC-10"] = [g.gcm(0, 0, 0, 24, 200), g.legacy("CBC", 0, 1, 256), g.gcm(1, 0, 0, 0, 100),
-                  g.legacy("CTR", 0, 0, 77)]
+                  g.legacy("CTR", 0, 0, 77),
+                  g.legacy("CTR", 0, 0, 192)]   # 12 blocks: directed phase (slow acknowledge, early entries)
     tc11 = []
     for ksz in (0, 1):
         for dec in (0, 1):
@@ -251,7 +252,10 @@ def build_sets(g: Gen) -> dict[str, list[Rec]]:
     tc11.append(g.legacy("CBC", 0, 0, 32, action=ACTION["mode6"]))
     tc11.append(g.legacy("CTR", 0, 0, 32, action=ACTION["aad_legacy"]))
     tc11.append(g.legacy("CFB", 0, 0, 32, seg=3, action=ACTION["seg9"]))
-    tc11.append(g.legacy("CBC", 1, 1, 48))   # recovery record after the errors
+    # Two recovery records after the errors: one needs the inverse cipher and one the forward
+    # cipher, so that a build with one AES direction still checks a legal recovery message.
+    tc11.append(g.legacy("CTR", 0, 1, 48))
+    tc11.append(g.legacy("CBC", 1, 1, 48))
     s["TC-11"] = tc11
     s["TC-12"] = [g.legacy("ECB", 0, 0, 16)]
     s["TC-13"] = [g.gcm(0, 0, 0, 16, 1024), g.gcm(0, 0, 0, 16, 64)]
@@ -279,7 +283,7 @@ def build_sets(g: Gen) -> dict[str, list[Rec]]:
     s["WF-003"] = [g.gcm(1, 0, 0, 16, 32, forge="tag_in")]
     s["WF-004"] = [g.gcm(1, 0, 0, 16, 32)]
     s["WF-005"] = [g.gcm(1, 0, 0, 16, 32)]
-    s["WF-006"] = [g.gcm(0, 0, 0, 0, 2048)]
+    s["WF-006"] = [g.gcm(0, 0, 0, 0, 8192)]
     s["WF-007"] = [g.gcm(0, 0, 0, 0, 32)]
     s["WF-008"] = [g.gcm(0, 0, 0, 0, 32)]
     s["WF-009"] = [g.gcm(0, 0, 0, 0, 128)]

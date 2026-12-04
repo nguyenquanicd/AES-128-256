@@ -9,7 +9,7 @@
  *                (output), and the AXI4 window u_axi_win elaborated when PARA_AXI_EN = 1.
  * Deviation    : HIE-02 (SHOULD) - the selection between the PIO beats and the AXI beats and
  *                the idle outputs of the absent window are assigned here.
- * Decisions    : DEC-016, DEC-024 (spec section 20).
+ * Decisions    : DEC-016, DEC-024, DEC-027, DEC-028 (spec section 20).
  */
 `timescale 1ns/1ps
 
@@ -22,6 +22,11 @@ module m_aesgcm_bus_dom #(
   // Parameter values: 0 or 1; default is 1.
   // Parameter unit: none
   parameter logic [31:0] PARA_AES_GCM_EN = 1,
+  // Parameter Description: AES cipher direction built; 0 both, 1 encrypt only (ECB and CBC
+  // decryption are rejected with the configuration error), 2 decrypt only.
+  // Parameter values: 0, 1 or 2; default is 0.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_AES_DIR_MODE = 0,
   // Parameter Description: release policy; 0 policy A only, 1 policy C only, 2 both.
   // Parameter values: 0, 1 or 2; default is 0.
   // Parameter unit: none
@@ -163,6 +168,7 @@ module m_aesgcm_bus_dom #(
   input  wire                                    i_wrsp_valid,
   input  wire  [LPARA_WRSP_W-1:0]                i_wrsp,
   output logic                                   o_in_flush,
+  output logic                                   o_in_hold,
   output logic                                   o_in_load,
   output logic [31:0]                            o_in_aad_len,
   output logic [31:0]                            o_in_data_len,
@@ -251,6 +257,7 @@ module m_aesgcm_bus_dom #(
   m_aesgcm_bus_ctl #(
     .PARA_AES_LANE_NUM   (PARA_AES_LANE_NUM),
     .PARA_AES_GCM_EN     (PARA_AES_GCM_EN),
+    .PARA_AES_DIR_MODE   (PARA_AES_DIR_MODE),
     .PARA_GCM_REL_POLICY (PARA_GCM_REL_POLICY),
     .PARA_GHASH_ARCH     (PARA_GHASH_ARCH),
     .PARA_GCM_CTX_MODE   (PARA_GCM_CTX_MODE),
@@ -344,6 +351,7 @@ module m_aesgcm_bus_dom #(
     .i_wrsp            (i_wrsp),
     .o_dat_src         (w_dat_src),
     .o_in_flush        (o_in_flush),
+    .o_in_hold         (o_in_hold),
     .o_in_load         (o_in_load),
     .o_in_aad_len      (o_in_aad_len),
     .o_in_data_len     (o_in_data_len),
@@ -354,6 +362,7 @@ module m_aesgcm_bus_dom #(
     .i_in_active       (i_in_active),
     .i_in_drop         (i_in_drop),
     .i_in_full         (i_in_full),
+    .i_beat_ready      (i_beat_ready),
     .i_in_full_thr     (i_in_full_thr),
     .o_out_flush       (o_out_flush),
     .o_out_load        (o_out_load),
