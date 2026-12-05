@@ -353,8 +353,15 @@ task automatic ft018();
   k = 0;
   while ((k < nwords) && !full) begin
     apb_rd(A_FIFOSTS, fs);
-    if (fs[FIFO_IN_FULL]) full = 1'b1;
-    else begin
+    if (fs[FIFO_IN_FULL]) begin
+      // A full flag counts only when it stays set: the core is then stalled by the full output
+      // side. While the core still takes entries (slow core clock) the flag can fall again.
+      full = 1'b1;
+      for (int s = 0; s < 40; s++) begin
+        apb_rd(A_FIFOSTS, fs);
+        if (!fs[FIFO_IN_FULL]) full = 1'b0;
+      end
+    end else begin
       for (int j = 0; j < 4; j++) w[8 * j +: 8] = tx_b[k * 4 + j];
       apb_wr(A_PIO_DIN, w);
       k++;
@@ -747,5 +754,83 @@ task automatic ft038();
   tc_check("FT038-C1", ok1 && ok2 && stalled, "AWREADY low while the first response is pending, high after it");
   tc_check("FT038-C2", (br1 == 2'b10) && (bid1 == 4'h1) && (br2 == 2'b10) && (bid2 == 4'h2),
            "both bursts answered with SLVERR and their IDs");
+  tc_end();
+endtask
+
+// =================================================================================================
+// FT-050  Software flush with the read stages of both data FIFOs full (DEC-053, REQ-PERF-004, TEST-050)
+//   Priority     : P1
+//   Objective    : with PARA_FIFO_RDREG = 1 each data FIFO ends in a two-entry stage. When a message is
+//                  aborted or zeroized while the core is stalled by a full output side, every entry of
+//                  both stages must be discarded: no word of the old message may reach the next one.
+//   Method       : message A (4096 bytes) is started over PIO and its input is written until the input
+//                  FIFO stays full (the output side is never read, so the core stalls and both stages
+//                  and both FIFOs fill). Round 0 aborts, round 1 zeroizes (key_new again). After each,
+//                  message B (AAD 16 bytes, 512 bytes) runs to the end and is compared with the model.
+//   Checks       : FT050-C1 round 0 before the abort: input FIFO full and output FIFO not empty |
+//                  FT050-C2 after the abort or zeroize the input FIFO is not full and the output FIFO
+//                  is empty within 200 status reads | FT050-C3 message B after the abort equals the
+//                  model (output and tag) | FT050-C4 message B after the zeroize equals the model
+//   Pass         : all four checks pass; a stale stage entry makes C2 or C3/C4 fail
+//   Seed/replay  : +SEED=<n>; +TEST=FT-050
+task automatic ft050();
+  logic [31:0] v, fs, w;
+  bit ok, full, flushed, pre_ok;
+  int k, nwords, beat;
+  tc_begin("FT-050", 4);
+  tc_skip_if(C_GCM_EN == 0, "GCM vectors used");
+  if (tc_skip != "") begin tc_end(); return; end
+  load_vectors("FT-050");
+  set_pin(1'b0);
+  sw_enable((10'h1 << EV_DONE) | EV_ERRS);
+  beat = 4;
+  for (int rnd = 0; rnd < 2; rnd++) begin
+    load_msg(0);
+    start_only(PATH_PIO, 0, 1'b1, 0);
+    build_tx(0, 0, 0, m_dlen, beat);
+    nwords = tx_n / 4;
+    full = 1'b0;
+    k = 0;
+    while ((k < nwords) && !full) begin
+      apb_rd(A_FIFOSTS, fs);
+      if (fs[FIFO_IN_FULL]) begin
+        full = 1'b1;
+        for (int s = 0; s < 40; s++) begin
+          apb_rd(A_FIFOSTS, fs);
+          if (!fs[FIFO_IN_FULL]) full = 1'b0;
+        end
+      end else begin
+        for (int j = 0; j < 4; j++) w[8 * j +: 8] = tx_b[k * 4 + j];
+        apb_wr(A_PIO_DIN, w);
+        k++;
+      end
+    end
+    apb_rd(A_FIFOSTS, fs);
+    pre_ok = full && fs[FIFO_IN_FULL] && !fs[FIFO_OUT_EMPTY];
+    if (rnd == 0) begin
+      tc_check("FT050-C1", pre_ok, $sformatf("before the abort the input FIFO is full (%0d words written) and the output FIFO holds data", k));
+      cmd(CTRL_ABORT);
+      apb_poll(A_STS, 32'h1, 32'h0, 400, v, ok);
+    end else begin
+      cmd(CTRL_ZEROIZE);
+      apb_poll(A_STS, 32'h29, 32'h08, 400, v, ok);
+    end
+    sh_msg_active = 1'b0;
+    flushed = 1'b0;
+    for (int s = 0; (s < 200) && !flushed; s++) begin
+      apb_rd(A_FIFOSTS, fs);
+      if (!fs[FIFO_IN_FULL] && fs[FIFO_OUT_EMPTY]) flushed = 1'b1;
+    end
+    if (rnd == 0)
+      tc_check("FT050-C2", ok && flushed, "after the abort the input FIFO is not full and the output FIFO is empty");
+    else if (!(ok && flushed))
+      tc_check("FT050-C2", 1'b0, "after the zeroize the input FIFO is not full and the output FIFO is empty");
+    load_msg(1);
+    run_msg(PATH_PIO, 0, 0, 1'b1, 0, 0);
+    if (rnd == 0)
+      tc_check("FT050-C3", run_ok && (r_out_bad == 0) && tag_full_ok(), "message B after the abort equals the model (output and tag)");
+    else
+      tc_check("FT050-C4", run_ok && (r_out_bad == 0) && tag_full_ok(), "message B after the zeroize equals the model (output and tag)");
+  end
   tc_end();
 endtask

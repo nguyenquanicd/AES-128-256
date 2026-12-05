@@ -12,6 +12,7 @@ Synthesizable SystemVerilog of the accelerator specified in [`doc/ht_aes_gcm_acc
 | Module | Function |
 |---|---|
 | `m_aesgcm_bus_dom` | BUS-domain structure: `m_aesgcm_bus_ctl` (command decode, start checks, bundles, status, interrupts, DMA conditions, context export and import), `m_aesgcm_pio`, `m_aesgcm_dma_ch` (x2), `m_aesgcm_axi_win` |
+| `m_aesgcm_rdreg` | Two-entry read stage after the library FIFO read port, elaborated in `m_aesgcm_fifo_in` (CORE) and `m_aesgcm_fifo_out` (BUS) when `PARA_FIFO_RDREG` = 1 (default): the library read enable no longer depends on the consumer read enable (logic-depth cut C8, DEC-053); one added clock, capacity `PARA_FIFO_DEPTH` + 2 entries; cleared by the library output `o_rd_blk` of a software reset |
 | `m_aesgcm_xing` | Crossings: `m_aesgcm_xing_bdl` (x5, FSM hsk and hsr, with `m_aesgcm_hs_xing`), `m_aesgcm_fifo_in` / `m_aesgcm_fifo_out` (with `m_aesgcm_pack` / `m_aesgcm_unpack`), synchronizers of `i_gcm_secure_only` |
 | `m_aesgcm_core_dom` | CORE-domain structure: `m_aesgcm_seq` (FSM seq), `m_aesgcm_key_sel`, `m_aesgcm_fmt_in`, `m_aesgcm_fmt_out`, `m_aesgcm_ghash` (with `m_aesgcm_ghash_mul`, `m_aesgcm_hpow`), `m_aesgcm_tag`, `m_aesgcm_ctx`, AES core |
 | `m_aesgcm_rst_sync` | Reset synchronizer with the test-mode override |

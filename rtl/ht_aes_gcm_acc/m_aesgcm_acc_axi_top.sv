@@ -85,6 +85,11 @@ module m_aesgcm_acc_axi_top #(
   // Parameter values: 8, 16, 32, 64, 128 or 256; default is 16.
   // Parameter unit: entry
   parameter logic [31:0] PARA_FIFO_DEPTH = 16,
+  // Parameter Description: read-side output stage of the data FIFOs (DEC-053); 1 = two-entry stage
+  // (logic-depth cut, one added clock, capacity PARA_FIFO_DEPTH + 2 entries), 0 = none.
+  // Parameter values: 0 or 1; default is 1.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_FIFO_RDREG = 1,
   // Parameter Description: AXI4 data width of the window.
   // Parameter values: 32, 64 or 128; default is 32.
   // Parameter unit: bit
@@ -760,7 +765,8 @@ module m_aesgcm_acc_axi_top #(
   m_aesgcm_xing #(
     .PARA_AES_LANE_NUM (PARA_AES_LANE_NUM),
     .PARA_CLK_ASYNC    (PARA_CLK_ASYNC),
-    .PARA_FIFO_DEPTH   (PARA_FIFO_DEPTH)
+    .PARA_FIFO_DEPTH   (PARA_FIFO_DEPTH),
+    .PARA_FIFO_RDREG   (PARA_FIFO_RDREG)
   ) u_xing (
     .i_clk_bus         (i_clk_bus),
     .i_rst_n_bus       (w_rst_n_bus),

@@ -301,6 +301,8 @@ def build_sets(g: Gen) -> dict[str, list[Rec]]:
     s["WF-021"] = [g.gcm(0, 0, 0, 16, 96)]
     s["WF-022"] = [g.gcm(0, 0, 0, 0, 160)]
     s["WF-023"] = [g.gcm(0, 0, 0, 0, 1024)]
+    # Added last so that the random stream of every earlier ID stays unchanged.
+    s["FT-050"] = [g.gcm(0, 0, 0, 0, 4096), g.gcm(0, 0, 0, 16, 512)]
     return s
 
 

@@ -31,6 +31,7 @@ module m_aesgcm_param_check #(
   parameter logic [31:0] PARA_KEY_SIDE_EN = 0,
   parameter logic [31:0] PARA_CLK_ASYNC = 1,
   parameter logic [31:0] PARA_FIFO_DEPTH = 16,
+  parameter logic [31:0] PARA_FIFO_RDREG = 1,
   parameter logic [31:0] PARA_AXI_DATA_W = 32,
   parameter logic [31:0] PARA_AXI_ID_W = 4,
   parameter logic [31:0] PARA_AXI_ADDR_W = 16
@@ -63,6 +64,9 @@ module m_aesgcm_param_check #(
   if ((PARA_FIFO_DEPTH < 8) || (PARA_FIFO_DEPTH > 256) ||
       ((PARA_FIFO_DEPTH & (PARA_FIFO_DEPTH - 1)) != 0)) begin : gen_err_depth
     $error("PARA_FIFO_DEPTH must be a power of two from 8 to 256");
+  end
+  if (PARA_FIFO_RDREG > 1) begin : gen_err_rdreg
+    $error("PARA_FIFO_RDREG must be 0 or 1");
   end
   if ((PARA_AXI_DATA_W != 32) && (PARA_AXI_DATA_W != 64) && (PARA_AXI_DATA_W != 128)) begin : gen_err_dw
     $error("PARA_AXI_DATA_W must be 32, 64 or 128");

@@ -44,6 +44,7 @@ m_aesgcm_hs_xing.sv
 m_aesgcm_xing_bdl.sv
 m_aesgcm_pack.sv
 m_aesgcm_unpack.sv
+m_aesgcm_rdreg.sv
 m_aesgcm_fifo_in.sv
 m_aesgcm_fifo_out.sv
 m_aesgcm_xing.sv

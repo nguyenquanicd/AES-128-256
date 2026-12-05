@@ -162,7 +162,7 @@ larger than it looks); the final number needs the Design Compiler run.
 |---|---|
 | Composite S-box, forward and inverse, 256 inputs | 0 mismatches |
 | AES-core regression (known-answer vectors, random, latency and throughput checks), rerun on the final RTL: unrolled composite split KSI 1 (B1); iterative composite split KSI 2 (C2) and KSI 1 encrypt only / decrypt only (D1, H8); iterative composite KSI 3, KSI 0 (E3, H7); iterative composite split KSI 13, 4 lanes (E4); iterative table KSI 1, 4 lanes (F5); unrolled composite KSI 0, 4 lanes (K0); unrolled composite KSI 2 decrypt only (D2); 4 lanes unrolled split KSI 2 encrypt only (G6) | all 0 failures; a build that lacks a direction rejects the messages that need it with `CFG_ERR` (the directed protocol checks, which use the forward cipher, are skipped in the decrypt-only build) |
-| GCM acceptance regression (TEST-ALL, 54 tests), default build | 49 pass, 0 fail, 5 skip, 0 assertion failures |
+| GCM acceptance regression (TEST-ALL, 54 tests; 55 since FT-050 and the read stage of DEC-053, not re-measured for this build), default build | 49 pass, 0 fail, 5 skip, 0 assertion failures |
 | GCM, Karatsuba GHASH | 49 / 0 / 5, 0 assertion failures |
 | GCM, CFG-800 options (iterative, composite, split, KSI 1) + Karatsuba | 49 / 0 / 5, 0 assertion failures |
 | GCM, unrolled split KSI 2 + Karatsuba | 49 / 0 / 5, 0 assertion failures |

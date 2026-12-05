@@ -106,6 +106,7 @@ A testcase that does not apply to a build reports **SKIP with the reason from th
 | TEST-036 | TC-02 (Ex. 6), FT-036 (Ex. 5) | Ex. 5 only in build (h) | |
 | TEST-017 (second write address) | FT-038 | AXI builds | |
 | TEST-037 | FT-037 (DEC-026 Ex. 3: pause of the stream with N > 1); TC-06 and TC-07 rely on the same flush | skipped when PARA_AES_LANE_NUM = 1 | |
+| TEST-050 | FT-050 (software flush with both read stages full, DEC-053; library `o_rd_blk` clears the stage valids; next packet correct, no stale word) | all builds with PARA_FIFO_RDREG = 1 (the stage is a wire-through at 0, the test then checks only the flush) | mutants m1/m2 of `m_aesgcm_rdreg` must fail it |
 
 ## 5. Integrated testcases (R-048)
 

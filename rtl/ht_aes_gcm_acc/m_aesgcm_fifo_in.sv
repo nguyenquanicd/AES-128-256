@@ -8,8 +8,11 @@
  *                bus-side packer m_aesgcm_pack and one library FIFO of PARA_FIFO_DEPTH entries;
  *                m_vlsit_afifo_top for asynchronous clocks, m_vlsit_sfifo_top for related clocks.
  *                The FIFO write side and its software reset (flush) are in the BUS domain; the
- *                show-ahead read side is in the CORE domain. Structural module.
- * Decisions    : DEC-016, DEC-018, DEC-024, DEC-027 (spec section 20).
+ *                show-ahead read side is in the CORE domain. With PARA_FIFO_RDREG = 1 the read
+ *                side ends in the two-entry stage m_aesgcm_rdreg (the library read enable no
+ *                longer depends on i_rd_en; one added CORE clock; capacity PARA_FIFO_DEPTH + 2
+ *                entries; the stage is cleared by the library output o_rd_blk). Structural module.
+ * Decisions    : DEC-016, DEC-018, DEC-024, DEC-027, DEC-053 (spec section 20).
  */
 `timescale 1ns/1ps
 
@@ -26,6 +29,11 @@ module m_aesgcm_fifo_in #(
   // Parameter values: 0 or 1; default is 1.
   // Parameter unit: none
   parameter logic [31:0] PARA_CLK_ASYNC = 1,
+  // Parameter Description: read-side output stage; 1 = two-entry stage after the library FIFO
+  // (logic-depth cut, one added CORE clock, capacity PARA_FIFO_DEPTH + 2 entries), 0 = none.
+  // Parameter values: 0 or 1; default is 1.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_FIFO_RDREG = 1,
   localparam logic [31:0] LPARA_BLK_W = 128,
   localparam logic [31:0] LPARA_ENT_W = PARA_LANE_NUM * LPARA_BLK_W + PARA_LANE_NUM + 2,
   localparam logic [31:0] LPARA_THR_W = $clog2(PARA_FIFO_DEPTH) + 1,
@@ -73,6 +81,11 @@ module m_aesgcm_fifo_in #(
   logic                   w_sw_rst_busy_unused;
   logic                   w_empty_thr_unused;
   logic                   w_underflow_unused;
+  logic                   w_lib_rd_en;
+  logic [LPARA_ENT_W-1:0] w_lib_data;
+  logic                   w_lib_empty;
+  logic                   w_lib_blk;
+  logic [1:0]             w_stage_cnt_unused;
 
   // Bus-side packer: beats to entries.
   m_aesgcm_pack #(
@@ -118,12 +131,13 @@ module m_aesgcm_fifo_in #(
       .o_sw_rst_busy (w_sw_rst_busy_unused),
       .i_clk_rd      (i_clk_core),
       .i_rst_n_rd    (i_rst_n_core),
-      .i_rd_en       (i_rd_en),
+      .i_rd_en       (w_lib_rd_en),
       .i_empty_thr   ({LPARA_THR_W{1'b0}}),
-      .o_rd_data     (o_rd_data),
-      .o_empty       (o_empty),
+      .o_rd_data     (w_lib_data),
+      .o_empty       (w_lib_empty),
       .o_empty_thr   (w_empty_thr_unused),
-      .o_underflow   (w_underflow_unused)
+      .o_underflow   (w_underflow_unused),
+      .o_rd_blk      (w_lib_blk)
     );
   end else begin : gen_sync
     // Related clocks: synchronous two-clock FIFO of the library.
@@ -145,13 +159,32 @@ module m_aesgcm_fifo_in #(
       .o_sw_rst_busy (w_sw_rst_busy_unused),
       .i_clk_rd      (i_clk_core),
       .i_rst_n_rd    (i_rst_n_core),
-      .i_rd_en       (i_rd_en),
+      .i_rd_en       (w_lib_rd_en),
       .i_empty_thr   ({LPARA_THR_W{1'b0}}),
-      .o_rd_data     (o_rd_data),
-      .o_empty       (o_empty),
+      .o_rd_data     (w_lib_data),
+      .o_empty       (w_lib_empty),
       .o_empty_thr   (w_empty_thr_unused),
-      .o_underflow   (w_underflow_unused)
+      .o_underflow   (w_underflow_unused),
+      .o_rd_blk      (w_lib_blk)
     );
   end
+
+  // Read-side output stage (two entries, or a wire-through when PARA_FIFO_RDREG = 0): the library
+  // read enable does not depend on i_rd_en when the stage is present.
+  m_aesgcm_rdreg #(
+    .PARA_DATA_W (LPARA_ENT_W),
+    .PARA_STAGE  (PARA_FIFO_RDREG)
+  ) u_rdreg (
+    .i_clk_rd    (i_clk_core),
+    .i_rst_n_rd  (i_rst_n_core),
+    .i_lib_empty (w_lib_empty),
+    .i_lib_blk   (w_lib_blk),
+    .i_lib_data  (w_lib_data),
+    .o_lib_rd_en (w_lib_rd_en),
+    .i_rd_en     (i_rd_en),
+    .o_rd_data   (o_rd_data),
+    .o_empty     (o_empty),
+    .o_cnt       (w_stage_cnt_unused)
+  );
 
 endmodule
