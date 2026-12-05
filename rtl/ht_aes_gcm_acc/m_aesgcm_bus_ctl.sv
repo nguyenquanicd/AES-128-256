@@ -264,6 +264,8 @@ module m_aesgcm_bus_ctl #(
   logic                     reg_cfg_err;
   logic                     w_inv_cipher;
   logic                     w_len_err;
+  logic                     w_len_err_nxt;
+  logic                     reg_len_err;
   logic                     w_start_perr;
   logic                     w_res_perr;
   logic                     w_start_ok;
@@ -466,8 +468,19 @@ module m_aesgcm_bus_ctl #(
 
   assign w_cfg_err = reg_cfg_err;
 
-// Length errors detectable at start (ERR-002) and protocol errors of a start (ERR-005).
-  assign w_len_err    = ~w_gcm & ((i_data_len == '0) |
+  // The length check is registered in the same way as the configuration check and for the same
+  // reason (DEC-052, R3): the length and mode registers are written before the start request.
+  always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_len_err
+    if (!i_rst_n_bus)
+      reg_len_err <= 1'b1;
+    else
+      reg_len_err <= w_len_err_nxt;
+  end
+
+  assign w_len_err = reg_len_err;
+
+  // Length errors detectable at start (ERR-002) and protocol errors of a start (ERR-005).
+  assign w_len_err_nxt = ~w_gcm & ((i_data_len == '0) |
                                   (((i_cfg_mode == 3'(LPARA_MODE_ECB)) | (i_cfg_mode == 3'(LPARA_MODE_CBC))) &
                                    (i_data_len[3:0] != 4'd0)));
   assign w_start_perr = reg_busy | (w_gcm & (i_cfg_gcm_pass == 2'd2) & ~o_sts_ver_ok);

@@ -184,6 +184,29 @@ LEGACY, `cfg_g3_1.log` AXI128, `cfg_g4_1..3.log` metastability seeds 1..3): same
 synchronizers of the block-count FIFO (`u_afifo_cnt`). Sync + iterative builds (TC-10 included) are listed in
 `doc/ht_aes_gcm_acc/timing_area_analysis_800MHz.md`, section 7.
 
+## Logic-depth program (2026-12-05)
+
+Cuts of REQ-PERF-004 in the RTL (registered configuration and length checks, registered counter flags in `cnt_dn`,
+the GHASH flop `reg_last`, the flat error priority in `m_aesgcm_seq`) were each checked before the full regression:
+
+| Check | Result |
+|---|---|
+| `cnt_dn` flags against the exact model (iverilog co-simulation, 3 seeds, 3 M cycles each, with mutants) | 0 differences, mutants caught |
+| `reg_last` against `(reg_sidx + 1 == reg_scnt)` (iverilog model, 2 M random cycles) | 0 differences |
+| Error priority, old chain against the flat form (exhaustive, 512 input combinations) | 0 differences |
+
+Regressions on the final RTL of that day (`+TEST=ALL`, CFG-800-LITE options, seeds 1 and 2; `logs/cfg_w0_1.log`,
+`cfg_w1_1.log`, `cfg_wpf_1.log`):
+
+| Build | PASS | FAIL | SKIP | Assertion failures | Never exercised |
+|---|---|---|---|---|---|
+| `TB_CFG_MIN` with the options, seed 1 | 32 | 0 | 22 | 0 | 0 |
+| the same with `TB_AES_DIR=1`, seed 2 | 32 | 0 | 22 | 0 | 0 |
+| unrolled perf options (`TB_AES_ARCH=0`), seed 1 | 49 | 0 | 5 | 0 | 0 |
+
+The depth measurements follow the method of `depth_tools` (Yosys with yosys-slang, ABC area mapping to 2-input gates,
+levels counted from flop to flop). A run whose final ABC script adds `balance` gives the same control depth, 22 levels.
+
 ## Code coverage (2026-12-03)
 
 Requested target: at least 70 %. Method: Verilator 5.053 `--coverage-line` (line and branch points; the toggle
