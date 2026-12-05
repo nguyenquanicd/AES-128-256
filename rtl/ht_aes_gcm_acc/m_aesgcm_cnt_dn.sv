@@ -52,6 +52,19 @@ module m_aesgcm_cnt_dn (
   logic [7:0] w_sub_b;
   logic [7:0] w_lo_nxt;
   logic       w_borrow;
+  logic       reg_zr0;
+  logic       reg_zr1;
+  logic       reg_or0;
+  logic       reg_or1;
+  logic [7:0] w_p1_nxt;
+  logic [7:0] w_p2_nxt;
+  logic [7:0] w_p3_nxt;
+  logic       w_pb2_nxt;
+  logic       w_pb3_nxt;
+  logic       w_zero_b0;
+  logic       w_zero_b1;
+  logic       w_one_b0;
+  logic       w_one_b1;
   logic       w_hi_zero;
   logic       w_hi_one;
 
@@ -66,14 +79,32 @@ module m_aesgcm_cnt_dn (
   // The exact upper value is {p3, p2, p1} minus pb1, pb2 * 2^8 and pb3 * 2^16. Every part is
   // 8 bits and a pending borrow is 1 bit, so the upper value is zero exactly when each part
   // equals its pending borrow, and one exactly when the lowest part is 1 + pb1 and the others
-  // equal their borrows.
-  // Upper value is zero or one.
-  assign w_hi_zero = (reg_p1 == {7'd0, reg_pb1}) & (reg_p2 == {7'd0, reg_pb2}) &
-                     (reg_p3 == {7'd0, reg_pb3});
-  assign w_hi_one  = (reg_p1 == (8'd1 + {7'd0, reg_pb1})) & (reg_p2 == {7'd0, reg_pb2}) &
-                     (reg_p3 == {7'd0, reg_pb3});
+  // equal their borrows. The result for the next state is registered twice, once for a next
+  // lowest borrow of 0 and once for 1 (DEC-052, item R1); the borrow that is not known yet is
+  // registered in the same clock, so the flag is one multiplexer after flops and the late
+  // borrow does not enter the cone of the flag registers.
 
-  // Exact outputs: flags are derived from the stored parts and the pending borrows.
+  // Parts and higher borrows of the next state (the new lowest borrow is not needed here).
+  assign w_p1_nxt  = reg_pb1 ? (reg_p1 - 8'd1) : reg_p1;
+  assign w_p2_nxt  = reg_pb2 ? (reg_p2 - 8'd1) : reg_p2;
+  assign w_p3_nxt  = reg_pb3 ? (reg_p3 - 8'd1) : reg_p3;
+  assign w_pb2_nxt = reg_pb1 & (reg_p1 == 8'd0);
+  assign w_pb3_nxt = reg_pb2 & (reg_p2 == 8'd0);
+
+  // Upper value zero or one for the next state, for a next lowest borrow of 0 and of 1.
+  assign w_zero_b0 = (w_p1_nxt == 8'd0) & (w_p2_nxt == {7'd0, w_pb2_nxt}) &
+                     (w_p3_nxt == {7'd0, w_pb3_nxt});
+  assign w_zero_b1 = (w_p1_nxt == 8'd1) & (w_p2_nxt == {7'd0, w_pb2_nxt}) &
+                     (w_p3_nxt == {7'd0, w_pb3_nxt});
+  assign w_one_b0  = w_zero_b1;
+  assign w_one_b1  = (w_p1_nxt == 8'd2) & (w_p2_nxt == {7'd0, w_pb2_nxt}) &
+                     (w_p3_nxt == {7'd0, w_pb3_nxt});
+
+  // The borrow of the lowest part is a flop (reg_pb1) and selects the registered result.
+  assign w_hi_zero = reg_pb1 ? reg_zr1 : reg_zr0;
+  assign w_hi_one  = reg_pb1 ? reg_or1 : reg_or0;
+
+  // Exact outputs.
   assign o_lo      = reg_p0;
   assign o_bit8    = reg_p1[0] ^ reg_pb1;
   assign o_big     = ~w_hi_zero;
@@ -92,6 +123,10 @@ module m_aesgcm_cnt_dn (
       reg_pb1 <= 1'b0;
       reg_pb2 <= 1'b0;
       reg_pb3 <= 1'b0;
+      reg_zr0 <= 1'b1;
+      reg_zr1 <= 1'b0;
+      reg_or0 <= 1'b0;
+      reg_or1 <= 1'b0;
     end else if (i_load) begin
       reg_p0  <= i_load_val[7:0];
       reg_p1  <= i_load_val[15:8];
@@ -100,7 +135,15 @@ module m_aesgcm_cnt_dn (
       reg_pb1 <= 1'b0;
       reg_pb2 <= 1'b0;
       reg_pb3 <= 1'b0;
+      reg_zr0 <= (i_load_val[31:8] == 24'd0);
+      reg_zr1 <= (i_load_val[31:8] == 24'd0);
+      reg_or0 <= (i_load_val[31:16] == 16'd0) & (i_load_val[15:8] == 8'd1);
+      reg_or1 <= (i_load_val[31:16] == 16'd0) & (i_load_val[15:8] == 8'd1);
     end else begin
+      reg_zr0 <= w_zero_b0;
+      reg_zr1 <= w_zero_b1;
+      reg_or0 <= w_one_b0;
+      reg_or1 <= w_one_b1;
       reg_p0  <= w_lo_nxt;
       reg_pb1 <= w_borrow;
       if (reg_pb1)

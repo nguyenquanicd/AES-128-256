@@ -250,6 +250,7 @@ module m_aesgcm_ghash #(
     logic [2:0]              reg_scnt;
     logic [2:0]              reg_sidx;
     logic                    reg_busy;
+    logic                    reg_last;
     logic [LPARA_BLK_W-1:0]  w_blk;
     logic                    w_step;
     logic                    w_step_last;
@@ -263,8 +264,11 @@ module m_aesgcm_ghash #(
       end
     end
 
-    // A new entry is taken when the serializer is empty or hashes its last block now.
-    assign w_step_last = w_step & ((reg_sidx + 3'd1) == reg_scnt);
+    // A new entry is taken when the serializer is empty or hashes its last block now. reg_last
+    // holds (reg_sidx + 1 == reg_scnt) at all times (3-bit arithmetic), updated together with the
+    // index and the count, so the ready output does not wait for an adder and a compare
+    // (REQ-PERF-004).
+    assign w_step_last = w_step & reg_last;
     assign o_ready     = ~reg_busy | w_step_last;
 
     // Serializer register.
@@ -274,11 +278,13 @@ module m_aesgcm_ghash #(
         reg_scnt  <= '0;
         reg_sidx  <= '0;
         reg_busy  <= 1'b0;
+        reg_last  <= 1'b0;
       end else if (i_clr) begin
         reg_sdata <= '0;
         reg_scnt  <= '0;
         reg_sidx  <= '0;
         reg_busy  <= 1'b0;
+        reg_last  <= 1'b0;
       end else begin
         casez ({w_fire, w_step})
           2'b1?: begin
@@ -286,9 +292,11 @@ module m_aesgcm_ghash #(
             reg_scnt  <= w_cnt;
             reg_sidx  <= '0;
             reg_busy  <= (w_cnt != 3'd0);
+            reg_last  <= (w_cnt == 3'd1);
           end
           2'b01: begin
             reg_sidx <= reg_sidx + 3'd1;
+            reg_last <= ((reg_sidx + 3'd2) == reg_scnt);
             if (w_step_last)
               reg_busy <= 1'b0;
           end

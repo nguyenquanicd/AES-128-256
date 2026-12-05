@@ -382,6 +382,12 @@ module m_aesgcm_seq #(
   err_type_def              w_err_new;
   logic [3:0]               w_err_core_new;
   logic                     w_fatal_new;
+  logic                     w_c_ctr;
+  logic                     w_c_core;
+  logic                     w_c_key;
+  logic                     w_c_len;
+  logic                     w_c_proto;
+  logic                     w_c_tag;
   logic                     w_cmd_abort;
   logic                     w_cmd_zero;
   logic                     w_cmd_susp;
@@ -783,49 +789,39 @@ module m_aesgcm_seq #(
 
   // ------------------------------------------------------------------- errors and events
 
-  // New events and errors of this clock; the lowest error ID wins (spec 12).
+  // The six error sources of this clock. They are independent of each other, so the winner of the
+  // error code is chosen in one step from the flags and not along a chain of compares.
+  assign w_c_ctr   = i_aes_err_valid & (i_aes_err_code == 4'(LPARA_CORE_ERR_CTR));
+  assign w_c_core  = i_aes_err_valid & (i_aes_err_code != 4'(LPARA_CORE_ERR_CTR));
+  assign w_c_key   = (w_in_key) & i_key_err;
+  assign w_c_len   = o_in_rd_en & i_fin_seg_err;
+  assign w_c_proto = ((w_in_key) & reg_first & (reg_pass == 2'd2) & w_gcm & ~reg_vc_valid) |
+                     ((w_in_rest) & reg_first & ~w_slot_vld) |
+                     (w_nx_abrt & ~w_g1 & ~w_in_abrt);
+  assign w_c_tag   = (w_in_tag) & reg_dec & ~i_tag_match;
+
+  // New events and errors of this clock. The error code that is kept follows a fixed priority:
+  // length, counter, key, protocol, core, tag (the order the code has always had: the length error
+  // overwrites, key and protocol replace a core error, a tag error only fills an empty code).
   always_comb begin : p_com_err
-    w_evt_new      = '0;
-    w_err_new      = ENUM_ERR_NONE;
-    w_err_core_new = '0;
-    w_fatal_new    = 1'b0;
-    if (i_aes_err_valid) begin
-      w_fatal_new = 1'b1;
-      if (i_aes_err_code == 4'(LPARA_CORE_ERR_CTR)) begin
-        w_evt_new[LPARA_EVT_CEXH] = 1'b1;
-        w_err_new = ENUM_ERR_CTR;
-      end else begin
-        w_evt_new[LPARA_EVT_PERR] = 1'b1;
-        w_err_new      = ENUM_ERR_CORE;
-        w_err_core_new = i_aes_err_code;
-      end
-    end
-    if ((w_in_key) && i_key_err) begin
-      w_fatal_new = 1'b1;
-      w_evt_new[LPARA_EVT_KERR] = 1'b1;
-      if ((w_err_new == ENUM_ERR_NONE) || (w_err_new > ENUM_ERR_KEY))
-        w_err_new = ENUM_ERR_KEY;
-    end
-    if (o_in_rd_en && i_fin_seg_err) begin
-      w_fatal_new = 1'b1;
-      w_evt_new[LPARA_EVT_LERR] = 1'b1;
-      w_err_new = ENUM_ERR_LEN;
-    end
-    if (((w_in_key) && reg_first && (reg_pass == 2'd2) &&
-         w_gcm && !reg_vc_valid) ||
-        ((w_in_rest) && reg_first &&
-         !w_slot_vld) ||
-        (w_nx_abrt && !w_g1 && ~w_in_abrt)) begin
-      w_fatal_new = 1'b1;
-      w_evt_new[LPARA_EVT_PERR] = 1'b1;
-      if ((w_err_new == ENUM_ERR_NONE) || (w_err_new > ENUM_ERR_PROTO))
-        w_err_new = ENUM_ERR_PROTO;
-    end
-    if ((w_in_tag) && reg_dec && !i_tag_match) begin
-      w_evt_new[LPARA_EVT_TAGF] = 1'b1;
-      if (w_err_new == ENUM_ERR_NONE)
-        w_err_new = ENUM_ERR_TAG;
-    end
+    w_evt_new                 = '0;
+    w_err_new                 = ENUM_ERR_NONE;
+    w_evt_new[LPARA_EVT_CEXH] = w_c_ctr;
+    w_evt_new[LPARA_EVT_PERR] = w_c_core | w_c_proto;
+    w_evt_new[LPARA_EVT_KERR] = w_c_key;
+    w_evt_new[LPARA_EVT_LERR] = w_c_len;
+    w_evt_new[LPARA_EVT_TAGF] = w_c_tag;
+    w_fatal_new               = i_aes_err_valid | w_c_key | w_c_len | w_c_proto;
+    w_err_core_new            = w_c_core ? i_aes_err_code : 4'd0;
+    casez ({w_c_len, w_c_ctr, w_c_key, w_c_proto, w_c_core, w_c_tag})
+      6'b1?????: w_err_new = ENUM_ERR_LEN;
+      6'b01????: w_err_new = ENUM_ERR_CTR;
+      6'b001???: w_err_new = ENUM_ERR_KEY;
+      6'b0001??: w_err_new = ENUM_ERR_PROTO;
+      6'b00001?: w_err_new = ENUM_ERR_CORE;
+      6'b000001: w_err_new = ENUM_ERR_TAG;
+      default:   w_err_new = ENUM_ERR_NONE;
+    endcase
     // DONE leaves in the last report of the message, when the sequencer is back in IDLE (phase,
     // busy and tag are then final and no later report changes them, DEC-036).
     if ((w_in_idle) && reg_done_p)
