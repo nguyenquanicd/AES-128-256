@@ -1,0 +1,34 @@
+{
+  "json_version": 2,
+  "module_name": "m_vlsit_apbdec",
+  "address_width": 16,
+  "data_width": 32,
+  "write_strobe": 4,
+  "address_rebase": 1,
+  "register_inputs": 0,
+  "register_outputs": 0,
+  "slaves": [
+    {
+      "name": "aes",
+      "start": "0x0",
+      "end": "0xFFF",
+      "start_val": 0,
+      "end_val": 4095,
+      "size_bytes": 4096,
+      "size": "4 KB",
+      "address_width": 12,
+      "description": "AES-GCM CSR window, 4 KB"
+    },
+    {
+      "name": "des",
+      "start": "0x1000",
+      "end": "0x10FF",
+      "start_val": 4096,
+      "end_val": 4351,
+      "size_bytes": 256,
+      "size": "256 B",
+      "address_width": 8,
+      "description": "DES CSR window, 256 B"
+    }
+  ]
+}

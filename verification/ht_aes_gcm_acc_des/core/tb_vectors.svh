@@ -1,0 +1,1212 @@
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h0123456789ABCDEF111111111111111122222222222222220000000000000000; tc_iv = 128'h00000000000000000000000000000000; tc_n = 1;
+    tc_in[0] = 64'h4E6F772069732074; tc_exp[0] = 64'h3FA40E8A984D4815;
+    run_case("nist_kat_des_ecb_enc");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h91B7594B2365B1F5CD613F31D9F16BDF1127C5D1C387BBC50000000000000000; tc_iv = 128'h1E2FEB89414C343C0000000000000000; tc_n = 1;
+    tc_in[0] = 64'hC2CE6F447ED4D57B; tc_exp[0] = 64'h307425E2DEE92243;
+    run_case("c0_ko0_m0_d0_n1");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h79E511617311D9A3612F7797A7CFCD1B35BF992DC9E9C7170000000000000000; tc_iv = 128'h7CE42C8218072E8C0000000000000000; tc_n = 2;
+    tc_in[0] = 64'hE4B06CE60741C7A8; tc_exp[0] = 64'h9C5CA35F09138201;
+    tc_in[1] = 64'h63CA828DD5F4B3B2; tc_exp[1] = 64'h0CC398E0C13EDC46;
+    run_case("c0_ko0_m0_d0_n2");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h9B810F776FC9D387C5657159C325C985B3231B59018B05A70000000000000000; tc_iv = 128'h442E3D437204E52D0000000000000000; tc_n = 3;
+    tc_in[0] = 64'hCD447E35B8B6D8FE; tc_exp[0] = 64'h9F3F2EFBC7591F04;
+    tc_in[1] = 64'h9755D4C13A902931; tc_exp[1] = 64'hB7035C4D600B3E16;
+    tc_in[2] = 64'h1A2B8F1FF1FD42A2; tc_exp[2] = 64'h095ADF6146C6760D;
+    run_case("c0_ko0_m0_d0_n3");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h51431193E7C3F33905B7E7E307D5BFDDA749A7DD07839FB90000000000000000; tc_iv = 128'h025B413F8A9A021E0000000000000000; tc_n = 4;
+    tc_in[0] = 64'hE1988AD9F06C144A; tc_exp[0] = 64'hA45761E268DC87D7;
+    tc_in[1] = 64'hAFBD67F9619699CF; tc_exp[1] = 64'h6119E6218E76B1A6;
+    tc_in[2] = 64'hF8130C4237730EDF; tc_exp[2] = 64'h8B5BCAAD517C1975;
+    tc_in[3] = 64'hB9D179E06C0FD4F5; tc_exp[3] = 64'h2605431C0106D3B7;
+    run_case("c0_ko0_m0_d0_n4");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h8713B9BD076F3787C381E98F39C1C9FDF16D3FEF711967A10000000000000000; tc_iv = 128'h8D88348A7EED8D140000000000000000; tc_n = 5;
+    tc_in[0] = 64'h587FD2803BAB6C39; tc_exp[0] = 64'h25BB46EF905DAFD0;
+    tc_in[1] = 64'hAD45F23D3B1A11DF; tc_exp[1] = 64'hE117C267E879DA53;
+    tc_in[2] = 64'hC2CD789A380208A9; tc_exp[2] = 64'h2C9657CF3CCF72C0;
+    tc_in[3] = 64'hF3C64AF775A89294; tc_exp[3] = 64'h7007E215924B3DCD;
+    tc_in[4] = 64'hED2F89D94A2F20AA; tc_exp[4] = 64'hAAC3EE64260D610E;
+    run_case("c0_ko0_m0_d0_n5");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h6B8BC5BB05815975EB91A9F1D76B839FED158DB58F73CB470000000000000000; tc_iv = 128'h19999E3FA46D67530000000000000000; tc_n = 8;
+    tc_in[0] = 64'hA11D459A2F978D87; tc_exp[0] = 64'h6713EECA1352DC19;
+    tc_in[1] = 64'hB94067EDFE175330; tc_exp[1] = 64'h213CC71BB12AD89C;
+    tc_in[2] = 64'h4BE03DB0DC2574BD; tc_exp[2] = 64'hA6EDA5E0B465A376;
+    tc_in[3] = 64'hBE3EDC0A1EF2A4F0; tc_exp[3] = 64'h96B27F94705110CB;
+    tc_in[4] = 64'hE5446DD4552B82F6; tc_exp[4] = 64'h8554EBC1B20A4CB9;
+    tc_in[5] = 64'hF9270F4EB8B333A8; tc_exp[5] = 64'h0E119D038FD71C7F;
+    tc_in[6] = 64'h803468B6B610A9F7; tc_exp[6] = 64'h24733DBC45132377;
+    tc_in[7] = 64'hF79B17AEEFBA91FC; tc_exp[7] = 64'h98096A05BB32003C;
+    run_case("c0_ko0_m0_d0_n8");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h81F9C1F76D0F3559E901E35DD57D390D3199FDF5AB99254B0000000000000000; tc_iv = 128'h48BEAB134DA98F1D0000000000000000; tc_n = 9;
+    tc_in[0] = 64'hF9341C68966BAEA1; tc_exp[0] = 64'h3BC69FE3FB1FFB8D;
+    tc_in[1] = 64'h7FD63116E1EA24C4; tc_exp[1] = 64'hA8E16E8D5B1072FE;
+    tc_in[2] = 64'hF0DFB4A5D8A064DF; tc_exp[2] = 64'h375EFE71A094A836;
+    tc_in[3] = 64'h64B2D2BC815A47C5; tc_exp[3] = 64'h4EAE008183FB7B4C;
+    tc_in[4] = 64'hDA71144896C8DA19; tc_exp[4] = 64'hC99262C86708435F;
+    tc_in[5] = 64'h7AF027BC08D6AF57; tc_exp[5] = 64'h6A18C681FB60EBB5;
+    tc_in[6] = 64'hBE6521CC3E2434E3; tc_exp[6] = 64'hBB38C8882E9E439B;
+    tc_in[7] = 64'h677F6CBDCC22AF58; tc_exp[7] = 64'h2CF39427FB93671A;
+    tc_in[8] = 64'hAA2CA1AF6A107B75; tc_exp[8] = 64'h1E914E0B1EB2461C;
+    run_case("c0_ko0_m0_d0_n9");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h5DFBD3D12D4B3799E1FBB9D78D7F134FC79D4BD9B3FB7BA70000000000000000; tc_iv = 128'hBCFBB050ACAB1A6B0000000000000000; tc_n = 1;
+    tc_in[0] = 64'h1622BD795FEC898F; tc_exp[0] = 64'hAA7C92D50749676B;
+    run_case("c0_ko0_m0_d1_n1");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'hA9ED0907715FCB171BA1631583293D1529E921A5C74903E30000000000000000; tc_iv = 128'hD707107E855C38440000000000000000; tc_n = 2;
+    tc_in[0] = 64'h5EDA92D864AC5DB9; tc_exp[0] = 64'h0E043F83D50D7DBD;
+    tc_in[1] = 64'hBB968A437D5C8DFC; tc_exp[1] = 64'hB852A095F178BFC5;
+    run_case("c0_ko0_m0_d1_n2");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h79255D69079339874FFBC9D70B21FBADD92B4BA3B511D93D0000000000000000; tc_iv = 128'h9D643C25FBB230BB0000000000000000; tc_n = 3;
+    tc_in[0] = 64'h9403560D97DAE38D; tc_exp[0] = 64'h7EC6C6681B9A4018;
+    tc_in[1] = 64'hA5AC06D864C2F2E3; tc_exp[1] = 64'hE447A08816A7A847;
+    tc_in[2] = 64'h2B28FEF02B9C014E; tc_exp[2] = 64'h77AC61A668789FC0;
+    run_case("c0_ko0_m0_d1_n3");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h3B1991C78193B5D50327334DFB695FFB33138131C541013D0000000000000000; tc_iv = 128'hEB8AC8CE8A245E6B0000000000000000; tc_n = 4;
+    tc_in[0] = 64'h8C5FE8F8DC3BF364; tc_exp[0] = 64'h52A0CFB671023B59;
+    tc_in[1] = 64'h678A5AA33B6FE507; tc_exp[1] = 64'h6AC13411F1FA6BF0;
+    tc_in[2] = 64'h5804F92283868A29; tc_exp[2] = 64'h907D46E14A3FEB8D;
+    tc_in[3] = 64'hD8F33418F3D4E711; tc_exp[3] = 64'h77C7A67B2970F709;
+    run_case("c0_ko0_m0_d1_n4");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h5B712DFB93EB5D4FE9E5B5617589A92BA9C34D4345EF7FEB0000000000000000; tc_iv = 128'h9BE3CECB8C497C680000000000000000; tc_n = 5;
+    tc_in[0] = 64'hBAB9F87FF5059285; tc_exp[0] = 64'hDCFA06B85B7F2965;
+    tc_in[1] = 64'h62397BC701762741; tc_exp[1] = 64'hA0D977B5CBD93B62;
+    tc_in[2] = 64'hDB610487C89DA11B; tc_exp[2] = 64'h5DDF4562FA5E4D90;
+    tc_in[3] = 64'hF463B337D20B5D59; tc_exp[3] = 64'h3177AED303A9BC03;
+    tc_in[4] = 64'hF03EDCA7E2DCAA37; tc_exp[4] = 64'h1978834F6A9C0010;
+    run_case("c0_ko0_m0_d1_n5");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h83333319BD91A1B721177D8FCF23CBE9C703816985C919990000000000000000; tc_iv = 128'h349AAE908FB5262C0000000000000000; tc_n = 8;
+    tc_in[0] = 64'hF320CD576D14475B; tc_exp[0] = 64'hE9B83D04FE76502F;
+    tc_in[1] = 64'h7B297D0B0E5E18BA; tc_exp[1] = 64'h4A86460A1789AF08;
+    tc_in[2] = 64'h5D5F576CDEB8FC4C; tc_exp[2] = 64'hA1E2A0C194DBB145;
+    tc_in[3] = 64'h8DED3C9691EB79FA; tc_exp[3] = 64'h6888CA75BEEAA262;
+    tc_in[4] = 64'hF0E642F43328AD08; tc_exp[4] = 64'hBE8D08E9A8A17498;
+    tc_in[5] = 64'h69D495DD81355C53; tc_exp[5] = 64'hD1A2CF5015745717;
+    tc_in[6] = 64'hD037CDFF7C240D49; tc_exp[6] = 64'h6988C7E561F8A4A2;
+    tc_in[7] = 64'h6A17B9AF5B569643; tc_exp[7] = 64'h69E54A9EB1C98DF5;
+    run_case("c0_ko0_m0_d1_n8");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h0167DBA9599991098B459FBF89D9BF03C9556B439F9D01290000000000000000; tc_iv = 128'h54C56C9A9CC9AF4E0000000000000000; tc_n = 9;
+    tc_in[0] = 64'h99901C0475491BC3; tc_exp[0] = 64'h1FC584DC2866FA8A;
+    tc_in[1] = 64'hCDF8440407295E42; tc_exp[1] = 64'hADBE60BFD3F118A2;
+    tc_in[2] = 64'hA2A7AE1F3AC7652C; tc_exp[2] = 64'h8F2BF3812BF87B4E;
+    tc_in[3] = 64'h8CFE5CD12D5DB79B; tc_exp[3] = 64'h5011F6BFA1D424CC;
+    tc_in[4] = 64'h2E47DC0E959F3A51; tc_exp[4] = 64'h05B216E37F406675;
+    tc_in[5] = 64'h1773308CDC6B13AB; tc_exp[5] = 64'h8DC8E9BBA1CFF4CF;
+    tc_in[6] = 64'h8D103ED3CC667E97; tc_exp[6] = 64'hFAD2011A397ADBC6;
+    tc_in[7] = 64'hD9ED17E3CC0E95EE; tc_exp[7] = 64'h5E7D57E60BBBC72A;
+    tc_in[8] = 64'hEE52BDB6D1020A15; tc_exp[8] = 64'hE055B40504742A8D;
+    run_case("c0_ko0_m0_d1_n9");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h094F3DD7415BF341F18DD1EFD77D97C113093D27AD512B010000000000000000; tc_iv = 128'hDE3A5DB5154ED5120000000000000000; tc_n = 1;
+    tc_in[0] = 64'h73F7BA8E0445D656; tc_exp[0] = 64'h5CCBD99F7F879A2D;
+    run_case("c0_ko0_m1_d0_n1");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'hC10FAB4103BB33DB47FD816BC16F238545C5B5773FE31D030000000000000000; tc_iv = 128'hCC1B0C3E1C07724E0000000000000000; tc_n = 2;
+    tc_in[0] = 64'h2F429CE59FF3078F; tc_exp[0] = 64'h1D1EB78614DA7039;
+    tc_in[1] = 64'h4A5012DC582C18C9; tc_exp[1] = 64'h7913C460948D357A;
+    run_case("c0_ko0_m1_d0_n2");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h2BDF559B11CBC3894155D7EF29DD37EBF3B37F33870367C50000000000000000; tc_iv = 128'hA81AA40A2B0B8C120000000000000000; tc_n = 3;
+    tc_in[0] = 64'hA5F09E6345DDB87D; tc_exp[0] = 64'h2B775FDBEAD019B3;
+    tc_in[1] = 64'h4B63E0EFB62AC1FE; tc_exp[1] = 64'hCE0DF71280361DD9;
+    tc_in[2] = 64'hB3DF44A47467537A; tc_exp[2] = 64'h9FC0E9459FC002F1;
+    run_case("c0_ko0_m1_d0_n3");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h7F1B355F536FB5231D3B993F79490FAB4FDF8F1B070DEB630000000000000000; tc_iv = 128'h57E54ACC62F5680C0000000000000000; tc_n = 4;
+    tc_in[0] = 64'hCBD3F5E06BC15385; tc_exp[0] = 64'hBD51F23C0ED0F075;
+    tc_in[1] = 64'h4227DE213023580C; tc_exp[1] = 64'h41F5C5B202590B59;
+    tc_in[2] = 64'h40E2A20A1BD7CE73; tc_exp[2] = 64'h53BEA404934CB47F;
+    tc_in[3] = 64'hBAEB41A5E65A8149; tc_exp[3] = 64'h0910ECE9EDFE578B;
+    run_case("c0_ko0_m1_d0_n4");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'hFB0B85198397F5EBF72F2BB93587FDA76F81FB499B0BCB170000000000000000; tc_iv = 128'hF9BDDEA5D12982E40000000000000000; tc_n = 5;
+    tc_in[0] = 64'h39B21C95055455E8; tc_exp[0] = 64'h1DE965146EFE3FD9;
+    tc_in[1] = 64'h65B675CD0492C4F5; tc_exp[1] = 64'hA66AAEACB4FB605A;
+    tc_in[2] = 64'h090B20BB257E8454; tc_exp[2] = 64'hEF504B74971AA6B7;
+    tc_in[3] = 64'hF5BB9188B80599E9; tc_exp[3] = 64'hC12618F096E3ECD3;
+    tc_in[4] = 64'h721754EF2904ACEC; tc_exp[4] = 64'h4ACAC489EE165AF7;
+    run_case("c0_ko0_m1_d0_n5");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h819D7DA7B56109CD6D39EB43AD9DEDDFD50F01978B7199CD0000000000000000; tc_iv = 128'hFA1B1BF13879399B0000000000000000; tc_n = 8;
+    tc_in[0] = 64'hA17A4340F9C08FEF; tc_exp[0] = 64'hFB55ACDA24A6E670;
+    tc_in[1] = 64'hB1EEDAFFCC3D5506; tc_exp[1] = 64'h701437AC3CB2A197;
+    tc_in[2] = 64'h736A947A843FDDA7; tc_exp[2] = 64'h81B6625BCEE7A38F;
+    tc_in[3] = 64'h861E02EC39235BC0; tc_exp[3] = 64'hDF92EF0CB0E02FDB;
+    tc_in[4] = 64'h07DBF924A6048457; tc_exp[4] = 64'hF2A38AEE9FC07565;
+    tc_in[5] = 64'hACC66A576518093D; tc_exp[5] = 64'h8913F9AAE9786AE8;
+    tc_in[6] = 64'hCDAAAC43936AA40C; tc_exp[6] = 64'h0FD4BAAF6C3FAE3E;
+    tc_in[7] = 64'hA8EA37F7523D2A54; tc_exp[7] = 64'hC7C8EADC45E00AAA;
+    run_case("c0_ko0_m1_d0_n8");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h6D21F5CDA185CD8FBDC99BE90F0D8B89212DC9294D7171950000000000000000; tc_iv = 128'h364E433FF7C882F40000000000000000; tc_n = 9;
+    tc_in[0] = 64'h0C250A03E023033D; tc_exp[0] = 64'hE447430DAC6DB6F2;
+    tc_in[1] = 64'h121B28004E6F5A94; tc_exp[1] = 64'h5F3CC2939D5657A5;
+    tc_in[2] = 64'h1391F9B9DBC799B0; tc_exp[2] = 64'h048EE52DB34E6549;
+    tc_in[3] = 64'hEACC110E4F73FD94; tc_exp[3] = 64'h04977788338ECFE8;
+    tc_in[4] = 64'h4C41D9C0F07534FE; tc_exp[4] = 64'hFEF7201E8EADE727;
+    tc_in[5] = 64'h28804790BE6C6FE9; tc_exp[5] = 64'h9DDAF8FDECE4BB1A;
+    tc_in[6] = 64'h909FF4976A8A43EF; tc_exp[6] = 64'h56C450066B426F6E;
+    tc_in[7] = 64'h21615022409A8A78; tc_exp[7] = 64'h49EA63C1ABC32FF7;
+    tc_in[8] = 64'h8F8B2B83022BC320; tc_exp[8] = 64'hCCBD03FADE437E2B;
+    run_case("c0_ko0_m1_d0_n9");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hD9BD1D97E1F3A7EF973183D709B5E5D337B5010BD1C51F870000000000000000; tc_iv = 128'hE69BAE29F652D0080000000000000000; tc_n = 1;
+    tc_in[0] = 64'h75FA6DD891FDE85C; tc_exp[0] = 64'hC4244C18227C5E41;
+    run_case("c0_ko0_m1_d1_n1");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hD3F31DCD2BE98B47DFB1E167DF27E755C7AF3727F94955690000000000000000; tc_iv = 128'h9F7A7DAFB43ADC4F0000000000000000; tc_n = 2;
+    tc_in[0] = 64'h0994940E82458CC8; tc_exp[0] = 64'hA7666BCF7F181378;
+    tc_in[1] = 64'h334DE73D60C290D0; tc_exp[1] = 64'h6E378BBAFCB0777C;
+    run_case("c0_ko0_m1_d1_n2");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h1959B9EF59D1777593C9357D35ADCD79E585552FAD954BB50000000000000000; tc_iv = 128'h976699CC6ED5D1BF0000000000000000; tc_n = 3;
+    tc_in[0] = 64'h7E0AB2ED31B1C27E; tc_exp[0] = 64'h18750E5B7C33CD45;
+    tc_in[1] = 64'hF01DBF291ABB8BA3; tc_exp[1] = 64'h850E0B2A292221F9;
+    tc_in[2] = 64'h63DB01FCAA7C314B; tc_exp[2] = 64'h56BBEEDC02D4A7FE;
+    run_case("c0_ko0_m1_d1_n3");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h810D2F314BCB6B2305673B757FF3E3419DB571A55349DB490000000000000000; tc_iv = 128'h66FEC086DF2296500000000000000000; tc_n = 4;
+    tc_in[0] = 64'h4806AA81E65150B5; tc_exp[0] = 64'hD7C1398D8F0DEE17;
+    tc_in[1] = 64'h282EE0BC04A1BDE4; tc_exp[1] = 64'hFC19AC26276DF33D;
+    tc_in[2] = 64'hDB87872D336B1A45; tc_exp[2] = 64'hB17502EF875114F2;
+    tc_in[3] = 64'hCFA6CF3E53E6D093; tc_exp[3] = 64'h0E4BF401A68F0904;
+    run_case("c0_ko0_m1_d1_n4");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h913715C9FDAF4B5B2399BDB1C95F0D476DE3B33B57CFF9ED0000000000000000; tc_iv = 128'h443BAAC536891EEB0000000000000000; tc_n = 5;
+    tc_in[0] = 64'h18AE013EACA91679; tc_exp[0] = 64'hB2E3FE8D83CE3037;
+    tc_in[1] = 64'h611575C2D67393D6; tc_exp[1] = 64'h6D85CD6409403680;
+    tc_in[2] = 64'h8C31406DEEA3D685; tc_exp[2] = 64'hCFB46ABE0EBE64B8;
+    tc_in[3] = 64'hEA190B2A58068A9D; tc_exp[3] = 64'hC3FDA33B5B4E2C72;
+    tc_in[4] = 64'hD6730839E1E48557; tc_exp[4] = 64'h0D16FA62C3303170;
+    run_case("c0_ko0_m1_d1_n5");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h89C9DB8BAFE773F7C59973C77D091BB789534307FD4B457F0000000000000000; tc_iv = 128'h10B8FE223C1165490000000000000000; tc_n = 8;
+    tc_in[0] = 64'h0A57AF35B9B81635; tc_exp[0] = 64'h692C0DEC4805DE36;
+    tc_in[1] = 64'h220D672B15AD9A9D; tc_exp[1] = 64'h265812C324A8A99A;
+    tc_in[2] = 64'h2AA3300B2B711343; tc_exp[2] = 64'h2E96953BFA6E0CE5;
+    tc_in[3] = 64'h89C80C4DE9367ED9; tc_exp[3] = 64'h8F466293E3C8CEDA;
+    tc_in[4] = 64'h449C4CA23685156B; tc_exp[4] = 64'h90BC2AF484E0018F;
+    tc_in[5] = 64'h550D40DDC2557035; tc_exp[5] = 64'hE08EFE03D0AAD465;
+    tc_in[6] = 64'h8181E84D99A74924; tc_exp[6] = 64'h0392097FEED8419F;
+    tc_in[7] = 64'h415AC400D7547080; tc_exp[7] = 64'h663248F2DA586583;
+    run_case("c0_ko0_m1_d1_n8");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h57BFFB395F3D536D1D296589571DEFEF3D35612F4B8D15D90000000000000000; tc_iv = 128'hF1A9A658DE0F39A70000000000000000; tc_n = 9;
+    tc_in[0] = 64'hC78FEC459A9E994C; tc_exp[0] = 64'hA91DF985167AB6A3;
+    tc_in[1] = 64'hB7115C02F44D7E40; tc_exp[1] = 64'hEE4F3BAE8934E32C;
+    tc_in[2] = 64'h7D2186D3E323CE54; tc_exp[2] = 64'hD2C7CED5F0F535C1;
+    tc_in[3] = 64'h947810D822A608BF; tc_exp[3] = 64'h9403D59D11B7CABD;
+    tc_in[4] = 64'hC52F4FBE8D19821F; tc_exp[4] = 64'hBDF0DB8F4F2E7640;
+    tc_in[5] = 64'h521B18A91AB1C42F; tc_exp[5] = 64'hD702290CDC595F19;
+    tc_in[6] = 64'h6816DE060A04EF48; tc_exp[6] = 64'h854F24A065BDDD07;
+    tc_in[7] = 64'h6156C4DF12BCCDCB; tc_exp[7] = 64'hE845B8CD9C065048;
+    tc_in[8] = 64'hFDC1786BDDBD358F; tc_exp[8] = 64'h07B005C7D0E8FE59;
+    run_case("c0_ko0_m1_d1_n9");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h25B7511BC9C1FFEF21012171D519F7AF1D5D492557450F650000000000000000; tc_iv = 128'h96605D95482AD5890000000000000000; tc_n = 1;
+    tc_in[0] = 64'h60C73494ED192DA3; tc_exp[0] = 64'hB63E88A3A3787626;
+    run_case("c0_ko0_m4_d0_n1");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h931FBDE7139F7111394553538DDFCF7515ED214991E32F830000000000000000; tc_iv = 128'h444800305D698C8B0000000000000000; tc_n = 2;
+    tc_in[0] = 64'h4BA955F3E4096150; tc_exp[0] = 64'h3C6E3A9D22F5D90D;
+    tc_in[1] = 64'h88C780F6907F9669; tc_exp[1] = 64'hF71D497A34F2F40C;
+    run_case("c0_ko0_m4_d0_n2");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h1D43D1FFEDD1355FE593077375315DB71B953DFD47F573270000000000000000; tc_iv = 128'h0BB662A853E89D320000000000000000; tc_n = 3;
+    tc_in[0] = 64'h032B73284BB57B5C; tc_exp[0] = 64'h3CA32BB76C5B8314;
+    tc_in[1] = 64'hABA018EA9D19EE45; tc_exp[1] = 64'h553761D1AE6F3BA8;
+    tc_in[2] = 64'h17788B9503B96D91; tc_exp[2] = 64'h52371E72D93D156A;
+    run_case("c0_ko0_m4_d0_n3");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h1D775B7D69DD6593E3934BF1D37D99610B3FFB81CB3575690000000000000000; tc_iv = 128'h3D589CAB491752A30000000000000000; tc_n = 4;
+    tc_in[0] = 64'h96380ED6FCF7F49D; tc_exp[0] = 64'hCADB897B912C7F12;
+    tc_in[1] = 64'h297A21D76BC78BF5; tc_exp[1] = 64'h48CEA8794B6C49B4;
+    tc_in[2] = 64'h736EBF511D95389B; tc_exp[2] = 64'h371B8E52BFFE0E42;
+    tc_in[3] = 64'hAE4ECF4B2AD9A40A; tc_exp[3] = 64'h36B982AD1D29DDB1;
+    run_case("c0_ko0_m4_d0_n4");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h29B19B933DCDB957D95329B7BF7735496F63E73B1B5357B50000000000000000; tc_iv = 128'hF6F62C2860D6C7660000000000000000; tc_n = 5;
+    tc_in[0] = 64'hF8633958CE75F4BA; tc_exp[0] = 64'h0FB2C3E443DF9B95;
+    tc_in[1] = 64'hE8C2D2198AFD2973; tc_exp[1] = 64'h30D5695700945E9E;
+    tc_in[2] = 64'h4B452123D17F6494; tc_exp[2] = 64'h67EA93D47DAAD2E4;
+    tc_in[3] = 64'h40DF7C9A8CDA80A3; tc_exp[3] = 64'hF73BDE2020BC852D;
+    tc_in[4] = 64'h7A1D556CB62C228E; tc_exp[4] = 64'hC565A40B3BA7B215;
+    run_case("c0_ko0_m4_d0_n5");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h19A3115D51816F01A7EDC31F35273B450B258DFF514333870000000000000000; tc_iv = 128'h02B087F8496FA7580000000000000000; tc_n = 8;
+    tc_in[0] = 64'hECF45CCBFB8A99A2; tc_exp[0] = 64'h7E914A3A22B6BD52;
+    tc_in[1] = 64'hB9FAD67E4BA927C3; tc_exp[1] = 64'hB4BEDAA8853C3D69;
+    tc_in[2] = 64'h51FBFCC798B8DA9F; tc_exp[2] = 64'hE1F5CB8E4321E950;
+    tc_in[3] = 64'h642A357C732902F4; tc_exp[3] = 64'h3321E73FB2BC6BFE;
+    tc_in[4] = 64'h6607B61550332CB8; tc_exp[4] = 64'h4B3B2D0B06C1B2FC;
+    tc_in[5] = 64'h106EE2AB101E75EB; tc_exp[5] = 64'h0E099FB19CB3734D;
+    tc_in[6] = 64'h513DD1A6E9D40F2B; tc_exp[6] = 64'hD98C1295AE33E709;
+    tc_in[7] = 64'h99F86C8DF845AED9; tc_exp[7] = 64'h092704150A430F3D;
+    run_case("c0_ko0_m4_d0_n8");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h75B31BFBF945956141051F011D833D9FC9FFA5D73717E7EB0000000000000000; tc_iv = 128'hC725BD977ADE312D0000000000000000; tc_n = 9;
+    tc_in[0] = 64'h8AFC5BEEE4264C9F; tc_exp[0] = 64'hD5631BC405E72573;
+    tc_in[1] = 64'hB02D3504DE1BF0CD; tc_exp[1] = 64'hDB6E2ADF9E53F173;
+    tc_in[2] = 64'hA96DFB2C780B25D9; tc_exp[2] = 64'h9E5D51EF967698C9;
+    tc_in[3] = 64'h425375BE5B177A38; tc_exp[3] = 64'h9ECD7C086DF316C7;
+    tc_in[4] = 64'h8AA672352EE7AF97; tc_exp[4] = 64'h8CEE383C3F11643B;
+    tc_in[5] = 64'h4EAC98D63534CCAE; tc_exp[5] = 64'h4D476CB08B4FFAE9;
+    tc_in[6] = 64'h3F12D68E32FFD03D; tc_exp[6] = 64'h59FDC6AD86BD1454;
+    tc_in[7] = 64'h14D4954E5C47577B; tc_exp[7] = 64'hDC5832D73A12BFCC;
+    tc_in[8] = 64'h47E1A38BD1EA0418; tc_exp[8] = 64'h37EFBAA7029F7817;
+    run_case("c0_ko0_m4_d0_n9");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'hFBBF938117E3E38173A9B9A5C1D76561A7EB2981172B41130000000000000000; tc_iv = 128'hA4BA316156C116690000000000000000; tc_n = 1;
+    tc_in[0] = 64'h3A389B09F0D3FA5C; tc_exp[0] = 64'h6DEDD570A93CA09A;
+    run_case("c0_ko0_m4_d1_n1");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'hF773F9EB63F767E10B8367954F896B652FD3F79353C717EB0000000000000000; tc_iv = 128'hCAF078B058DDD2EF0000000000000000; tc_n = 2;
+    tc_in[0] = 64'hE4BC6E829439C746; tc_exp[0] = 64'h9DEB3FE27F04618E;
+    tc_in[1] = 64'h4D84E990EBDDB098; tc_exp[1] = 64'h314FA36F68BD64D3;
+    run_case("c0_ko0_m4_d1_n2");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h5597DFDF3FEFE7358B535B4F19D7B503953963A59D852B6B0000000000000000; tc_iv = 128'h98910052179030DA0000000000000000; tc_n = 3;
+    tc_in[0] = 64'h385C1B333EBEBE3E; tc_exp[0] = 64'h27697C6B0E89AAE9;
+    tc_in[1] = 64'hCEEA590B05373B76; tc_exp[1] = 64'h0A7AD62E276C0AA7;
+    tc_in[2] = 64'h66DAA3653E67026C; tc_exp[2] = 64'h6DA3CA96C6AFBDC1;
+    run_case("c0_ko0_m4_d1_n3");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h459FD59B13850FA1DF1927478D1BC13BBBABD7511327932F0000000000000000; tc_iv = 128'h0581F25522A866B40000000000000000; tc_n = 4;
+    tc_in[0] = 64'h4A7347FA0289EB06; tc_exp[0] = 64'h1F3B1857E5661B07;
+    tc_in[1] = 64'hCACC9EC8C02FC22A; tc_exp[1] = 64'hD98A403FAA68D058;
+    tc_in[2] = 64'h7E465B195BF3F74D; tc_exp[2] = 64'h845ED8F4884509F4;
+    tc_in[3] = 64'hDCD69029780587F0; tc_exp[3] = 64'h727BD43A904EFCDE;
+    run_case("c0_ko0_m4_d1_n4");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h2779517DDBEFF77B815DB16B19D7D73BCB8509D7C71B5B110000000000000000; tc_iv = 128'h13BD488E025F85420000000000000000; tc_n = 5;
+    tc_in[0] = 64'hAA4DA822F3009A5C; tc_exp[0] = 64'h875964FBF7756454;
+    tc_in[1] = 64'h2DF810B92C599859; tc_exp[1] = 64'h574BB3EF9AE68874;
+    tc_in[2] = 64'h2649C1B0C6B5A1C6; tc_exp[2] = 64'hB8D8ED3E9DC67161;
+    tc_in[3] = 64'h243BD888FC2222D2; tc_exp[3] = 64'hC5AE2B5AE98D9E28;
+    tc_in[4] = 64'hDD946658D2511C38; tc_exp[4] = 64'h9B9CD2347DAE2442;
+    run_case("c0_ko0_m4_d1_n5");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h4F3D4D0F51DD5D5DB59741D31B5D57D3D5AF315B83ADFB7F0000000000000000; tc_iv = 128'h9A15A3114B2220A40000000000000000; tc_n = 8;
+    tc_in[0] = 64'hE4CD607520552F5F; tc_exp[0] = 64'hD00ACF0BB3109AC8;
+    tc_in[1] = 64'h24452ECF34ECF2ED; tc_exp[1] = 64'hEF39AA44D023D5C3;
+    tc_in[2] = 64'hE91553A98BA56D34; tc_exp[2] = 64'h51039E73835D18AD;
+    tc_in[3] = 64'h08216B65B8FE2F4B; tc_exp[3] = 64'hBCA7231767017B8F;
+    tc_in[4] = 64'h50E9E079C79D4440; tc_exp[4] = 64'h318290EA651AC45A;
+    tc_in[5] = 64'hE730CB28D22F02F3; tc_exp[5] = 64'h2FCAE58831864760;
+    tc_in[6] = 64'hCDC986669F9F80D0; tc_exp[6] = 64'h4F31ABD76C0423DE;
+    tc_in[7] = 64'hE83B3AB1AC153076; tc_exp[7] = 64'h7B7C81F992F40779;
+    run_case("c0_ko0_m4_d1_n8");
+  end
+  begin
+    tc_cipher = 0; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'hD739553B8D8F3B13BF05F9FBF1878D5FB1894F5BFDA7CB5F0000000000000000; tc_iv = 128'h2D9B8EBF4C8670620000000000000000; tc_n = 9;
+    tc_in[0] = 64'h899918A76EC15D38; tc_exp[0] = 64'h4DA6E3F46489DA2C;
+    tc_in[1] = 64'h0C6E5973286BEF29; tc_exp[1] = 64'h2E55F2FDFBA4CF81;
+    tc_in[2] = 64'hDCB284F8B6FEBC3A; tc_exp[2] = 64'hB04AF357B50ED493;
+    tc_in[3] = 64'h3F4ED95AAAF38C2F; tc_exp[3] = 64'hE5EB13B1DA3B1A5C;
+    tc_in[4] = 64'hC71C5CF140A980BD; tc_exp[4] = 64'h618C5309234BC495;
+    tc_in[5] = 64'hAE9C8563107D72D5; tc_exp[5] = 64'hFAFBCFEFF23B9D7B;
+    tc_in[6] = 64'h725A9A5BF6A07500; tc_exp[6] = 64'hAF5B9570D5EBE856;
+    tc_in[7] = 64'h6E1FB6ADCEE9A4FD; tc_exp[7] = 64'h173680C4D47823A2;
+    tc_in[8] = 64'h400E67ED8C9CF440; tc_exp[8] = 64'h98417E9B0984AA48;
+    run_case("c0_ko0_m4_d1_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h717D71B58B97B9D989BF4B4BD9EF51E303C9271B750D1B650000000000000000; tc_iv = 128'hD6172ADF654D479A0000000000000000; tc_n = 1;
+    tc_in[0] = 64'h2BE893F456B30574; tc_exp[0] = 64'hAEC6C1338357FD30;
+    run_case("c1_ko0_m0_d0_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h7D5D493D430B4323CB07718D073FA3B7EFC1754DA57D051F0000000000000000; tc_iv = 128'hF9EF954E6AABCB780000000000000000; tc_n = 2;
+    tc_in[0] = 64'h04D759889213147B; tc_exp[0] = 64'hCEBB86B702D47A5D;
+    tc_in[1] = 64'hB11379A20FF44F65; tc_exp[1] = 64'hD0F58483971B6B48;
+    run_case("c1_ko0_m0_d0_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h957F81435BDD93D197F3A70323679777237575E1210975970000000000000000; tc_iv = 128'hFBB41D1442553A330000000000000000; tc_n = 3;
+    tc_in[0] = 64'h46E3DB95D4350B28; tc_exp[0] = 64'h22D05C0087D0E25A;
+    tc_in[1] = 64'h906704C365D60B6E; tc_exp[1] = 64'h001EE3DC4FA62982;
+    tc_in[2] = 64'h2C139C1966AD51FD; tc_exp[2] = 64'h84EA455E55808235;
+    run_case("c1_ko0_m0_d0_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h17D9E90F9DC931D37D6B47A73BC9996B2D75C35D01EB07390000000000000000; tc_iv = 128'h5136BF628758FF4D0000000000000000; tc_n = 4;
+    tc_in[0] = 64'hE49DF6BB803AF506; tc_exp[0] = 64'hAF1E11B9641FFB6E;
+    tc_in[1] = 64'hEBA1A9D3A61A59E3; tc_exp[1] = 64'h08EF064C99BFAD9D;
+    tc_in[2] = 64'hEE1B8CC470358A27; tc_exp[2] = 64'h90B216676EDE6610;
+    tc_in[3] = 64'hA39CC4B2AFBF5310; tc_exp[3] = 64'h7A71BE5D6DA2ABFA;
+    run_case("c1_ko0_m0_d0_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h39C97BB1BB3F790F511FC7F53D071F79AFDBE9D37FBD0F050000000000000000; tc_iv = 128'hF4DFC9A57A9466020000000000000000; tc_n = 5;
+    tc_in[0] = 64'hB67D153D399DAB3C; tc_exp[0] = 64'hB8934ED4DD9F870C;
+    tc_in[1] = 64'h564274036988F668; tc_exp[1] = 64'hE3851604115F7CC6;
+    tc_in[2] = 64'h9C7D498A8F76DC87; tc_exp[2] = 64'hB9EA035BC7AF8008;
+    tc_in[3] = 64'hBA6CAC4AE82D2FEF; tc_exp[3] = 64'hD61E12B6088DCB74;
+    tc_in[4] = 64'hA745BA6DEAEED19B; tc_exp[4] = 64'hA60A08AC67AC6204;
+    run_case("c1_ko0_m0_d0_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'hF9ED2D3547752B5D392F21E5A57B7701EBEF35210D57A92D0000000000000000; tc_iv = 128'hC360B3B71251310B0000000000000000; tc_n = 8;
+    tc_in[0] = 64'hA5319F4782FE3A4A; tc_exp[0] = 64'h2876C76D860C4E23;
+    tc_in[1] = 64'h5E6279DBE09EDD5A; tc_exp[1] = 64'h0F94E5D758E89548;
+    tc_in[2] = 64'h82FA4D7A28D2E08E; tc_exp[2] = 64'hE97948803E1CA554;
+    tc_in[3] = 64'hCADFF918C41A66D9; tc_exp[3] = 64'h1B37CB91DF5242BF;
+    tc_in[4] = 64'h342F22BAE20CEA4A; tc_exp[4] = 64'h6B70266187F88C04;
+    tc_in[5] = 64'h4C78C7AB4FD24206; tc_exp[5] = 64'h03505C87BC449079;
+    tc_in[6] = 64'h4CB05EC1B14B69DC; tc_exp[6] = 64'h0C0DE2E0F2FD5A9A;
+    tc_in[7] = 64'h8D64B3ADD9577B6B; tc_exp[7] = 64'h816E99459C570D35;
+    run_case("c1_ko0_m0_d0_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h2B4927F15F231DFDB387D35DB38743AD77FBB7EDBD85E5DF0000000000000000; tc_iv = 128'h15C0CDD59836404C0000000000000000; tc_n = 9;
+    tc_in[0] = 64'h1F8CE97ADB34FA8D; tc_exp[0] = 64'h2F1F8811A864B998;
+    tc_in[1] = 64'h9B29B54BE587DD21; tc_exp[1] = 64'h52BEA48F7FDBE7EC;
+    tc_in[2] = 64'h83924F05F5C7B9AA; tc_exp[2] = 64'h31DB3BAC5B961F34;
+    tc_in[3] = 64'h60900772923C4E5D; tc_exp[3] = 64'h4FC38C5FA8DB5325;
+    tc_in[4] = 64'h27E125A42D206ADA; tc_exp[4] = 64'hD8A7C41F5F4F5D57;
+    tc_in[5] = 64'h6D3FAD4C40270546; tc_exp[5] = 64'h63A4FD11EE2FD7C6;
+    tc_in[6] = 64'hF112CFD037B5DBAC; tc_exp[6] = 64'h719240021F07A925;
+    tc_in[7] = 64'hB8378D8291CBE386; tc_exp[7] = 64'h581CED494609451C;
+    tc_in[8] = 64'hC842C19AC1FBE94C; tc_exp[8] = 64'hE1984CDE631ABD01;
+    run_case("c1_ko0_m0_d0_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h7FBB03530D599B5965C371CFAF7FBB11A311A949B7975B290000000000000000; tc_iv = 128'h624C4B62591550FF0000000000000000; tc_n = 1;
+    tc_in[0] = 64'hD87064FC83DAB265; tc_exp[0] = 64'hF7E27A1CCD2A5123;
+    run_case("c1_ko0_m0_d1_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h8B5331ED2B31373BFF8B2B79BBDB7947873143D70B6BE36D0000000000000000; tc_iv = 128'h1724925FFB314DA00000000000000000; tc_n = 2;
+    tc_in[0] = 64'h4153BBC7CED5669F; tc_exp[0] = 64'h2710D06F5F968752;
+    tc_in[1] = 64'h19DE2DEDA0E20045; tc_exp[1] = 64'h587965A4E55F853B;
+    run_case("c1_ko0_m0_d1_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'hBDA5F97B457D999D156FAB79E9B161F5F98DDD85F59DC9870000000000000000; tc_iv = 128'hF81F5C80239DC5990000000000000000; tc_n = 3;
+    tc_in[0] = 64'h9DED54FDC69806EA; tc_exp[0] = 64'hEE89FB1D4EA0331F;
+    tc_in[1] = 64'hF78047CFD788C7CC; tc_exp[1] = 64'hE550F8314CBE6029;
+    tc_in[2] = 64'hAFC6EE6FA8E33C94; tc_exp[2] = 64'hC34166E35B536E15;
+    run_case("c1_ko0_m0_d1_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h15FF7FBDB34DED75D9D9330F71EF5F7B3DB18B29ED9F6FBF0000000000000000; tc_iv = 128'hD9DB30AFF8A10E700000000000000000; tc_n = 4;
+    tc_in[0] = 64'hF0A3A66861E1E80D; tc_exp[0] = 64'h0EE5D4E9E559B3CC;
+    tc_in[1] = 64'hE746EBEBCD7E80A2; tc_exp[1] = 64'h24E92382AAE25D21;
+    tc_in[2] = 64'h65B184F76ED3F30B; tc_exp[2] = 64'h10407CF6CA45CD2F;
+    tc_in[3] = 64'hE8FB46B52A2D551F; tc_exp[3] = 64'hDA400F1EB0F701CF;
+    run_case("c1_ko0_m0_d1_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h712939155351D3C19F55C5FD21572BEB7DEB5FB5E9ADABFF0000000000000000; tc_iv = 128'h36469FABF59CD1000000000000000000; tc_n = 5;
+    tc_in[0] = 64'h6E6716981E830596; tc_exp[0] = 64'hB2B3512334C26104;
+    tc_in[1] = 64'h88B7CC6B99C61AA8; tc_exp[1] = 64'hC3889938855D7C33;
+    tc_in[2] = 64'hE8C7A01D68815FDA; tc_exp[2] = 64'hF46A2D164042D6E8;
+    tc_in[3] = 64'hA9172A051E3B25E5; tc_exp[3] = 64'h8656FF1DB41E1152;
+    tc_in[4] = 64'h47158A7E4BA44898; tc_exp[4] = 64'h614CB8AD87F5D2D1;
+    run_case("c1_ko0_m0_d1_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h61FD47FB3F8B1BAB8F332583BFE5450FF5B5B9350107BB050000000000000000; tc_iv = 128'h8742CED2309944E20000000000000000; tc_n = 8;
+    tc_in[0] = 64'h943EC25A70536E9B; tc_exp[0] = 64'h2EF544CCDE1A11FC;
+    tc_in[1] = 64'h07E30F1105628748; tc_exp[1] = 64'hEB97BCD26778AE20;
+    tc_in[2] = 64'hF91C85FDA0A59518; tc_exp[2] = 64'h71EDA4E9DFC009AD;
+    tc_in[3] = 64'h3E0363339B0A6817; tc_exp[3] = 64'h0912DE74268DD21E;
+    tc_in[4] = 64'h42A95D35D5D8575D; tc_exp[4] = 64'h1F136920B75202B1;
+    tc_in[5] = 64'h2C400B9534E41E75; tc_exp[5] = 64'h2AEBD20B5A41A23C;
+    tc_in[6] = 64'h25FE3A1848E772BA; tc_exp[6] = 64'hF3B991F5E61D6034;
+    tc_in[7] = 64'h335082DC8AD6C1C4; tc_exp[7] = 64'hC7B432490BD199B7;
+    run_case("c1_ko0_m0_d1_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h4FA7971145F31F95C1E7415B95F3EF55D51537654139D1430000000000000000; tc_iv = 128'h72470ADDAEFBA2AE0000000000000000; tc_n = 9;
+    tc_in[0] = 64'hDC7A4BEECA84EBCA; tc_exp[0] = 64'hEF637AA9B0F90ED7;
+    tc_in[1] = 64'hDAE720B2CF03FD21; tc_exp[1] = 64'hD14C32922A893826;
+    tc_in[2] = 64'h2B00B570F93EE7CC; tc_exp[2] = 64'h334AA84BA553C776;
+    tc_in[3] = 64'h5B616E428B9DD3D4; tc_exp[3] = 64'hD31531DAA83AEE72;
+    tc_in[4] = 64'h6B82ED5C7DA5AD52; tc_exp[4] = 64'h99593635BEEE7517;
+    tc_in[5] = 64'h1F2E490CDB0F0126; tc_exp[5] = 64'h840D835D560B9A77;
+    tc_in[6] = 64'h357D6F2EC4E199A1; tc_exp[6] = 64'h865E38F2726316B4;
+    tc_in[7] = 64'hE1018CC5920F3663; tc_exp[7] = 64'h228BE528AE52979E;
+    tc_in[8] = 64'h346F3293621D1733; tc_exp[8] = 64'h1A6C256ACCDAD156;
+    run_case("c1_ko0_m0_d1_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'hCF81F75149B75541E76DB5EF1BAF03CF072FBD93CFBB898B0000000000000000; tc_iv = 128'h91BE34EB1E39EF8E0000000000000000; tc_n = 1;
+    tc_in[0] = 64'h03621F97BF4CC645; tc_exp[0] = 64'h0F064289C2C0BBA3;
+    run_case("c1_ko0_m1_d0_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h4BE1B3498B97EF45AD859F8FF707A933B96DC37BC3D533FB0000000000000000; tc_iv = 128'hA63E0C32F93897B00000000000000000; tc_n = 2;
+    tc_in[0] = 64'h133F3B0A22F7D343; tc_exp[0] = 64'h8D7E918FEE679745;
+    tc_in[1] = 64'h5FAC971A80185844; tc_exp[1] = 64'h62512C9CD1CD1691;
+    run_case("c1_ko0_m1_d0_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'hCF33DD7193957D956FEB51CB4FAF2DF5AD611B3F81C7BDBD0000000000000000; tc_iv = 128'hC234472F5B58796A0000000000000000; tc_n = 3;
+    tc_in[0] = 64'h52DD34D68744D3C0; tc_exp[0] = 64'h375CF915A19F4909;
+    tc_in[1] = 64'h1FB7F62800375C0D; tc_exp[1] = 64'hAC28576B964C2146;
+    tc_in[2] = 64'hB7CCBA58713B831B; tc_exp[2] = 64'h657E79CB7D1D29B1;
+    run_case("c1_ko0_m1_d0_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h59A78B137315D9698B0F43834F0751D757E1A347673F433B0000000000000000; tc_iv = 128'hBB2B92C3C87868FA0000000000000000; tc_n = 4;
+    tc_in[0] = 64'h92484194AEF4259C; tc_exp[0] = 64'hA839AA777F6B4FA0;
+    tc_in[1] = 64'h1CF3D1797E0750EA; tc_exp[1] = 64'h2AD60D7422562DD4;
+    tc_in[2] = 64'hEAF5C033A5CD95E7; tc_exp[2] = 64'hA53ACEDA6F0DEC57;
+    tc_in[3] = 64'h61E406A660A7A7B7; tc_exp[3] = 64'hCD9A422539A67037;
+    run_case("c1_ko0_m1_d0_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h8F913FD93533B70DFFAD3BED01FDFFAFA3B349AB47132FAB0000000000000000; tc_iv = 128'hB8E7DF9B992149E80000000000000000; tc_n = 5;
+    tc_in[0] = 64'hBD1296CDE1B4A960; tc_exp[0] = 64'hA372EB8834A84026;
+    tc_in[1] = 64'hBA7725A3D454F36D; tc_exp[1] = 64'h3757B25B23E4457D;
+    tc_in[2] = 64'h32E9C06982CE49DE; tc_exp[2] = 64'h5303C29C48C0C065;
+    tc_in[3] = 64'hEC5DF2C7FCAD3888; tc_exp[3] = 64'hF9A3AD0609B2257C;
+    tc_in[4] = 64'h99D026A7762A2BA5; tc_exp[4] = 64'h4A316EE4F81E1830;
+    run_case("c1_ko0_m1_d0_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h85556127D5A7EB2FEFFF77E169B1F3C9B74F172FBFA11DA10000000000000000; tc_iv = 128'hFCD26DADFCD2CF1E0000000000000000; tc_n = 8;
+    tc_in[0] = 64'hB3F0B94C4E2A89F5; tc_exp[0] = 64'hFF4FDF76BF9ED64F;
+    tc_in[1] = 64'h730B19EC2B999F07; tc_exp[1] = 64'hE8BCF5ACB476C716;
+    tc_in[2] = 64'hAB3920349EBA8775; tc_exp[2] = 64'hF66CFA32A66FA1BF;
+    tc_in[3] = 64'h3286423887ECBE86; tc_exp[3] = 64'h19923AFC8804D1B8;
+    tc_in[4] = 64'h86B46F015C03151C; tc_exp[4] = 64'hB253B8DF491BE85C;
+    tc_in[5] = 64'hADB5555600E6A305; tc_exp[5] = 64'h5091E39BA78F1354;
+    tc_in[6] = 64'h9450085B63A029A5; tc_exp[6] = 64'hC588441A3C801B26;
+    tc_in[7] = 64'hF86668C16D05C818; tc_exp[7] = 64'h640B7B7C803E6E09;
+    run_case("c1_ko0_m1_d0_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h5705C3B767BF99999F23CF0BDD7B9383F977EDF5959D133D0000000000000000; tc_iv = 128'hB312AD6FBBDC55A20000000000000000; tc_n = 9;
+    tc_in[0] = 64'hF7ADC0AEE5DD6001; tc_exp[0] = 64'h674C0795A3292A2D;
+    tc_in[1] = 64'h1157C8B3BFAF9E2F; tc_exp[1] = 64'h754696F9E87E0B8E;
+    tc_in[2] = 64'hFCD58C0F7E21B8AA; tc_exp[2] = 64'hB4EDEB379B39FB81;
+    tc_in[3] = 64'h3F64C50CBEEAAC97; tc_exp[3] = 64'hC3A2BE7ED39CC674;
+    tc_in[4] = 64'hF78D9952A3EE54D4; tc_exp[4] = 64'hBFDEF834E146A2E9;
+    tc_in[5] = 64'h4A77814EA6142E5B; tc_exp[5] = 64'hCEB545F58A61809D;
+    tc_in[6] = 64'h055198C0A1326797; tc_exp[6] = 64'h0A284C0EE3D6656E;
+    tc_in[7] = 64'hB8A61715683115A8; tc_exp[7] = 64'h3086AC624DD72948;
+    tc_in[8] = 64'h27F52FA9A117511F; tc_exp[8] = 64'hE57A26BF30D84419;
+    run_case("c1_ko0_m1_d0_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hC76331AFA33D4B2765B799EDEFE7F775452FAD9BC951330B0000000000000000; tc_iv = 128'h2D9B4F22D8A506360000000000000000; tc_n = 1;
+    tc_in[0] = 64'h12CB2F3FC47ADDC9; tc_exp[0] = 64'h0077B1E1ECC22D26;
+    run_case("c1_ko0_m1_d1_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hC7AD0327D1B933070397C1D79BFF956DE9A513CB59758F830000000000000000; tc_iv = 128'hCC5D375A43BBBA660000000000000000; tc_n = 2;
+    tc_in[0] = 64'h6940776CB540CCE4; tc_exp[0] = 64'hE9724D810B914E85;
+    tc_in[1] = 64'hAF5E490BDFBAAAFA; tc_exp[1] = 64'hC6481A9D26093C95;
+    run_case("c1_ko0_m1_d1_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h4DBD3DC98B53C16B774B45E327EF0FAD4365D159D53DDF5F0000000000000000; tc_iv = 128'h2B6C57637C0B03EE0000000000000000; tc_n = 3;
+    tc_in[0] = 64'h82A4C12E779409B9; tc_exp[0] = 64'h1D7E38C936211156;
+    tc_in[1] = 64'h45547D9D0B9E8D4D; tc_exp[1] = 64'h195C8B2F117FFBF8;
+    tc_in[2] = 64'h193FD24D82A1C54C; tc_exp[2] = 64'hF35F48350F4CF661;
+    run_case("c1_ko0_m1_d1_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h9733EF95BFA7C97911DB6BCF6D2F5FCD1127D71B5BEDE78F0000000000000000; tc_iv = 128'h714699BDA826E5F10000000000000000; tc_n = 4;
+    tc_in[0] = 64'h2A04FF67050DC58C; tc_exp[0] = 64'hCFDC24EB183B8615;
+    tc_in[1] = 64'hB5D28DEE81D57930; tc_exp[1] = 64'hCF91EC641C16B466;
+    tc_in[2] = 64'h29606598F23562B7; tc_exp[2] = 64'h5A26856673334B33;
+    tc_in[3] = 64'h17D259ADB0C12C60; tc_exp[3] = 64'hC0CCE1219E923D22;
+    run_case("c1_ko0_m1_d1_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hA3CF179F67E57927479B8B21B15D4B594DED5FAB9BE1E1B90000000000000000; tc_iv = 128'h873116F03579C67E0000000000000000; tc_n = 5;
+    tc_in[0] = 64'h3CBB5615352C5F80; tc_exp[0] = 64'h6EAB5E072FC910ED;
+    tc_in[1] = 64'h557D728CE2D28DA8; tc_exp[1] = 64'h5D79E603DB1847D9;
+    tc_in[2] = 64'h118CC43E44E1B856; tc_exp[2] = 64'h2226BCE7AECCA01B;
+    tc_in[3] = 64'hB2FE7205132BA600; tc_exp[3] = 64'h3D541292DE2F3BE3;
+    tc_in[4] = 64'hE90C0722D4A74958; tc_exp[4] = 64'h24BDB033E32B10DC;
+    run_case("c1_ko0_m1_d1_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hA9A7217585F149FF77CBB1F95F43E3E18FC3371583F3E7710000000000000000; tc_iv = 128'h0CBBEAB0BC9A0E0C0000000000000000; tc_n = 8;
+    tc_in[0] = 64'h4C0015082B265442; tc_exp[0] = 64'hDCE90260AE8CBAC7;
+    tc_in[1] = 64'hBC2E9FF5A72F6600; tc_exp[1] = 64'h2588A75AD6FF2DE1;
+    tc_in[2] = 64'hFF11DC91B6A3CE92; tc_exp[2] = 64'h8365F8691101419E;
+    tc_in[3] = 64'h8E65E4CFD0A410DA; tc_exp[3] = 64'h77736960ABB40B36;
+    tc_in[4] = 64'h5B1916CD450F0864; tc_exp[4] = 64'h26F2BC193D654772;
+    tc_in[5] = 64'hBD6679C09C1317A3; tc_exp[5] = 64'h57FED4144F43B14F;
+    tc_in[6] = 64'h647EC1543B6BD0A4; tc_exp[6] = 64'hD337DE789763103A;
+    tc_in[7] = 64'h6653C3B78FA09FA2; tc_exp[7] = 64'h460EEA6EB7640D75;
+    run_case("c1_ko0_m1_d1_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h7BCFC95D2D1FFBCD437105F7CB2F37119D434723DDE139D90000000000000000; tc_iv = 128'hB74F34105463852D0000000000000000; tc_n = 9;
+    tc_in[0] = 64'h423E96D038E9DE81; tc_exp[0] = 64'h451BE622DEFD99F7;
+    tc_in[1] = 64'h9C25B2DBF6BAD673; tc_exp[1] = 64'h92B3AA433A031365;
+    tc_in[2] = 64'h3E85B0A9B4E9A806; tc_exp[2] = 64'h533024263BDEC68B;
+    tc_in[3] = 64'hA92CD2DED802CB08; tc_exp[3] = 64'hD61CC4E73681DB30;
+    tc_in[4] = 64'hDA0DBC7807D11B6B; tc_exp[4] = 64'h3CDF81DC8D0EC0EF;
+    tc_in[5] = 64'hDE518343E63EA3D6; tc_exp[5] = 64'hCD2F8D37957E2342;
+    tc_in[6] = 64'h6710B0E79F5904A6; tc_exp[6] = 64'h3067E50F9E75684A;
+    tc_in[7] = 64'hED9140C051080DEB; tc_exp[7] = 64'h6225317F5FF1B398;
+    tc_in[8] = 64'hEEE133EA6E883110; tc_exp[8] = 64'hA32D5768807B7268;
+    run_case("c1_ko0_m1_d1_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h3F99E1EFC3F7C33F45E32DBDC911C3011391F107319D57ED0000000000000000; tc_iv = 128'hBB798E9B2A66B2590000000000000000; tc_n = 1;
+    tc_in[0] = 64'hF919CB32DEFD5670; tc_exp[0] = 64'h1A0C251F63079851;
+    run_case("c1_ko0_m4_d0_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h718F3BAF9543F363E9C3DFEF95D9CD47BB6F736DEFD5B1F10000000000000000; tc_iv = 128'h9B33D947720AB3050000000000000000; tc_n = 2;
+    tc_in[0] = 64'h759AAEEE431162A4; tc_exp[0] = 64'hE378F8A91092DE0A;
+    tc_in[1] = 64'h299BF22D86CEC133; tc_exp[1] = 64'hB6A1BEA62ED2E01C;
+    run_case("c1_ko0_m4_d0_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'hC7495DF9237D9541E5D5AD87235B63D571D17FBBB73B61630000000000000000; tc_iv = 128'h4F4C8DB6405A32A30000000000000000; tc_n = 3;
+    tc_in[0] = 64'h3D90FD276697F21E; tc_exp[0] = 64'h937E053FCB408BD3;
+    tc_in[1] = 64'hB7D9365C1DA77D91; tc_exp[1] = 64'h34B7B1EF9E62118C;
+    tc_in[2] = 64'hB7EE1A9A34C8D03A; tc_exp[2] = 64'h667DEEF469BC8C37;
+    run_case("c1_ko0_m4_d0_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h4F35FB77AF7125ED1B3D137B1177471965A34F8B3B4549F30000000000000000; tc_iv = 128'h7E0B67236DB924D80000000000000000; tc_n = 4;
+    tc_in[0] = 64'hF48FE7D31997E8F3; tc_exp[0] = 64'hE08C510CAE62EB66;
+    tc_in[1] = 64'h0B83DA502FCF9616; tc_exp[1] = 64'h3BD79EC355E118B2;
+    tc_in[2] = 64'hCF39EFD70E2AF641; tc_exp[2] = 64'hFF48241D8F064913;
+    tc_in[3] = 64'h05F5E71B98F6A644; tc_exp[3] = 64'h7543F9689906C731;
+    run_case("c1_ko0_m4_d0_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'hC19F035FE38D63A7AFEDB545377155CF7F95F5AB09E3FBD30000000000000000; tc_iv = 128'h874E263F509DFA6C0000000000000000; tc_n = 5;
+    tc_in[0] = 64'hF6D0AC1DB9559250; tc_exp[0] = 64'h05CE40C9D07245C7;
+    tc_in[1] = 64'h9CF94BC1E31E1292; tc_exp[1] = 64'h1AF7D4E6C3CFB9E7;
+    tc_in[2] = 64'h57AA5AE17139BED1; tc_exp[2] = 64'hC99AF1FC727F2D70;
+    tc_in[3] = 64'hD67E8ECFA9B576D7; tc_exp[3] = 64'h4F7F53E2FC78F80F;
+    tc_in[4] = 64'h1E39A54C464A8296; tc_exp[4] = 64'hD4EBC86CC565848E;
+    run_case("c1_ko0_m4_d0_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'hB151A78D9DFD717D19610D9F2D354B1B67531DAF39D9431F0000000000000000; tc_iv = 128'h7EB9D1C8732701330000000000000000; tc_n = 8;
+    tc_in[0] = 64'hC02823EC60BDADCE; tc_exp[0] = 64'h178C3B13AEA1AE37;
+    tc_in[1] = 64'hF9333F742B2935F2; tc_exp[1] = 64'h3C59B697D831701C;
+    tc_in[2] = 64'h3C593E7F3B51D375; tc_exp[2] = 64'h82967D417A5328F1;
+    tc_in[3] = 64'h489CBAFFD1F559AF; tc_exp[3] = 64'h1935952EF8975CD3;
+    tc_in[4] = 64'h8C09786B766B5E3C; tc_exp[4] = 64'hFAFBB7EED52453CE;
+    tc_in[5] = 64'h63BC6601947678F5; tc_exp[5] = 64'h1B54D8824B4E86FC;
+    tc_in[6] = 64'h73A26890363F89C2; tc_exp[6] = 64'h45E2AA39B4F9F1DB;
+    tc_in[7] = 64'h42041769B705FBF3; tc_exp[7] = 64'hB9D09D86A2DF658C;
+    run_case("c1_ko0_m4_d0_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h7F0FAD3B5583919F1D67EFD397F7634B37BFB903E9D525EF0000000000000000; tc_iv = 128'h142FAB550BD4F0910000000000000000; tc_n = 9;
+    tc_in[0] = 64'hCC2534B403F20791; tc_exp[0] = 64'h75C5611CDAA1FA15;
+    tc_in[1] = 64'hDB8AE02101569570; tc_exp[1] = 64'h001FA5CFCD387C66;
+    tc_in[2] = 64'h51CFA14E7AFB6462; tc_exp[2] = 64'hE1D2F45E7D65F9BA;
+    tc_in[3] = 64'h6215F679E38A59AA; tc_exp[3] = 64'h2B5FB09C4E4437C1;
+    tc_in[4] = 64'h948B82B1D910DDD7; tc_exp[4] = 64'hE18712B6D05EAE9C;
+    tc_in[5] = 64'hEB391D064986F3A6; tc_exp[5] = 64'hB893914CE197F459;
+    tc_in[6] = 64'h6661B877322578EB; tc_exp[6] = 64'h8A1A7A749BCA258D;
+    tc_in[7] = 64'hE149A83728FA361A; tc_exp[7] = 64'h71C73B5BC5570CCE;
+    tc_in[8] = 64'hC23105D9D3005630; tc_exp[8] = 64'h6AA6CA64E7F01515;
+    run_case("c1_ko0_m4_d0_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h27FB5F57A5632B15E9E7ED7DCB330DB903E3E7C507CD05250000000000000000; tc_iv = 128'h252A66D86055AF1C0000000000000000; tc_n = 1;
+    tc_in[0] = 64'h8AE63AB1AA311156; tc_exp[0] = 64'h4CB42815F695E8D4;
+    run_case("c1_ko0_m4_d1_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h919311ED0F9F654F4111339B61273FDD155B533921474B6D0000000000000000; tc_iv = 128'hA6F38E3E5708F3A00000000000000000; tc_n = 2;
+    tc_in[0] = 64'hE7F524F34DABB96D; tc_exp[0] = 64'h2794FC97C213F3D9;
+    tc_in[1] = 64'h091489CD03B27030; tc_exp[1] = 64'h65D23ACEF106483D;
+    run_case("c1_ko0_m4_d1_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h0F93FB0589778FB7D733230B8761194D0BF5E9D321013FEF0000000000000000; tc_iv = 128'h460A02EC47E218460000000000000000; tc_n = 3;
+    tc_in[0] = 64'h6EB8F85F1E10553B; tc_exp[0] = 64'h9538645F5DC1A2E0;
+    tc_in[1] = 64'h30AB1C2E174E3F4B; tc_exp[1] = 64'h247139600B158ADD;
+    tc_in[2] = 64'h7FE9DA2007124B2F; tc_exp[2] = 64'h24EFF55C887314F0;
+    run_case("c1_ko0_m4_d1_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h215D1D0BA3350D97477F4B81BF9F0B63D12FF5BFAFD13FB90000000000000000; tc_iv = 128'h312218D029BB6DCB0000000000000000; tc_n = 4;
+    tc_in[0] = 64'h63C3817C72904D18; tc_exp[0] = 64'h261FE9B240D2E143;
+    tc_in[1] = 64'hA18D58B8546E197B; tc_exp[1] = 64'h20B2ABEF105DE8FF;
+    tc_in[2] = 64'hF8375D934499E3AF; tc_exp[2] = 64'h9CC47FA0371205E4;
+    tc_in[3] = 64'hA4401DAB42850DA8; tc_exp[3] = 64'h96C7F225C70294BA;
+    run_case("c1_ko0_m4_d1_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h3F3B4391A3B73B670F6939853FD53BB3EF6709E9978341EF0000000000000000; tc_iv = 128'h972AB68B2CDEEC510000000000000000; tc_n = 5;
+    tc_in[0] = 64'h6DB076BD59805A17; tc_exp[0] = 64'h21A22F8809825905;
+    tc_in[1] = 64'hB2B3D2229AF865DF; tc_exp[1] = 64'h4181D1DB0B299FEB;
+    tc_in[2] = 64'hA36CF2B98F6D0AAA; tc_exp[2] = 64'h6EB580C35925C52E;
+    tc_in[3] = 64'hF819B75085AD0C99; tc_exp[3] = 64'h41602467A41E6964;
+    tc_in[4] = 64'hE7B128FD0F90E49C; tc_exp[4] = 64'hB77B555BDE0BB864;
+    run_case("c1_ko0_m4_d1_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h8D0355BF5B6D1FFD89C18F1D69A36F9BB72F97933309CDB10000000000000000; tc_iv = 128'h8951D4546C931D1A0000000000000000; tc_n = 8;
+    tc_in[0] = 64'hA9921B68EB7FEC92; tc_exp[0] = 64'h491C211E150403B7;
+    tc_in[1] = 64'hB6AAFAE511F10C60; tc_exp[1] = 64'hA9FA1DD74E85ABB9;
+    tc_in[2] = 64'hBE47CC7A446056BF; tc_exp[2] = 64'hAAD7B4C3AA09CEA4;
+    tc_in[3] = 64'hB89B02F99C546496; tc_exp[3] = 64'hAD30E6E19358792D;
+    tc_in[4] = 64'hC090BC84F8ECAE24; tc_exp[4] = 64'h17F5C94F023CC0AE;
+    tc_in[5] = 64'h406797B6128137EA; tc_exp[5] = 64'h60D6C307B8746497;
+    tc_in[6] = 64'hF9F597712D75C843; tc_exp[6] = 64'h6EA602B028A393E7;
+    tc_in[7] = 64'h26A8935318B8A008; tc_exp[7] = 64'hABA427298951CC0F;
+    run_case("c1_ko0_m4_d1_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 0; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'hEB2D79D50F078F6DDBC505E5350F8563DB2771796D9915D50000000000000000; tc_iv = 128'h0D8509DB231A7B190000000000000000; tc_n = 9;
+    tc_in[0] = 64'hE9901243175A1163; tc_exp[0] = 64'h20664C0271FC1026;
+    tc_in[1] = 64'h83497471D0246CCA; tc_exp[1] = 64'hEFB50F293D94CE48;
+    tc_in[2] = 64'h8049E97A781B5120; tc_exp[2] = 64'h5822AA00137581A9;
+    tc_in[3] = 64'h196A8D845EC8E9D7; tc_exp[3] = 64'h42BEB53963DAEC06;
+    tc_in[4] = 64'h500C48E1FC147A78; tc_exp[4] = 64'hDA1E13CDF5912249;
+    tc_in[5] = 64'h206A985A0A452B53; tc_exp[5] = 64'hF772D511772C0B96;
+    tc_in[6] = 64'h087EE17B880E180B; tc_exp[6] = 64'h94CBB0B0E8657F67;
+    tc_in[7] = 64'hAA0CB6F5717F5EED; tc_exp[7] = 64'h7731B18D8799F525;
+    tc_in[8] = 64'hE539D34D20D1EB7D; tc_exp[8] = 64'h09FF89A355A78B36;
+    run_case("c1_ko0_m4_d1_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'hC36F5359652B0FD7E71541B7B529614D733381C3E1DF6F910000000000000000; tc_iv = 128'hBC937D7E064D7A2F0000000000000000; tc_n = 1;
+    tc_in[0] = 64'h451E07EA8646422C; tc_exp[0] = 64'hCB173495224DBBD4;
+    run_case("c1_ko1_m0_d0_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h41018F271723EBBF534F570FCDE795F74D455D7115F7073F0000000000000000; tc_iv = 128'hDC14F82708C0E4A20000000000000000; tc_n = 2;
+    tc_in[0] = 64'h0EE3BDCB625D4DD2; tc_exp[0] = 64'h4A64729C0E9F70A1;
+    tc_in[1] = 64'h42D15CD3BB8C1409; tc_exp[1] = 64'h2CA8BC3D3360699F;
+    run_case("c1_ko1_m0_d0_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'hBD377F13512F515743A305D5214901476153AF71CB6915C10000000000000000; tc_iv = 128'h1DFCA10CCE9244CB0000000000000000; tc_n = 3;
+    tc_in[0] = 64'hAD83C3FBDB19A0BB; tc_exp[0] = 64'h98B591F91B7ED9D6;
+    tc_in[1] = 64'h181437224DC232A6; tc_exp[1] = 64'hA76E9466DD6A0412;
+    tc_in[2] = 64'hD765194F6CC1AEAF; tc_exp[2] = 64'hD9297913E74C91BC;
+    run_case("c1_ko1_m0_d0_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h81B381113FD1E1EB3595D72B8FA32F2FED4D277B5581E7370000000000000000; tc_iv = 128'h8262CDC556B2A3E40000000000000000; tc_n = 4;
+    tc_in[0] = 64'h641E9E8DC89B69D3; tc_exp[0] = 64'hC0600284BECA0AED;
+    tc_in[1] = 64'hE54E1AD1F4CFD336; tc_exp[1] = 64'h90465B984BC0A60D;
+    tc_in[2] = 64'h7B2CCE17958A3855; tc_exp[2] = 64'hEBCA3A56350F2A46;
+    tc_in[3] = 64'h21358EE61ACCD407; tc_exp[3] = 64'h3D208FE25596AEB5;
+    run_case("c1_ko1_m0_d0_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'hD18FF563A70F278F87153F1573D937AF8F036FBFFDEF93150000000000000000; tc_iv = 128'hD810C3F6B82962A80000000000000000; tc_n = 5;
+    tc_in[0] = 64'h94D43EDED5B48AD0; tc_exp[0] = 64'hFC50508CB856AEC3;
+    tc_in[1] = 64'h8523E065B3877F0E; tc_exp[1] = 64'hE1DF15370CD6006A;
+    tc_in[2] = 64'h07BFAAEA891E53CB; tc_exp[2] = 64'h9F7AD429144EE04B;
+    tc_in[3] = 64'hFAD32CAFE595E3CB; tc_exp[3] = 64'h0507FF55FCDDA8C6;
+    tc_in[4] = 64'hFDBB37B8D4E4DB03; tc_exp[4] = 64'hA3E1500E15081AFA;
+    run_case("c1_ko1_m0_d0_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'hBF41F38F4B9555553331834729333F0F63A523E35FCF615D0000000000000000; tc_iv = 128'h53001B63856558B20000000000000000; tc_n = 8;
+    tc_in[0] = 64'h68D52EB618EDE6C3; tc_exp[0] = 64'hAB14D73B3CA58318;
+    tc_in[1] = 64'h20599249586AC6E6; tc_exp[1] = 64'hAB662B6D1C35B2D7;
+    tc_in[2] = 64'h109ADA70932D0488; tc_exp[2] = 64'h6DA1F98D8B8C8AB2;
+    tc_in[3] = 64'h4CED509A0B27B4C9; tc_exp[3] = 64'h4E3D55C0FD6B3E9E;
+    tc_in[4] = 64'hCC88EBD1D0A079F5; tc_exp[4] = 64'hEE64157F16489234;
+    tc_in[5] = 64'h889F5E9AA6AF9B40; tc_exp[5] = 64'h85B8CE73053D44D0;
+    tc_in[6] = 64'h6AE70FF2504B60B5; tc_exp[6] = 64'h978249CD0BE62BAF;
+    tc_in[7] = 64'h519CD4CC4C5EC38D; tc_exp[7] = 64'h246861329CD7B451;
+    run_case("c1_ko1_m0_d0_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 0;
+    tc_key = 256'h45CDA9495B450D23BFAD336153471FB3852571D5BF9F995D0000000000000000; tc_iv = 128'h02345A9D8045432F0000000000000000; tc_n = 9;
+    tc_in[0] = 64'h1F327A7486B059DC; tc_exp[0] = 64'h833A336E4EAABBC5;
+    tc_in[1] = 64'h512E2BEA2614E7E7; tc_exp[1] = 64'hBC31614D6CABFF24;
+    tc_in[2] = 64'hBA0FF0B7EA174C4E; tc_exp[2] = 64'h1D6F8074076B2C4B;
+    tc_in[3] = 64'hC8E2896A5358BF46; tc_exp[3] = 64'hEDBDC03BA6DE8CFB;
+    tc_in[4] = 64'h92B7563053DB4391; tc_exp[4] = 64'h778BA2863D5BAEEA;
+    tc_in[5] = 64'h73AA1107119FE69F; tc_exp[5] = 64'h1452EFB2FBE7DFED;
+    tc_in[6] = 64'h4794AB91FABAB7B5; tc_exp[6] = 64'h2863898162D776BC;
+    tc_in[7] = 64'h7442A8CC7ACD7A45; tc_exp[7] = 64'h17466FB9EC8CDFFF;
+    tc_in[8] = 64'h5D39F1B8E9B2D06A; tc_exp[8] = 64'hFB9C26393537EB40;
+    run_case("c1_ko1_m0_d0_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'hBDDBF1CBED7953CF616B43DFF941AD27E3BBA537D1CD15A10000000000000000; tc_iv = 128'h1402F91CECE9D8ED0000000000000000; tc_n = 1;
+    tc_in[0] = 64'h943735D4EC1B2724; tc_exp[0] = 64'h3C8E33E54ACBF763;
+    run_case("c1_ko1_m0_d1_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h0F5D9BEBCD276FA90D7951FB2373EB397DFF05AF8711F9B90000000000000000; tc_iv = 128'hDA64B870935AC8D90000000000000000; tc_n = 2;
+    tc_in[0] = 64'h407DBB94FE145171; tc_exp[0] = 64'hA4CF40D94345FA41;
+    tc_in[1] = 64'h3ED03C49C8B0DA28; tc_exp[1] = 64'h76826C91426E40E6;
+    run_case("c1_ko1_m0_d1_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h93E38113B3F3513D57B1B133BF256525FD993DF55D915D230000000000000000; tc_iv = 128'hCC025364F13B76190000000000000000; tc_n = 3;
+    tc_in[0] = 64'h5EC127B3A4BC7977; tc_exp[0] = 64'h193023D4B98801F2;
+    tc_in[1] = 64'h4EB0FF74670F2134; tc_exp[1] = 64'h8EBC820736E23E7E;
+    tc_in[2] = 64'h9927A8FD76EE29AA; tc_exp[2] = 64'h0463C0D84E291667;
+    run_case("c1_ko1_m0_d1_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h5727D741FBD1390581EF476D89399111077149A52BF5C7830000000000000000; tc_iv = 128'h400839A925FA97DD0000000000000000; tc_n = 4;
+    tc_in[0] = 64'h389C1CCFAFEF1AC1; tc_exp[0] = 64'hB7EEA562EAC4F4F7;
+    tc_in[1] = 64'h2226FF4390120EA1; tc_exp[1] = 64'h678229ACA84C55AE;
+    tc_in[2] = 64'h1CDDEE9CE8247487; tc_exp[2] = 64'h09FCAE83D89D4082;
+    tc_in[3] = 64'hC42DDDC22F41F7CD; tc_exp[3] = 64'h6CBE8654E5D17719;
+    run_case("c1_ko1_m0_d1_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'hF16F217B693F6D5D9FA5F1BBBB5B99CDCFCD69030DD3AFE90000000000000000; tc_iv = 128'hFA85459D1966A3BB0000000000000000; tc_n = 5;
+    tc_in[0] = 64'hAE6AC89A8BB3835B; tc_exp[0] = 64'hD007057BFE0DC010;
+    tc_in[1] = 64'hB6F3D08A4406D47F; tc_exp[1] = 64'hBFE52055F8C740BE;
+    tc_in[2] = 64'h344FEFE11B604336; tc_exp[2] = 64'hBA3A9825AEBE2682;
+    tc_in[3] = 64'h11180CD942FE9CA9; tc_exp[3] = 64'hA1F17554CF34B1B3;
+    tc_in[4] = 64'h923B3BEAA1D3FF82; tc_exp[4] = 64'h0DD5EC92B253B029;
+    run_case("c1_ko1_m0_d1_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'hA51BAFAD87C1ABFFDBEB23A515195D07CB517F6B13A3C54B0000000000000000; tc_iv = 128'h37A6437BD9C2B0CF0000000000000000; tc_n = 8;
+    tc_in[0] = 64'hD69871BCA4AB4EEC; tc_exp[0] = 64'hDA8EF221A5F0B071;
+    tc_in[1] = 64'h82F01B582C61CBEC; tc_exp[1] = 64'h834DBAFD1AAE85AE;
+    tc_in[2] = 64'h6E9D7077DCA1284F; tc_exp[2] = 64'h1DBF14579F49D907;
+    tc_in[3] = 64'h9721C6E50597EBC1; tc_exp[3] = 64'h68E8D2F5F1021FA2;
+    tc_in[4] = 64'hE66743DC5E3C1D96; tc_exp[4] = 64'h7D201B8EDD4D2C91;
+    tc_in[5] = 64'h7C969920D8FE4338; tc_exp[5] = 64'h621C4F6EF71A2153;
+    tc_in[6] = 64'hCEB52FC3B5D4CE45; tc_exp[6] = 64'h806200113ED37F20;
+    tc_in[7] = 64'h384DA68248A3FF76; tc_exp[7] = 64'hEDE3E0320B8FF296;
+    run_case("c1_ko1_m0_d1_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 0; tc_dec = 1;
+    tc_key = 256'h334D77B9E52B07277F5D933D991BA3CFE71BADEBDD91F95B0000000000000000; tc_iv = 128'h3C377DA0E48E1B4D0000000000000000; tc_n = 9;
+    tc_in[0] = 64'h73C2F6F06CE9E732; tc_exp[0] = 64'h9D0D6087474970B6;
+    tc_in[1] = 64'h5DFE36F1ACF424D9; tc_exp[1] = 64'hB253E69E3F807C8A;
+    tc_in[2] = 64'hE9A1A2588B62CCBA; tc_exp[2] = 64'hF0D310ADE287C545;
+    tc_in[3] = 64'h3056DDB0F1DA2B29; tc_exp[3] = 64'h582C128BD096C5F5;
+    tc_in[4] = 64'h7B6EB806CC544333; tc_exp[4] = 64'hAAECEA5EC6574BD6;
+    tc_in[5] = 64'h129C03B0B9CF3DDE; tc_exp[5] = 64'h1D25C3920E8377EB;
+    tc_in[6] = 64'hD73ECD63D0646CF9; tc_exp[6] = 64'hD125D75F25D59C0E;
+    tc_in[7] = 64'hF9EEF8DBFF876918; tc_exp[7] = 64'hB9CC8AFFE840B791;
+    tc_in[8] = 64'h68457E4141ADFE67; tc_exp[8] = 64'hFE27D4739192E74E;
+    run_case("c1_ko1_m0_d1_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h031FA1E3338D9127893163FBBF2D298B6177A3CBC53583ED0000000000000000; tc_iv = 128'hE0463F9F83A81A4E0000000000000000; tc_n = 1;
+    tc_in[0] = 64'h138FCC237CB10028; tc_exp[0] = 64'hC8BBC6D2B43F4F50;
+    run_case("c1_ko1_m1_d0_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h9DA7FDF3675BB5B38393D779E1F96D03950B3BEBCBD5DB310000000000000000; tc_iv = 128'h6CF3EEEA95A8303B0000000000000000; tc_n = 2;
+    tc_in[0] = 64'h5A11494F0A453E8C; tc_exp[0] = 64'h38EC1754CC45573B;
+    tc_in[1] = 64'hFCE5D2C6D9E46A51; tc_exp[1] = 64'h1196B9D0E55941B7;
+    run_case("c1_ko1_m1_d0_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h01A38311755D3971F5E5C5BB31952541B32DC3474DA37B410000000000000000; tc_iv = 128'hA45F419CB0FB4BC80000000000000000; tc_n = 3;
+    tc_in[0] = 64'h8A70103F0168E969; tc_exp[0] = 64'h0471FA373043FFC9;
+    tc_in[1] = 64'hD265BCD71EBB3EF7; tc_exp[1] = 64'hDAAF4AE9C2057B3D;
+    tc_in[2] = 64'h8332AC334D7AB56D; tc_exp[2] = 64'hB9E099D5339AF9A1;
+    run_case("c1_ko1_m1_d0_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'hFF735B5FE31FF9FB51C90551BF333FF3C7CD35FFF985CF630000000000000000; tc_iv = 128'hA521DADD8B03EE7C0000000000000000; tc_n = 4;
+    tc_in[0] = 64'hFE692199926C8264; tc_exp[0] = 64'h38AFE6C5D314249B;
+    tc_in[1] = 64'h48525E8A8D2707D7; tc_exp[1] = 64'hEFEC760BC9A5244B;
+    tc_in[2] = 64'h6953E9E8868F8154; tc_exp[2] = 64'h87C6F9346FA5C9D8;
+    tc_in[3] = 64'hF08B56528AC32BBD; tc_exp[3] = 64'h6D71BB1BF93B6716;
+    run_case("c1_ko1_m1_d0_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'hED431359D18DA5918593C7B5F50FF9239B4F17B76987673B0000000000000000; tc_iv = 128'h94C05053A14566E60000000000000000; tc_n = 5;
+    tc_in[0] = 64'h73D87FD74EC9521C; tc_exp[0] = 64'hA4A724ACE9DEE85C;
+    tc_in[1] = 64'h218586644D49FFCE; tc_exp[1] = 64'hA43BA22CDE0FEB25;
+    tc_in[2] = 64'h71B5FF55819E0387; tc_exp[2] = 64'h9CFB20451A23ECA7;
+    tc_in[3] = 64'h23EC75979615A32E; tc_exp[3] = 64'h398917B03C3424B3;
+    tc_in[4] = 64'hC5C328968CCC6FF2; tc_exp[4] = 64'h00C40D99302757D7;
+    run_case("c1_ko1_m1_d0_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'hF97D4399FB01218B41B3D1C729B97BAF037587DBA3FD716B0000000000000000; tc_iv = 128'h6C96EDFAFE99958F0000000000000000; tc_n = 8;
+    tc_in[0] = 64'hA95B3B44BC735CA7; tc_exp[0] = 64'h17E18DEA62CC7EBB;
+    tc_in[1] = 64'h0947AA9290DF617B; tc_exp[1] = 64'hFA6947AB780CA2B8;
+    tc_in[2] = 64'h6BBE026B5E4D0C25; tc_exp[2] = 64'h7DBF9E02BA0DC7B6;
+    tc_in[3] = 64'h4813FCAA66F292ED; tc_exp[3] = 64'h701171C6594BDBDE;
+    tc_in[4] = 64'hA8B3B3DEEFBFFA3D; tc_exp[4] = 64'hDEC2E3B6E881EE9C;
+    tc_in[5] = 64'hC0426A0CE5346059; tc_exp[5] = 64'h6B85DD98AE765B8E;
+    tc_in[6] = 64'h04B15253AB6FE7D5; tc_exp[6] = 64'hE5CE7E06884F9E57;
+    tc_in[7] = 64'h17297DB8E6145787; tc_exp[7] = 64'h44A9EB7B789CDF68;
+    run_case("c1_ko1_m1_d0_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 0;
+    tc_key = 256'h170D4B01EDD78763013BC7BBD9A9F9F545D50173632791510000000000000000; tc_iv = 128'h459F039076E099F90000000000000000; tc_n = 9;
+    tc_in[0] = 64'hC812FED7CBC0981C; tc_exp[0] = 64'hA2BB5A18A4EEACC8;
+    tc_in[1] = 64'hA2C631335F64E0D2; tc_exp[1] = 64'h06FC0ED68B5253AE;
+    tc_in[2] = 64'hDA2D6582BFD64E7F; tc_exp[2] = 64'h1F9511DD496C3ED2;
+    tc_in[3] = 64'hC4C5475D7B3E5DAA; tc_exp[3] = 64'h535F1962862EA4C2;
+    tc_in[4] = 64'h6372099A5627922C; tc_exp[4] = 64'hDB8AD6EB63AB289B;
+    tc_in[5] = 64'hCDB4255D74C6224F; tc_exp[5] = 64'hED7C74C3AE5D89DB;
+    tc_in[6] = 64'h7BD558001DD39048; tc_exp[6] = 64'h8C17399DB4E68781;
+    tc_in[7] = 64'h250ABF6E5AC04CA4; tc_exp[7] = 64'hE577FAAA0D6606D8;
+    tc_in[8] = 64'h25F463566A4A2EAD; tc_exp[8] = 64'hBF3334387AB3F646;
+    run_case("c1_ko1_m1_d0_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hFFB99FFF05A75F39D165C1E72D0D0B315F25E9A1439FA31F0000000000000000; tc_iv = 128'h208AD9FFDB9E49BE0000000000000000; tc_n = 1;
+    tc_in[0] = 64'hC941965096EE86EF; tc_exp[0] = 64'h61CAD164355EFEE4;
+    run_case("c1_ko1_m1_d1_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hF31BEB014983550769B58D0FFF6B0547F165DF4B4307158B0000000000000000; tc_iv = 128'h498AFB138387A1E70000000000000000; tc_n = 2;
+    tc_in[0] = 64'h6BB685A0BD512B39; tc_exp[0] = 64'hAC3EB71CCFB4A6F6;
+    tc_in[1] = 64'h460F923DB0FA6216; tc_exp[1] = 64'h527C5F57AFD95AC9;
+    run_case("c1_ko1_m1_d1_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h55FDC5016FFB093BE9F9FB5BC7E953193729ABB97D5D01BF0000000000000000; tc_iv = 128'hD4620A8BB728B7F90000000000000000; tc_n = 3;
+    tc_in[0] = 64'hF3085DB87DCADA54; tc_exp[0] = 64'hDEE41C2B2AF055F7;
+    tc_in[1] = 64'h66E33812F8B3E021; tc_exp[1] = 64'hD127D835FE7DB0A8;
+    tc_in[2] = 64'h6CD4D5B3B7579183; tc_exp[2] = 64'h4E20D3EBAED0B6A1;
+    run_case("c1_ko1_m1_d1_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h117F37D517657FA335C591E72125F547274D679BF76D83810000000000000000; tc_iv = 128'hBAEC1FCF3AAEB5ED0000000000000000; tc_n = 4;
+    tc_in[0] = 64'h1A6F936506B0DA21; tc_exp[0] = 64'hB6345278673CC68E;
+    tc_in[1] = 64'h27DCCBB040D3458C; tc_exp[1] = 64'hBA13B77D99FFA3CA;
+    tc_in[2] = 64'hC652FC977AD35305; tc_exp[2] = 64'h66C136A5E1930337;
+    tc_in[3] = 64'h1954F128F3C151A4; tc_exp[3] = 64'h6972A1AB5C9462D2;
+    run_case("c1_ko1_m1_d1_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hA75123BB672D61892FFBBD51B937A98901C559B5D599C9590000000000000000; tc_iv = 128'h6D7CD4ED16D352660000000000000000; tc_n = 5;
+    tc_in[0] = 64'hF46ED6DD9CA4F36E; tc_exp[0] = 64'h28424020FFE84C75;
+    tc_in[1] = 64'h0D05F982FEEBB948; tc_exp[1] = 64'h393A5E14437C5C73;
+    tc_in[2] = 64'h37E103558CB25244; tc_exp[2] = 64'h68578F5C0F02A148;
+    tc_in[3] = 64'h6C0046F488D4161A; tc_exp[3] = 64'hC071544D4EE917CA;
+    tc_in[4] = 64'h0C0A78D058C17F6B; tc_exp[4] = 64'hA38138A483529D46;
+    run_case("c1_ko1_m1_d1_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'hA7CF9741F333F793ED11E7B9F937A7D7BD098FD91B6957D50000000000000000; tc_iv = 128'hADD763FA8D86850E0000000000000000; tc_n = 8;
+    tc_in[0] = 64'hD5BC9F746B6CD23A; tc_exp[0] = 64'h9895E1E5C8A7591E;
+    tc_in[1] = 64'hBDBA19EBABF100B0; tc_exp[1] = 64'h73021EDBFC281A3C;
+    tc_in[2] = 64'hFEC08E901E5FA037; tc_exp[2] = 64'h45BF33BD23C0DFF7;
+    tc_in[3] = 64'hAF3EF55C43ECF2B9; tc_exp[3] = 64'h0A4FBCD57737AB91;
+    tc_in[4] = 64'h2DD5AD98475C61B1; tc_exp[4] = 64'h56FFFE88DC8E37DE;
+    tc_in[5] = 64'hCE1C61527ACE7783; tc_exp[5] = 64'h0D0459707E7D4AB8;
+    tc_in[6] = 64'hB444090FCB14957D; tc_exp[6] = 64'h88DAC492635E9CB3;
+    tc_in[7] = 64'h0C346FDFDB9BE515; tc_exp[7] = 64'h7E7418BEEB91BAAB;
+    run_case("c1_ko1_m1_d1_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 1; tc_dec = 1;
+    tc_key = 256'h37D71D3FC9530F5FA5EFFF8DAD433769DDCD33FF175343BD0000000000000000; tc_iv = 128'h1FB0975F63C47F8A0000000000000000; tc_n = 9;
+    tc_in[0] = 64'h7281C9E4AB300794; tc_exp[0] = 64'h384FD48FF96CDC80;
+    tc_in[1] = 64'hAE94E3864B53D283; tc_exp[1] = 64'hAA94FCED2FF61CC0;
+    tc_in[2] = 64'h7F7A6583820062EC; tc_exp[2] = 64'h11BD7DB157158099;
+    tc_in[3] = 64'h64A11177E7B33734; tc_exp[3] = 64'hE83BE0DB0A958AF3;
+    tc_in[4] = 64'h9B2A1BB01DBC77AC; tc_exp[4] = 64'hC2F9FC7880852A9E;
+    tc_in[5] = 64'h7AAC3FA2DA97A917; tc_exp[5] = 64'h874E01BE6E19112B;
+    tc_in[6] = 64'h262D9D551B17A754; tc_exp[6] = 64'hA463EA715E877A4B;
+    tc_in[7] = 64'h9D173F5B62E8C79C; tc_exp[7] = 64'h1D1471C38246F866;
+    tc_in[8] = 64'hB3CFB710E7C7999C; tc_exp[8] = 64'hC1338AED55C01451;
+    run_case("c1_ko1_m1_d1_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h2BC999D73381D9EF41F3B3F3854F639DBF41D9F36BA78FDB0000000000000000; tc_iv = 128'hEF65F0F87DF7F3A10000000000000000; tc_n = 1;
+    tc_in[0] = 64'h49E133B0896631D2; tc_exp[0] = 64'h085F3301377CC7A2;
+    run_case("c1_ko1_m4_d0_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h7F13F155DF734387E51F0FBBA337B1978B77BBB1CF696F8F0000000000000000; tc_iv = 128'h36F1A8EC49E901E10000000000000000; tc_n = 2;
+    tc_in[0] = 64'h9FA16A0CC2793AB2; tc_exp[0] = 64'h454AAB69A7C89C48;
+    tc_in[1] = 64'hDC6DA46E564B7BE9; tc_exp[1] = 64'h6D4E7BFBAD25F211;
+    run_case("c1_ko1_m4_d0_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h1B55FFC77D69D11DC1FD9F0103311DEBBBB34193FD2DF1A30000000000000000; tc_iv = 128'h58CD091B6D02121D0000000000000000; tc_n = 3;
+    tc_in[0] = 64'hF7FBC221E299D75E; tc_exp[0] = 64'h03BA06F98B444112;
+    tc_in[1] = 64'h447D1660B573F61A; tc_exp[1] = 64'hD0D2791907F9B5DC;
+    tc_in[2] = 64'h8A6090CF0E72C596; tc_exp[2] = 64'hED18D3E8728A4DCB;
+    run_case("c1_ko1_m4_d0_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h71B54F19A11D9D31C385DF1B4DC3E769D7A7975BE7792B6F0000000000000000; tc_iv = 128'h3A82EB36020D311A0000000000000000; tc_n = 4;
+    tc_in[0] = 64'h4534D94E4649DEA5; tc_exp[0] = 64'h66907BECCD1720D1;
+    tc_in[1] = 64'h3F10C021B4CD8E8E; tc_exp[1] = 64'hA026A6F4BB3A8FAE;
+    tc_in[2] = 64'h25F9672969617062; tc_exp[2] = 64'hE4F282E562084BF6;
+    tc_in[3] = 64'h419DEF822154E354; tc_exp[3] = 64'h28F2FC62AD5C54CD;
+    run_case("c1_ko1_m4_d0_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h696133B931FFDFFFA14963F58F93D305E74B7FB79937EF950000000000000000; tc_iv = 128'h0EF54306086444510000000000000000; tc_n = 5;
+    tc_in[0] = 64'h9BE629DBD59E3E53; tc_exp[0] = 64'hF131F8089DB3A3F0;
+    tc_in[1] = 64'h261B58418265C978; tc_exp[1] = 64'hB01D77C77593825E;
+    tc_in[2] = 64'h69EEEC3BF2242639; tc_exp[2] = 64'h50D6A0BC881551BF;
+    tc_in[3] = 64'h47A066E3452959CF; tc_exp[3] = 64'h07FF7F636BF579DB;
+    tc_in[4] = 64'hB2073B397AEAE92E; tc_exp[4] = 64'hB3C228D404BB63DC;
+    run_case("c1_ko1_m4_d0_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h455DDD254F49B72137E3F14F7DC7932F5F2191817FAF9D410000000000000000; tc_iv = 128'h7875E73F3DDD98590000000000000000; tc_n = 8;
+    tc_in[0] = 64'h2D18BE2F56A10D9B; tc_exp[0] = 64'hADF3D9CECE44FD2B;
+    tc_in[1] = 64'hC2485EAA9B114332; tc_exp[1] = 64'hE00F01F68B6E071F;
+    tc_in[2] = 64'hBD3CAA1F2E635D0D; tc_exp[2] = 64'hE1B61A904862CDFF;
+    tc_in[3] = 64'h949EBA96E141CD02; tc_exp[3] = 64'hDBE58D2CEC5E48CB;
+    tc_in[4] = 64'h737C2EE5B1B536F9; tc_exp[4] = 64'h0E22D7C65F736E3E;
+    tc_in[5] = 64'h264103C588E63E06; tc_exp[5] = 64'hD823F4F8F538D81A;
+    tc_in[6] = 64'h8102A2410EE3B911; tc_exp[6] = 64'h3561C6B24A13C11E;
+    tc_in[7] = 64'h874A903353752BD2; tc_exp[7] = 64'h968842721FA85A6F;
+    run_case("c1_ko1_m4_d0_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 0;
+    tc_key = 256'h2393C71FB1ABE17DC3EBA581A523EFB3FD27770BCFDD3B810000000000000000; tc_iv = 128'h3693045250BBD9B00000000000000000; tc_n = 9;
+    tc_in[0] = 64'h7E6522429F5F48B4; tc_exp[0] = 64'h8F7DED27E9708E3E;
+    tc_in[1] = 64'h547D9B707AFBF358; tc_exp[1] = 64'hB3DFB65B17DE92C4;
+    tc_in[2] = 64'h20BF83611E4FED4C; tc_exp[2] = 64'h2DDB2C62990BAD22;
+    tc_in[3] = 64'h23DEB6A8E3231FE9; tc_exp[3] = 64'hB1076D762998DF2B;
+    tc_in[4] = 64'h41A7FB5FB2C6FBD0; tc_exp[4] = 64'hAE09F77CC1FF13ED;
+    tc_in[5] = 64'h16890D91399B6C99; tc_exp[5] = 64'hCBAF7F9752C37C61;
+    tc_in[6] = 64'h89F07848A2A0929B; tc_exp[6] = 64'h96451023EE16CE24;
+    tc_in[7] = 64'hB3F2B9A2D43B1DD5; tc_exp[7] = 64'hD0109617BD67D757;
+    tc_in[8] = 64'h902586970CCED50D; tc_exp[8] = 64'h13ABCE4F2292F5D1;
+    run_case("c1_ko1_m4_d0_n9");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'hAF4DDFB52D0DADC339EB63B11DBB2FB1330D29C19131D5950000000000000000; tc_iv = 128'h914C95D128EF81200000000000000000; tc_n = 1;
+    tc_in[0] = 64'h4ED01EDFE2608A62; tc_exp[0] = 64'h8508DC04D4D3A912;
+    run_case("c1_ko1_m4_d1_n1");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h53E1472D6D198787C7170D370115A71DD35D816305231B0F0000000000000000; tc_iv = 128'hD27C3A5B1D892A6D0000000000000000; tc_n = 2;
+    tc_in[0] = 64'h15A6148638636231; tc_exp[0] = 64'hC9E32DEA1F4EEEA8;
+    tc_in[1] = 64'h39798287BE38915F; tc_exp[1] = 64'hFB4BE12691C3F4F6;
+    run_case("c1_ko1_m4_d1_n2");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'hAF41BD7947B963B5FD296F97A12BC34157518D39DD7919490000000000000000; tc_iv = 128'h99E43E94380100CA0000000000000000; tc_n = 3;
+    tc_in[0] = 64'h6118446184B7D15B; tc_exp[0] = 64'h0CA1BB9EA3641D2E;
+    tc_in[1] = 64'h1F24DF0305EB8165; tc_exp[1] = 64'h1DAD3BD756F6F788;
+    tc_in[2] = 64'h58D683C054700723; tc_exp[2] = 64'h1671C8DBA1938006;
+    run_case("c1_ko1_m4_d1_n3");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h1D07D30D23B36BD1E70B493D4135D97D25ADEF7DC51D79570000000000000000; tc_iv = 128'h92F233A40A807A900000000000000000; tc_n = 4;
+    tc_in[0] = 64'h13CEDB3B58D51A05; tc_exp[0] = 64'h0DF0DC5644DA2901;
+    tc_in[1] = 64'hB994F614178185B8; tc_exp[1] = 64'h77E7071527758D8A;
+    tc_in[2] = 64'h1A6BF371FFAFF116; tc_exp[2] = 64'hD4F029AC1AF90536;
+    tc_in[3] = 64'h512838D74CCBE4BF; tc_exp[3] = 64'h8E48469F2FFA992A;
+    run_case("c1_ko1_m4_d1_n4");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h45F34F873FBB550B0DBD7F938795A32107FBC1775D9D19990000000000000000; tc_iv = 128'h2397C8846CFEBA260000000000000000; tc_n = 5;
+    tc_in[0] = 64'h5F3F23F3663A4F3A; tc_exp[0] = 64'hF8810403BB0894DB;
+    tc_in[1] = 64'hB85544CAEF0756B9; tc_exp[1] = 64'hCCBCD964B99C20E6;
+    tc_in[2] = 64'hB0F92F03A36CBFA7; tc_exp[2] = 64'h59C30312B5471074;
+    tc_in[3] = 64'h18074AE53DF7B5A2; tc_exp[3] = 64'h2CF9D588E1082B0E;
+    tc_in[4] = 64'h542DA6D0ADFD295B; tc_exp[4] = 64'h1CCEC864030F0AE8;
+    run_case("c1_ko1_m4_d1_n5");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h0309DB6D470DD339E3618FC783E7A37BF57DD7AB53634D8B0000000000000000; tc_iv = 128'h1CB9EEA15A346E040000000000000000; tc_n = 8;
+    tc_in[0] = 64'hCDB64AA5EC5F80DD; tc_exp[0] = 64'hFE99BA4058B38940;
+    tc_in[1] = 64'hA42538DBCA7E0F4B; tc_exp[1] = 64'hD9E556DA9F7D8744;
+    tc_in[2] = 64'hD7E42F6AB962BA01; tc_exp[2] = 64'h7083A7173C2DB5BC;
+    tc_in[3] = 64'h9B2D537D203AFA3A; tc_exp[3] = 64'hAF7449EC2577011E;
+    tc_in[4] = 64'hDED18CE5ED5F40D0; tc_exp[4] = 64'h544980BB86CCA5AF;
+    tc_in[5] = 64'h67B8C2F845657CB4; tc_exp[5] = 64'h401F1B6C4BD2DC6A;
+    tc_in[6] = 64'hADD31ECC17508F8C; tc_exp[6] = 64'h7B0B7CC305D07D31;
+    tc_in[7] = 64'h9EE213B9939EF122; tc_exp[7] = 64'hA3BF0CF0E4A9474F;
+    run_case("c1_ko1_m4_d1_n8");
+  end
+  begin
+    tc_cipher = 1; tc_ko = 1; tc_mode = 4; tc_dec = 1;
+    tc_key = 256'h87198F7BB9B32163917F236179BFFB478927B37D6B314F0B0000000000000000; tc_iv = 128'h64CE28774D1493540000000000000000; tc_n = 9;
+    tc_in[0] = 64'h382A1BD2E5F84260; tc_exp[0] = 64'hEFB1081425BE56EC;
+    tc_in[1] = 64'h4D7BE03FA1FA8DF8; tc_exp[1] = 64'hABB26AE12F771A7F;
+    tc_in[2] = 64'h221468E58C93547A; tc_exp[2] = 64'h5C421F8B8FC59423;
+    tc_in[3] = 64'h999F975C0DCEF328; tc_exp[3] = 64'h722528EA8FE5E6C0;
+    tc_in[4] = 64'h1C205729822EE60D; tc_exp[4] = 64'h686FD9451A0EA7B0;
+    tc_in[5] = 64'h3D96BFB12CD66A72; tc_exp[5] = 64'h542124BE7945687F;
+    tc_in[6] = 64'hE5B0FCB2370BC2FF; tc_exp[6] = 64'hE309758BDD8B30B5;
+    tc_in[7] = 64'h46453B166F42BFF6; tc_exp[7] = 64'h77D470322A66B6BC;
+    tc_in[8] = 64'h051DCF528BC3D38A; tc_exp[8] = 64'h87A91514403588AD;
+    run_case("c1_ko1_m4_d1_n9");
+  end
