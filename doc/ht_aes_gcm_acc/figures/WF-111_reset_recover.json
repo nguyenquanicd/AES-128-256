@@ -1,0 +1,51 @@
+{
+ "head": {
+  "text": "WF-111 Reset of the core domain only during a message, then zeroize recovery (core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p.|....|......"
+  },
+  {
+   "name": "i_rst_n_core",
+   "wave": "11|0001|111111"
+  },
+  {
+   "name": "state des",
+   "wave": "=.|=...|...==.",
+   "data": [
+    "RND",
+    "IDLE",
+    "ZERO",
+    "IDLE"
+   ]
+  },
+  {
+   "name": "key copy valid",
+   "wave": "11|0000|000000"
+  },
+  {
+   "name": "aesgcm_sts.busy (BUS)",
+   "wave": "11|1111|111100"
+  },
+  {
+   "name": "zeroize command",
+   "wave": "00|0001|100000"
+  },
+  {
+   "name": "i_zeroize_req",
+   "wave": "00|0000|011100"
+  },
+  {
+   "name": "o_zeroize_done",
+   "wave": "00|0000|000100"
+  }
+ ],
+ "foot": {
+  "text": "After a single-domain reset the busy flag of the BUS domain stays 1; software issues zeroize (ASM-007) and the acknowledge report clears busy."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

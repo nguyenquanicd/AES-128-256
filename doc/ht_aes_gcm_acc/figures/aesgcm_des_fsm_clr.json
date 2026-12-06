@@ -1,0 +1,104 @@
+{
+  "page_name": "FSM_DES_CLR",
+  "out_name": "aesgcm_des_fsm_clr.drawio",
+  "function": "DES engine, completion and clean-up view",
+  "initial": "ENUM_ST_DES_EMIT",
+  "states": [
+    {
+      "name": "ENUM_ST_DES_EMIT",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_WAIT",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_IDLE",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_ZERO",
+      "conditional_exit": false,
+      "hold_conditions": []
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_DES_EMIT",
+      "dst": "ENUM_ST_DES_EMIT",
+      "label": "",
+      "route_side": "right"
+    },
+    {
+      "src": "ENUM_ST_DES_ZERO",
+      "dst": "ENUM_ST_DES_IDLE",
+      "label": "clean"
+    },
+    {
+      "src": "ENUM_ST_DES_EMIT",
+      "dst": "ENUM_ST_DES_WAIT",
+      "label": "result taken"
+    },
+    {
+      "src": "ENUM_ST_DES_EMIT",
+      "dst": "ENUM_ST_DES_IDLE",
+      "label": "message end"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "result taken",
+      "expression": "i_batch_ready && !w_msg_last"
+    },
+    {
+      "label": "message end",
+      "expression": "i_batch_ready && w_msg_last"
+    },
+    {
+      "label": "clean",
+      "expression": "1'b1"
+    }
+  ],
+  "global_overrides": [
+    {
+      "id": "G1",
+      "source": "ANY STATE except ZERO",
+      "destination": "ENUM_ST_DES_ZERO",
+      "expression": "i_zeroize_req",
+      "note": "Zeroize forces the clean-up state; it has priority over every other transition."
+    }
+  ],
+  "layout": {
+    "margin": 160,
+    "positions": {
+      "ENUM_ST_DES_EMIT": [
+        680,
+        460
+      ],
+      "ENUM_ST_DES_WAIT": [
+        160,
+        160
+      ],
+      "ENUM_ST_DES_IDLE": [
+        2240,
+        460
+      ],
+      "ENUM_ST_DES_ZERO": [
+        1200,
+        460
+      ]
+    }
+  },
+  "continuation": {
+    "entries": [
+      {
+        "from_view": "FSM_DES_BLK",
+        "entry": "ENUM_ST_DES_EMIT",
+        "side": "left"
+      }
+    ]
+  }
+}

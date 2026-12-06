@@ -1,0 +1,46 @@
+{
+ "head": {
+  "text": "WF-106 Abort during the rounds: clean-up within 4 clocks (core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p.|......"
+  },
+  {
+   "name": "state des",
+   "wave": "=.|.==...",
+   "data": [
+    "RND",
+    "ZERO",
+    "IDLE"
+   ]
+  },
+  {
+   "name": "i_zeroize_req",
+   "wave": "00|111000"
+  },
+  {
+   "name": "key copy valid",
+   "wave": "11|110000"
+  },
+  {
+   "name": "stored keys valid",
+   "wave": "11|110000"
+  },
+  {
+   "name": "buffers valid",
+   "wave": "11|110000"
+  },
+  {
+   "name": "o_zeroize_done",
+   "wave": "00|001000"
+  }
+ ],
+ "foot": {
+  "text": "i_zeroize_req is held until o_zeroize_done; the engine passes ZERO for one clock; all key-derived registers and buffers read 0 afterwards (REQ-FUNC-119)."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

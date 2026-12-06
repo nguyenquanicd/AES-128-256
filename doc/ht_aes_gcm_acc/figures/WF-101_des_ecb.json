@@ -1,0 +1,61 @@
+{
+ "head": {
+  "text": "WF-101 Single DES ECB encryption of one block (core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p......................."
+  },
+  {
+   "name": "i_cfg_valid",
+   "wave": "010000000000000000000000"
+  },
+  {
+   "name": "o_cfg_ready",
+   "wave": "110000000000000000000001"
+  },
+  {
+   "name": "state des",
+   "wave": "=.=.==...............===",
+   "data": [
+    "IDLE",
+    "WAIT",
+    "LOAD",
+    "RND",
+    "FIN",
+    "EMIT",
+    "IDLE"
+   ]
+  },
+  {
+   "name": "i_batch_valid",
+   "wave": "001000000000000000000000"
+  },
+  {
+   "name": "o_batch_ready",
+   "wave": "001000000000000000000000"
+  },
+  {
+   "name": "round counter",
+   "wave": "x....=...............x..",
+   "data": [
+    "0 to 15"
+   ]
+  },
+  {
+   "name": "o_batch_valid",
+   "wave": "000000000000000000000010"
+  },
+  {
+   "name": "i_batch_ready",
+   "wave": "000000000000000000000010"
+  }
+ ],
+ "foot": {
+  "text": "One block takes LOAD, 16 rounds and FIN: 18 clocks (REQ-PERF-101). The entry is taken in the clock after o_batch_ready."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

@@ -1,0 +1,112 @@
+{
+  "page_name": "FSM_DES_MSG",
+  "out_name": "aesgcm_des_fsm_msg.drawio",
+  "function": "DES engine, message view",
+  "initial": "ENUM_ST_DES_IDLE",
+  "reset": {
+    "signal": "i_rst_n_core",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_DES_IDLE",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_KS",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_WAIT",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_LOAD",
+      "conditional_exit": false,
+      "hold_conditions": []
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_DES_IDLE",
+      "dst": "ENUM_ST_DES_IDLE",
+      "label": "",
+      "route_side": "right"
+    },
+    {
+      "src": "ENUM_ST_DES_KS",
+      "dst": "ENUM_ST_DES_KS",
+      "label": "",
+      "route_side": "left"
+    },
+    {
+      "src": "ENUM_ST_DES_WAIT",
+      "dst": "ENUM_ST_DES_WAIT",
+      "label": "",
+      "route_side": "left"
+    },
+    {
+      "src": "ENUM_ST_DES_IDLE",
+      "dst": "ENUM_ST_DES_KS",
+      "label": "cfg with key to precompute"
+    },
+    {
+      "src": "ENUM_ST_DES_IDLE",
+      "dst": "ENUM_ST_DES_WAIT",
+      "label": "cfg, nothing to precompute"
+    },
+    {
+      "src": "ENUM_ST_DES_KS",
+      "dst": "ENUM_ST_DES_WAIT",
+      "label": "round keys done"
+    },
+    {
+      "src": "ENUM_ST_DES_WAIT",
+      "dst": "ENUM_ST_DES_LOAD",
+      "label": "entry ready"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "cfg with key to precompute",
+      "expression": "i_cfg_valid && o_cfg_ready && (PARA_DES_KS_MODE == 1) && !w_rk_valid_same"
+    },
+    {
+      "label": "cfg, nothing to precompute",
+      "expression": "i_cfg_valid && o_cfg_ready && ((PARA_DES_KS_MODE == 0) || w_rk_valid_same)"
+    },
+    {
+      "label": "round keys done",
+      "expression": "w_ks_cnt_last"
+    },
+    {
+      "label": "entry ready",
+      "expression": "w_in_full && !w_out_full"
+    }
+  ],
+  "global_overrides": [],
+  "layout": {
+    "margin": 160,
+    "positions": {
+      "ENUM_ST_DES_IDLE": [
+        1720,
+        460
+      ],
+      "ENUM_ST_DES_KS": [
+        680,
+        460
+      ],
+      "ENUM_ST_DES_WAIT": [
+        680,
+        760
+      ],
+      "ENUM_ST_DES_LOAD": [
+        160,
+        760
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="630" viewBox="270 370 1190 630" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="270" y="370" width="1190" height="630" fill="#FFFFFF"/>
+<rect x="550" y="400" width="670" height="410" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<rect x="590" y="690" width="220" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="700" y="726" text-anchor="middle">u_apb_dec</text>
+<text x="700" y="748" text-anchor="middle">(m_vlsit_apbdec)</text>
+<rect x="940" y="690" width="240" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1060" y="726" text-anchor="middle">u_aes_acc</text>
+<text x="1060" y="748" text-anchor="middle">(m_aesgcm_acc_apb_top)</text>
+<rect x="590" y="500" width="220" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="700" y="536" text-anchor="middle">u_csr_des</text>
+<text x="700" y="558" text-anchor="middle">(m_vlsit_csr_des)</text>
+<rect x="940" y="500" width="240" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1060" y="536" text-anchor="middle">u_des_bus</text>
+<text x="1060" y="558" text-anchor="middle">(m_aesgcm_des_bus)</text>
+<text x="1060" y="881" text-anchor="middle">INT</text>
+<text x="1060" y="903" text-anchor="middle">o_int_aesgcm</text>
+<text x="1305" y="691" text-anchor="middle">KEY</text>
+<text x="1305" y="713" text-anchor="middle">i_key_side*</text>
+<text x="1335" y="781" text-anchor="middle">SEC</text>
+<text x="1335" y="803" text-anchor="middle">i_gcm_secure_only</text>
+<text x="1325" y="516" text-anchor="middle">INTD</text>
+<text x="1325" y="538" text-anchor="middle">o_int_des</text>
+<text x="400" y="536" text-anchor="middle">CRCLK</text>
+<text x="400" y="558" text-anchor="middle">i_clk_*, i_rst_n_*</text>
+<text x="700" y="941" text-anchor="middle">STAT</text>
+<text x="700" y="963" text-anchor="middle">i_protect_en, i_slverr_en</text>
+<text x="410" y="726" text-anchor="middle">APB</text>
+<text x="410" y="748" text-anchor="middle">i_apb_*, o_apb_*</text>
+<text x="1198" y="441" text-anchor="end">AES-GCM WITH DES OPTION</text>
+<text x="1198" y="463" text-anchor="end">(m_aesgcm_des_acc_apb_top)</text>
+<text x="850" y="716" text-anchor="middle">APBA</text>
+<text x="738" y="612" text-anchor="middle">APBD</text>
+<text x="850" y="506" text-anchor="middle">DCFG</text>
+<text x="850" y="588" text-anchor="middle">DSTS</text>
+<text x="1098" y="612" text-anchor="middle">DSEL</text>
+<text x="1162" y="612" text-anchor="middle">DRES</text>
+<text x="870" y="856" text-anchor="middle">DMA</text>
+<text x="870" y="878" text-anchor="middle">o_dma_*, i_dma_*</text>
+<text x="1205" y="856" text-anchor="middle">DFT</text>
+<text x="1205" y="878" text-anchor="middle">i_dft_*</text>
+<path d="M 970 770 L 970 860" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="970,860 964,848 976,848" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1150 860 L 1150 770" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1150,770 1156,782 1144,782" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1060 770 L 1060 860" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1060,860 1054,848 1066,848" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1270 730 L 1180 730" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1180,730 1192,724 1192,736" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1270 750 L 1180 750" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1180,750 1192,744 1192,756" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1180 520 L 1270 520" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1270,520 1258,526 1258,514" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 500 540 L 590 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="590,540 578,546 578,534" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 700 920 L 700 770" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="700,770 706,782 694,782" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 500 730 L 590 730" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="590,730 578,736 578,724" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 810 730 L 940 730" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="940,730 928,736 928,724" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 700 690 L 700 580" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="700,580 706,592 694,592" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 810 520 L 940 520" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="940,520 928,526 928,514" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 940 560 L 810 560" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="810,560 822,554 822,566" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1060 580 L 1060 690" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1060,690 1054,678 1066,678" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1180 710 L 1200 710 L 1200 560 L 1180 560" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1180,560 1192,554 1192,566" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="901" height="268" viewBox="0 0 901 268" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12" y="20" font-size="14" font-weight="bold">WF-106 Abort during the rounds: clean-up within 4 clocks (core clock)</text>
+<line x1="162" y1="30" x2="162" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="210" y1="30" x2="210" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="258" y1="30" x2="258" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="306" y1="30" x2="306" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="354" y1="30" x2="354" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="402" y1="30" x2="402" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="450" y1="30" x2="450" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="498" y1="30" x2="498" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="546" y1="30" x2="546" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="594" y1="30" x2="594" y2="240" stroke="#ccc" stroke-dasharray="2,3"/>
+<text x="154" y="49" font-size="12" text-anchor="end">i_clk_core</text>
+<polyline points="162.0,51.0 162.0,33.0 186.0,33.0 186.0,51.0 210.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,51.0 210.0,33.0 234.0,33.0 234.0,51.0 258.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="258.0" y="46.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="258.0,51.0 258.0,33.0 282.0,33.0 282.0,51.0 306.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,51.0 306.0,33.0 330.0,33.0 330.0,51.0 354.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="354.0,51.0 354.0,33.0 378.0,33.0 378.0,51.0 402.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,51.0 402.0,33.0 426.0,33.0 426.0,51.0 450.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,51.0 450.0,33.0 474.0,33.0 474.0,51.0 498.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,51.0 498.0,33.0 522.0,33.0 522.0,51.0 546.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,51.0 546.0,33.0 570.0,33.0 570.0,51.0 594.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="154" y="79" font-size="12" text-anchor="end">state des</text>
+<text x="258.0" y="76.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polygon points="166.0,63.0 350.0,63.0 354.0,72.0 350.0,81.0 166.0,81.0 162.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="258.0" y="76.0" text-anchor="middle" font-size="11">RND</text>
+<polygon points="358.0,63.0 398.0,63.0 402.0,72.0 398.0,81.0 358.0,81.0 354.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="378.0" y="76.0" text-anchor="middle" font-size="11">ZERO</text>
+<polygon points="406.0,63.0 590.0,63.0 594.0,72.0 590.0,81.0 406.0,81.0 402.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="498.0" y="76.0" text-anchor="middle" font-size="11">IDLE</text>
+<text x="154" y="109" font-size="12" text-anchor="end">i_zeroize_req</text>
+<polyline points="162.0,111.0 210.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,111.0 258.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="258.0" y="106.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="258.0,111.0 306.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,111.0 306.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,93.0 354.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="354.0,93.0 402.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,93.0 450.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,93.0 450.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,111.0 498.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,111.0 546.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,111.0 594.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="154" y="139" font-size="12" text-anchor="end">key copy valid</text>
+<polyline points="162.0,123.0 210.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,123.0 258.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="258.0" y="136.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="258.0,123.0 306.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,123.0 354.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="354.0,123.0 402.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,123.0 402.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,141.0 450.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,141.0 498.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,141.0 546.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,141.0 594.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="154" y="169" font-size="12" text-anchor="end">stored keys valid</text>
+<polyline points="162.0,153.0 210.0,153.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,153.0 258.0,153.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="258.0" y="166.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="258.0,153.0 306.0,153.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,153.0 354.0,153.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="354.0,153.0 402.0,153.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,153.0 402.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,171.0 450.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,171.0 498.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,171.0 546.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,171.0 594.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="154" y="199" font-size="12" text-anchor="end">buffers valid</text>
+<polyline points="162.0,183.0 210.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,183.0 258.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="258.0" y="196.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="258.0,183.0 306.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,183.0 354.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="354.0,183.0 402.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,183.0 402.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,201.0 450.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,201.0 498.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,201.0 546.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,201.0 594.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="154" y="229" font-size="12" text-anchor="end">o_zeroize_done</text>
+<polyline points="162.0,231.0 210.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,231.0 258.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="258.0" y="226.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="258.0,231.0 306.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,231.0 354.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="354.0,231.0 402.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,231.0 402.0,213.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,213.0 450.0,213.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,213.0 450.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,231.0 498.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,231.0 546.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,231.0 594.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="12" y="260" font-size="11" fill="#444">i_zeroize_req is held until o_zeroize_done; the engine passes ZERO for one clock; all key-derived registers and buffers read 0 afterwards (REQ-FUNC-119).</text>
+</svg>

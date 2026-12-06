@@ -1,0 +1,82 @@
+{
+ "head": {
+  "text": "WF-105 Weak key message: early flags after the first block, KEY_WEAK interrupt and status bundle (CORE clock, then BUS clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p..................."
+  },
+  {
+   "name": "state des",
+   "wave": "=...===....===......",
+   "data": [
+    "RND",
+    "FIN",
+    "LOAD",
+    "RND",
+    "FIN",
+    "EMIT",
+    "IDLE"
+   ]
+  },
+  {
+   "name": "o_sts_flags[0] (wk_k1)",
+   "wave": "00000111111111111111"
+  },
+  {
+   "name": "o_sts_early_vld",
+   "wave": "00000100000000000000"
+  },
+  {
+   "name": "early bundle req",
+   "wave": "00000011110000000000"
+  },
+  {
+   "name": "early bundle ack",
+   "wave": "00000000111000000000"
+  },
+  {
+   "name": "o_des_early_vld",
+   "wave": "00000000000100000000"
+  },
+  {
+   "name": "o_des_flags[0]",
+   "wave": "00000000000111111111"
+  },
+  {
+   "name": "des_irq_raw.kwk",
+   "wave": "00000000000011110000"
+  },
+  {
+   "name": "des_irq_sts.kwk",
+   "wave": "00000000000011110000"
+  },
+  {
+   "name": "o_int_des",
+   "wave": "00000000000001111000"
+  },
+  {
+   "name": "apb write 1 to raw.kwk",
+   "wave": "00000000000000010000"
+  },
+  {
+   "name": "status bundle req",
+   "wave": "00000000000000111100"
+  },
+  {
+   "name": "status bundle ack",
+   "wave": "00000000000000001110"
+  },
+  {
+   "name": "o_des_sts_vld",
+   "wave": "00000000000000000001"
+  }
+ ],
+ "foot": {
+  "text": "Key1 is weak: the flag is final at the end of the first block and travels in the early bundle (CDC-011), so KEY_WEAK is raised while the message still runs. The status bundle at the message end repeats the flag and raises no second KEY_WEAK event; the software clear in the drawn window stays cleared. des_irq_en.kwk is 1; clocks are drawn related (1:1) and the rounds compressed."
+ },
+ "config": {
+  "hscale": 1
+ }
+}
