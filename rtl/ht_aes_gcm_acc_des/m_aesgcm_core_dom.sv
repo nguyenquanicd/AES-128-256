@@ -192,6 +192,7 @@ module m_aesgcm_core_dom #(
   logic                         w_aes_err_valid;
   logic [3:0]                   w_aes_err_code;
   logic                         w_aes_zeroize;
+  logic                         w_des_zeroize;
   logic                         w_des_sel;
   logic                         w_des_tdes;
   logic                         w_des_ko;
@@ -303,6 +304,7 @@ module m_aesgcm_core_dom #(
     .i_aes_err_code     (w_aes_err_code),
     .o_aes_zeroize      (w_aes_zeroize),
     .i_aes_zeroize_done (w_aes_zeroize_done),
+    .o_des_zeroize      (w_des_zeroize),
     .i_in_empty         (i_in_empty),
     .o_in_rd_en         (o_in_rd_en),
     .o_fin_seg          (w_fin_seg),
@@ -577,7 +579,7 @@ module m_aesgcm_core_dom #(
       .o_err_code         (w_dc_err_code),
       .o_sts_flags        (w_dc_flags),
       .o_sts_early_vld    (w_dc_early_vld),
-      .i_zeroize_req      (w_aes_zeroize),
+      .i_zeroize_req      (w_des_zeroize),
       .o_zeroize_done     (w_dc_zdone)
     );
 
@@ -589,7 +591,9 @@ module m_aesgcm_core_dom #(
     assign w_aes_out_lane     = w_des_sel ? w_dc_out_lane  : w_ac_out_lane;
     assign w_aes_err_valid    = w_des_sel ? w_dc_err_valid : w_ac_err_valid;
     assign w_aes_err_code     = w_des_sel ? w_dc_err_code  : w_ac_err_code;
-    assign w_aes_zeroize_done = w_des_sel ? w_dc_zdone     : w_ac_zdone;
+    // The DES engine answers the requests of abort and zeroize; the end-of-message request of the
+    // sequencer is answered by the AES core.
+    assign w_aes_zeroize_done = (w_des_sel & w_des_zeroize) ? w_dc_zdone : w_ac_zdone;
   end else begin : gen_no_des
     // The option is not built: the AES core is the only engine and the DES wires read idle.
     assign w_dc_cfg_ready     = 1'b1;

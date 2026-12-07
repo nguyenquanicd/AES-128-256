@@ -123,6 +123,7 @@ module m_aesgcm_seq #(
   input  wire  [3:0]               i_aes_err_code,
   output logic                     o_aes_zeroize,
   input  wire                      i_aes_zeroize_done,
+  output logic                     o_des_zeroize,
 
   // Input FIFO entry (decoded by m_aesgcm_fmt_in)
   input  wire                      i_in_empty,
@@ -829,6 +830,8 @@ module m_aesgcm_seq #(
   assign o_key_src      = reg_ksrc & ~(w_in_rest & (PARA_CTX_MODE == 1));
   assign o_key_restore  = w_in_rest & i_ctx_done & (PARA_CTX_MODE == 0);
   assign o_aes_zeroize  = (w_in_idle & w_idle_zero) | ((w_in_fin | w_in_abrt) & reg_first);
+  // DES engine: the key copy and the usage count stay across messages, so no request at FIN.
+  assign o_des_zeroize  = (w_in_idle & w_idle_zero) | (w_in_abrt & reg_first);
   assign o_out_flush    = (w_in_idle & w_idle_zero) | (w_in_abrt & reg_first);
   assign o_gh_zeroize   = (w_in_idle & w_idle_zero) | (w_in_abrt & reg_first & reg_zero_act);
   assign o_gh_clr       = (w_in_idle & w_idle_zero) |

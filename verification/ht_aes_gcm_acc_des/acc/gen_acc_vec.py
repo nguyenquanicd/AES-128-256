@@ -190,6 +190,23 @@ def main():
         emit(f, 'des_after_aes', 0, 1, 0, 1, 1, be(keys[0], 8) + be(keys[1], 8) + be(keys[2], 8), be(iv, 8) + bytes(8),
              data, des_msg(1, 0, 1, 1, keys, iv, data), flags_of(1, 0, keys))
 
+        # Usage limit of Triple DES encryption (REQ-SEC-103): the block count is set near 2^20 by a deposit.
+        # Same key bundle without key_new keeps the count; decryption is not counted; key_new clears it.
+        keys = tuple(rnd_key(rnd) for _ in range(3))
+        kb = be(keys[0], 8) + be(keys[1], 8) + be(keys[2], 8)
+        iv = bytes(16)
+        def lim_msg(name, dec, n, keynew, flags):
+            data = bytes(rnd.getrandbits(8) for _ in range(n))
+            emit(f, name, 0, 1, 0, 0, dec, kb, iv, data, des_msg(1, 0, 0, dec, keys, 0, data), flags, keynew)
+        lim_msg('lim_count_start', 0, 16, 1, flags_of(1, 0, keys))
+        f.write("  dep_cnt(21'h0FFFFD);\n")
+        lim_msg('lim_reached_in_msg', 0, 40, 0, flags_of(1, 0, keys) | 16)
+        lim_msg('lim_saturated', 0, 8, 0, flags_of(1, 0, keys) | 16)
+        lim_msg('lim_cleared_by_key_new', 0, 8, 1, flags_of(1, 0, keys))
+        f.write("  dep_cnt(21'h0FFFFF);\n")
+        lim_msg('lim_decrypt_not_counted', 1, 16, 0, flags_of(1, 0, keys))
+        lim_msg('lim_exact_boundary', 0, 8, 0, flags_of(1, 0, keys) | 16)
+
 
 if __name__ == '__main__':
     main()

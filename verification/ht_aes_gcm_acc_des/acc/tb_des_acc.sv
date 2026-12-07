@@ -77,6 +77,21 @@ module tb_des_acc #(
     end
   end
 
+  // Testbench-only deposit into the block counter of the usage limit (REQ-SEC-103), so that the 2^20
+  // boundary is reached through the whole wrapper without running a million blocks.
+  event        ev_dep;
+  logic [20:0] dep_val = '0;
+  if ((DES_EN + TDES_EN > 0) && (KCHK == 1)) begin : gen_dep
+    always @(ev_dep) dut.u_aes_acc.u_core_dom.gen_des.u_des_core.gen_kchk.u_des_kchk.reg_cnt = dep_val;
+  end
+
+
+  task automatic dep_cnt(input logic [20:0] v);
+    dep_val = v;
+    -> ev_dep;
+    #1;
+  endtask
+
   task automatic chk(input string name, input bit ok, input string detail);
     checks = checks + 1;
     if (!ok) begin fails = fails + 1; $display("FAIL %s: %s", name, detail); end

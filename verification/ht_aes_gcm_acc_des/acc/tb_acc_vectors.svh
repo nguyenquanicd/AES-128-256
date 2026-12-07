@@ -862,3 +862,71 @@
 
     run_msg("des_after_aes");
   end
+  begin
+    m_kind = 0; m_cipher = 1; m_ko = 0; m_mode = 0; m_dec = 0; m_keynew = 1; m_len = 16; m_flags = 5'h00;
+    m_key[0] = 8'h45;    m_key[1] = 8'h65;    m_key[2] = 8'h7D;    m_key[3] = 8'hB5;    m_key[4] = 8'hDF;    m_key[5] = 8'hD1;    m_key[6] = 8'h8D;    m_key[7] = 8'hE5;    m_key[8] = 8'h17;    m_key[9] = 8'h51;    m_key[10] = 8'h8F;    m_key[11] = 8'h8D;    m_key[12] = 8'h67;    m_key[13] = 8'hB9;    m_key[14] = 8'hC3;    m_key[15] = 8'hF9;    m_key[16] = 8'h93;    m_key[17] = 8'h9F;    m_key[18] = 8'hF1;    m_key[19] = 8'h23;    m_key[20] = 8'hAD;    m_key[21] = 8'hD3;    m_key[22] = 8'h1F;    m_key[23] = 8'hCD;
+    m_iv[0] = 8'h00;    m_iv[1] = 8'h00;    m_iv[2] = 8'h00;    m_iv[3] = 8'h00;    m_iv[4] = 8'h00;    m_iv[5] = 8'h00;    m_iv[6] = 8'h00;    m_iv[7] = 8'h00;    m_iv[8] = 8'h00;    m_iv[9] = 8'h00;    m_iv[10] = 8'h00;    m_iv[11] = 8'h00;    m_iv[12] = 8'h00;    m_iv[13] = 8'h00;    m_iv[14] = 8'h00;    m_iv[15] = 8'h00;
+    m_in[0] = 8'h9E; m_exp[0] = 8'h4E;    m_in[1] = 8'hB9; m_exp[1] = 8'hDE;    m_in[2] = 8'h87; m_exp[2] = 8'hDD;    m_in[3] = 8'h79; m_exp[3] = 8'h3B;
+    m_in[4] = 8'h90; m_exp[4] = 8'h12;    m_in[5] = 8'h6B; m_exp[5] = 8'h33;    m_in[6] = 8'h89; m_exp[6] = 8'h1D;    m_in[7] = 8'hEF; m_exp[7] = 8'h95;
+    m_in[8] = 8'h64; m_exp[8] = 8'h47;    m_in[9] = 8'h4D; m_exp[9] = 8'h92;    m_in[10] = 8'hE5; m_exp[10] = 8'h69;    m_in[11] = 8'h38; m_exp[11] = 8'h7D;
+    m_in[12] = 8'hA1; m_exp[12] = 8'h57;    m_in[13] = 8'h4D; m_exp[13] = 8'h22;    m_in[14] = 8'h8C; m_exp[14] = 8'hD3;    m_in[15] = 8'h22; m_exp[15] = 8'h0E;
+
+    run_msg("lim_count_start");
+  end
+  dep_cnt(21'h0FFFFD);
+  begin
+    m_kind = 0; m_cipher = 1; m_ko = 0; m_mode = 0; m_dec = 0; m_keynew = 0; m_len = 40; m_flags = 5'h10;
+    m_key[0] = 8'h45;    m_key[1] = 8'h65;    m_key[2] = 8'h7D;    m_key[3] = 8'hB5;    m_key[4] = 8'hDF;    m_key[5] = 8'hD1;    m_key[6] = 8'h8D;    m_key[7] = 8'hE5;    m_key[8] = 8'h17;    m_key[9] = 8'h51;    m_key[10] = 8'h8F;    m_key[11] = 8'h8D;    m_key[12] = 8'h67;    m_key[13] = 8'hB9;    m_key[14] = 8'hC3;    m_key[15] = 8'hF9;    m_key[16] = 8'h93;    m_key[17] = 8'h9F;    m_key[18] = 8'hF1;    m_key[19] = 8'h23;    m_key[20] = 8'hAD;    m_key[21] = 8'hD3;    m_key[22] = 8'h1F;    m_key[23] = 8'hCD;
+    m_iv[0] = 8'h00;    m_iv[1] = 8'h00;    m_iv[2] = 8'h00;    m_iv[3] = 8'h00;    m_iv[4] = 8'h00;    m_iv[5] = 8'h00;    m_iv[6] = 8'h00;    m_iv[7] = 8'h00;    m_iv[8] = 8'h00;    m_iv[9] = 8'h00;    m_iv[10] = 8'h00;    m_iv[11] = 8'h00;    m_iv[12] = 8'h00;    m_iv[13] = 8'h00;    m_iv[14] = 8'h00;    m_iv[15] = 8'h00;
+    m_in[0] = 8'h0D; m_exp[0] = 8'h6F;    m_in[1] = 8'h99; m_exp[1] = 8'hFC;    m_in[2] = 8'h82; m_exp[2] = 8'h10;    m_in[3] = 8'h1C; m_exp[3] = 8'h84;
+    m_in[4] = 8'h2C; m_exp[4] = 8'hC8;    m_in[5] = 8'h3D; m_exp[5] = 8'hF0;    m_in[6] = 8'h37; m_exp[6] = 8'h82;    m_in[7] = 8'hE5; m_exp[7] = 8'h89;
+    m_in[8] = 8'h6F; m_exp[8] = 8'hE9;    m_in[9] = 8'h46; m_exp[9] = 8'hF0;    m_in[10] = 8'h8B; m_exp[10] = 8'hCE;    m_in[11] = 8'h05; m_exp[11] = 8'hF1;
+    m_in[12] = 8'h40; m_exp[12] = 8'h01;    m_in[13] = 8'h89; m_exp[13] = 8'hFD;    m_in[14] = 8'h45; m_exp[14] = 8'hB0;    m_in[15] = 8'hF1; m_exp[15] = 8'h90;
+    m_in[16] = 8'h87; m_exp[16] = 8'h55;    m_in[17] = 8'h43; m_exp[17] = 8'hA9;    m_in[18] = 8'h79; m_exp[18] = 8'h4E;    m_in[19] = 8'h20; m_exp[19] = 8'h64;
+    m_in[20] = 8'h67; m_exp[20] = 8'h7D;    m_in[21] = 8'hB5; m_exp[21] = 8'h0E;    m_in[22] = 8'h1A; m_exp[22] = 8'hEE;    m_in[23] = 8'hBE; m_exp[23] = 8'h5F;
+    m_in[24] = 8'h5F; m_exp[24] = 8'hBA;    m_in[25] = 8'h11; m_exp[25] = 8'h23;    m_in[26] = 8'hA7; m_exp[26] = 8'h4B;    m_in[27] = 8'hFA; m_exp[27] = 8'h63;
+    m_in[28] = 8'h8B; m_exp[28] = 8'hCA;    m_in[29] = 8'h5C; m_exp[29] = 8'h83;    m_in[30] = 8'h8B; m_exp[30] = 8'hA2;    m_in[31] = 8'h8E; m_exp[31] = 8'h39;
+    m_in[32] = 8'hD8; m_exp[32] = 8'hE6;    m_in[33] = 8'hCD; m_exp[33] = 8'h7A;    m_in[34] = 8'hB9; m_exp[34] = 8'h49;    m_in[35] = 8'h81; m_exp[35] = 8'h87;
+    m_in[36] = 8'hAF; m_exp[36] = 8'h26;    m_in[37] = 8'h94; m_exp[37] = 8'h35;    m_in[38] = 8'h07; m_exp[38] = 8'h72;    m_in[39] = 8'h9E; m_exp[39] = 8'h9C;
+
+    run_msg("lim_reached_in_msg");
+  end
+  begin
+    m_kind = 0; m_cipher = 1; m_ko = 0; m_mode = 0; m_dec = 0; m_keynew = 0; m_len = 8; m_flags = 5'h10;
+    m_key[0] = 8'h45;    m_key[1] = 8'h65;    m_key[2] = 8'h7D;    m_key[3] = 8'hB5;    m_key[4] = 8'hDF;    m_key[5] = 8'hD1;    m_key[6] = 8'h8D;    m_key[7] = 8'hE5;    m_key[8] = 8'h17;    m_key[9] = 8'h51;    m_key[10] = 8'h8F;    m_key[11] = 8'h8D;    m_key[12] = 8'h67;    m_key[13] = 8'hB9;    m_key[14] = 8'hC3;    m_key[15] = 8'hF9;    m_key[16] = 8'h93;    m_key[17] = 8'h9F;    m_key[18] = 8'hF1;    m_key[19] = 8'h23;    m_key[20] = 8'hAD;    m_key[21] = 8'hD3;    m_key[22] = 8'h1F;    m_key[23] = 8'hCD;
+    m_iv[0] = 8'h00;    m_iv[1] = 8'h00;    m_iv[2] = 8'h00;    m_iv[3] = 8'h00;    m_iv[4] = 8'h00;    m_iv[5] = 8'h00;    m_iv[6] = 8'h00;    m_iv[7] = 8'h00;    m_iv[8] = 8'h00;    m_iv[9] = 8'h00;    m_iv[10] = 8'h00;    m_iv[11] = 8'h00;    m_iv[12] = 8'h00;    m_iv[13] = 8'h00;    m_iv[14] = 8'h00;    m_iv[15] = 8'h00;
+    m_in[0] = 8'h4E; m_exp[0] = 8'hA9;    m_in[1] = 8'h72; m_exp[1] = 8'h72;    m_in[2] = 8'hAE; m_exp[2] = 8'h9F;    m_in[3] = 8'h21; m_exp[3] = 8'h65;
+    m_in[4] = 8'h27; m_exp[4] = 8'hE6;    m_in[5] = 8'h13; m_exp[5] = 8'h87;    m_in[6] = 8'hE9; m_exp[6] = 8'h62;    m_in[7] = 8'h94; m_exp[7] = 8'h67;
+
+    run_msg("lim_saturated");
+  end
+  begin
+    m_kind = 0; m_cipher = 1; m_ko = 0; m_mode = 0; m_dec = 0; m_keynew = 1; m_len = 8; m_flags = 5'h00;
+    m_key[0] = 8'h45;    m_key[1] = 8'h65;    m_key[2] = 8'h7D;    m_key[3] = 8'hB5;    m_key[4] = 8'hDF;    m_key[5] = 8'hD1;    m_key[6] = 8'h8D;    m_key[7] = 8'hE5;    m_key[8] = 8'h17;    m_key[9] = 8'h51;    m_key[10] = 8'h8F;    m_key[11] = 8'h8D;    m_key[12] = 8'h67;    m_key[13] = 8'hB9;    m_key[14] = 8'hC3;    m_key[15] = 8'hF9;    m_key[16] = 8'h93;    m_key[17] = 8'h9F;    m_key[18] = 8'hF1;    m_key[19] = 8'h23;    m_key[20] = 8'hAD;    m_key[21] = 8'hD3;    m_key[22] = 8'h1F;    m_key[23] = 8'hCD;
+    m_iv[0] = 8'h00;    m_iv[1] = 8'h00;    m_iv[2] = 8'h00;    m_iv[3] = 8'h00;    m_iv[4] = 8'h00;    m_iv[5] = 8'h00;    m_iv[6] = 8'h00;    m_iv[7] = 8'h00;    m_iv[8] = 8'h00;    m_iv[9] = 8'h00;    m_iv[10] = 8'h00;    m_iv[11] = 8'h00;    m_iv[12] = 8'h00;    m_iv[13] = 8'h00;    m_iv[14] = 8'h00;    m_iv[15] = 8'h00;
+    m_in[0] = 8'h24; m_exp[0] = 8'h6B;    m_in[1] = 8'hAD; m_exp[1] = 8'h0D;    m_in[2] = 8'hE1; m_exp[2] = 8'h4A;    m_in[3] = 8'hD3; m_exp[3] = 8'hEB;
+    m_in[4] = 8'h37; m_exp[4] = 8'hE3;    m_in[5] = 8'h7B; m_exp[5] = 8'h29;    m_in[6] = 8'hD7; m_exp[6] = 8'h65;    m_in[7] = 8'hCD; m_exp[7] = 8'hF8;
+
+    run_msg("lim_cleared_by_key_new");
+  end
+  dep_cnt(21'h0FFFFF);
+  begin
+    m_kind = 0; m_cipher = 1; m_ko = 0; m_mode = 0; m_dec = 1; m_keynew = 0; m_len = 16; m_flags = 5'h00;
+    m_key[0] = 8'h45;    m_key[1] = 8'h65;    m_key[2] = 8'h7D;    m_key[3] = 8'hB5;    m_key[4] = 8'hDF;    m_key[5] = 8'hD1;    m_key[6] = 8'h8D;    m_key[7] = 8'hE5;    m_key[8] = 8'h17;    m_key[9] = 8'h51;    m_key[10] = 8'h8F;    m_key[11] = 8'h8D;    m_key[12] = 8'h67;    m_key[13] = 8'hB9;    m_key[14] = 8'hC3;    m_key[15] = 8'hF9;    m_key[16] = 8'h93;    m_key[17] = 8'h9F;    m_key[18] = 8'hF1;    m_key[19] = 8'h23;    m_key[20] = 8'hAD;    m_key[21] = 8'hD3;    m_key[22] = 8'h1F;    m_key[23] = 8'hCD;
+    m_iv[0] = 8'h00;    m_iv[1] = 8'h00;    m_iv[2] = 8'h00;    m_iv[3] = 8'h00;    m_iv[4] = 8'h00;    m_iv[5] = 8'h00;    m_iv[6] = 8'h00;    m_iv[7] = 8'h00;    m_iv[8] = 8'h00;    m_iv[9] = 8'h00;    m_iv[10] = 8'h00;    m_iv[11] = 8'h00;    m_iv[12] = 8'h00;    m_iv[13] = 8'h00;    m_iv[14] = 8'h00;    m_iv[15] = 8'h00;
+    m_in[0] = 8'hD9; m_exp[0] = 8'hD5;    m_in[1] = 8'hC4; m_exp[1] = 8'h9D;    m_in[2] = 8'h55; m_exp[2] = 8'h64;    m_in[3] = 8'h5D; m_exp[3] = 8'h11;
+    m_in[4] = 8'hE3; m_exp[4] = 8'hDE;    m_in[5] = 8'h4A; m_exp[5] = 8'h3F;    m_in[6] = 8'h28; m_exp[6] = 8'h6F;    m_in[7] = 8'h27; m_exp[7] = 8'h9F;
+    m_in[8] = 8'hD9; m_exp[8] = 8'hAD;    m_in[9] = 8'hCB; m_exp[9] = 8'h17;    m_in[10] = 8'h61; m_exp[10] = 8'h01;    m_in[11] = 8'hD5; m_exp[11] = 8'hAA;
+    m_in[12] = 8'h70; m_exp[12] = 8'h76;    m_in[13] = 8'h67; m_exp[13] = 8'hF3;    m_in[14] = 8'h1E; m_exp[14] = 8'h80;    m_in[15] = 8'hFA; m_exp[15] = 8'hE3;
+
+    run_msg("lim_decrypt_not_counted");
+  end
+  begin
+    m_kind = 0; m_cipher = 1; m_ko = 0; m_mode = 0; m_dec = 0; m_keynew = 0; m_len = 8; m_flags = 5'h10;
+    m_key[0] = 8'h45;    m_key[1] = 8'h65;    m_key[2] = 8'h7D;    m_key[3] = 8'hB5;    m_key[4] = 8'hDF;    m_key[5] = 8'hD1;    m_key[6] = 8'h8D;    m_key[7] = 8'hE5;    m_key[8] = 8'h17;    m_key[9] = 8'h51;    m_key[10] = 8'h8F;    m_key[11] = 8'h8D;    m_key[12] = 8'h67;    m_key[13] = 8'hB9;    m_key[14] = 8'hC3;    m_key[15] = 8'hF9;    m_key[16] = 8'h93;    m_key[17] = 8'h9F;    m_key[18] = 8'hF1;    m_key[19] = 8'h23;    m_key[20] = 8'hAD;    m_key[21] = 8'hD3;    m_key[22] = 8'h1F;    m_key[23] = 8'hCD;
+    m_iv[0] = 8'h00;    m_iv[1] = 8'h00;    m_iv[2] = 8'h00;    m_iv[3] = 8'h00;    m_iv[4] = 8'h00;    m_iv[5] = 8'h00;    m_iv[6] = 8'h00;    m_iv[7] = 8'h00;    m_iv[8] = 8'h00;    m_iv[9] = 8'h00;    m_iv[10] = 8'h00;    m_iv[11] = 8'h00;    m_iv[12] = 8'h00;    m_iv[13] = 8'h00;    m_iv[14] = 8'h00;    m_iv[15] = 8'h00;
+    m_in[0] = 8'h99; m_exp[0] = 8'hF9;    m_in[1] = 8'h25; m_exp[1] = 8'h11;    m_in[2] = 8'h45; m_exp[2] = 8'hE5;    m_in[3] = 8'h4B; m_exp[3] = 8'h0A;
+    m_in[4] = 8'hAA; m_exp[4] = 8'h7B;    m_in[5] = 8'hAF; m_exp[5] = 8'hF1;    m_in[6] = 8'hCC; m_exp[6] = 8'h12;    m_in[7] = 8'hA3; m_exp[7] = 8'h3B;
+
+    run_msg("lim_exact_boundary");
+  end
