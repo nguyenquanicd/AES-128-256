@@ -1,0 +1,16 @@
+FSM: DES engine, completion and clean-up view
+STATES: 4, TRANSITIONS: 4
+GLOBAL CONTROLS: 1 (notation panel; exact guards in CONDITION_MAPPING)
+RESET ENTRY: 0, CONTINUATION ENTRIES: 1 (FSM_DES_BLK -> ENUM_ST_DES_EMIT)
+LAYOUT: manual
+CROSSINGS: 0
+CONNECTOR CONFLICTS: 0 (minimum clearance 50 px)
+LABEL CONFLICTS: 0
+MAX LABEL DISTANCE: 40.0 px (maximum 120 px)
+NODE HITS: 0
+BENDS: 7
+MINIMUM GAP: 300.0 px (minimum 180 px)
+TEXT FIT: PASS (worst fill ratio 0.86)
+DISTRIBUTION: PASS (4 x-centers, 2 y-centers)
+PAGE: 2306 x 556 px
+RESULT: PASS

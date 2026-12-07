@@ -14,8 +14,12 @@
  *                carries the number of blocks of every entry written, in the same clock as the
  *                entry, through the same kind of crossing and with the same software reset; the
  *                unpacker adds the counts it reads and so knows exactly how many blocks the FIFO
- *                holds. Structural module.
- * Decisions    : DEC-016, DEC-018, DEC-024, DEC-047 (spec section 20).
+ *                holds. With PARA_FIFO_RDREG = 1 the data FIFO read side ends in the two-entry
+ *                stage m_aesgcm_rdreg (one added BUS clock; capacity PARA_FIFO_DEPTH + 2 entries);
+ *                the occupancy threshold given to the library is reduced by the stage count, so
+ *                the occupancy flag of the unpacker still counts the entries of the stage.
+ *                Structural module.
+ * Decisions    : DEC-016, DEC-018, DEC-024, DEC-047, DEC-053 (spec section 20).
  */
 `timescale 1ns/1ps
 
@@ -32,6 +36,11 @@ module m_aesgcm_fifo_out #(
   // Parameter values: 0 or 1; default is 1.
   // Parameter unit: none
   parameter logic [31:0] PARA_CLK_ASYNC = 1,
+  // Parameter Description: read-side output stage; 1 = two-entry stage after the data FIFO
+  // (logic-depth cut, one added BUS clock, capacity PARA_FIFO_DEPTH + 2 entries), 0 = none.
+  // Parameter values: 0 or 1; default is 1.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_FIFO_RDREG = 1,
   localparam logic [31:0] LPARA_BLK_W = 128,
   localparam logic [31:0] LPARA_ENT_W = PARA_LANE_NUM * LPARA_BLK_W + PARA_LANE_NUM + 1,
   localparam logic [31:0] LPARA_THR_W = $clog2(PARA_FIFO_DEPTH) + 1,
@@ -76,6 +85,15 @@ module m_aesgcm_fifo_out #(
   // Internal signal declarations
   logic                   w_rd_en;
   logic [LPARA_ENT_W-1:0] w_rd_data;
+  logic                   w_lib_rd_en;
+  logic [LPARA_ENT_W-1:0] w_lib_data;
+  logic                   w_lib_empty;
+  logic                   w_lib_blk;
+  logic [1:0]             w_stage_cnt;
+  logic [1:0]             w_stage_adj;
+  logic                   w_thr_below;
+  logic [LPARA_THR_W-1:0] w_lib_thr;
+  logic                   w_lib_thr_flag;
   logic [LPARA_THR_W-1:0] w_empty_thr;
   logic                   w_empty_thr_flag;
   logic                   w_full_thr_unused;
@@ -111,12 +129,13 @@ module m_aesgcm_fifo_out #(
       .o_sw_rst_busy (w_data_busy),
       .i_clk_rd      (i_clk_bus),
       .i_rst_n_rd    (i_rst_n_bus),
-      .i_rd_en       (w_rd_en),
-      .i_empty_thr   (w_empty_thr),
-      .o_rd_data     (w_rd_data),
-      .o_empty       (o_empty),
-      .o_empty_thr   (w_empty_thr_flag),
-      .o_underflow   (w_underflow_unused)
+      .i_rd_en       (w_lib_rd_en),
+      .i_empty_thr   (w_lib_thr),
+      .o_rd_data     (w_lib_data),
+      .o_empty       (w_lib_empty),
+      .o_empty_thr   (w_lib_thr_flag),
+      .o_underflow   (w_underflow_unused),
+      .o_rd_blk      (w_lib_blk)
     );
   end else begin : gen_sync
     // Related clocks: synchronous two-clock FIFO of the library.
@@ -138,14 +157,52 @@ module m_aesgcm_fifo_out #(
       .o_sw_rst_busy (w_data_busy),
       .i_clk_rd      (i_clk_bus),
       .i_rst_n_rd    (i_rst_n_bus),
-      .i_rd_en       (w_rd_en),
-      .i_empty_thr   (w_empty_thr),
-      .o_rd_data     (w_rd_data),
-      .o_empty       (o_empty),
-      .o_empty_thr   (w_empty_thr_flag),
-      .o_underflow   (w_underflow_unused)
+      .i_rd_en       (w_lib_rd_en),
+      .i_empty_thr   (w_lib_thr),
+      .o_rd_data     (w_lib_data),
+      .o_empty       (w_lib_empty),
+      .o_empty_thr   (w_lib_thr_flag),
+      .o_underflow   (w_underflow_unused),
+      .o_rd_blk      (w_lib_blk)
     );
   end
+
+  // Read-side output stage (two entries, or a wire-through when PARA_FIFO_RDREG = 0): the library
+  // read enable does not depend on w_rd_en when the stage is present.
+  m_aesgcm_rdreg #(
+    .PARA_DATA_W (LPARA_ENT_W),
+    .PARA_STAGE  (PARA_FIFO_RDREG)
+  ) u_rdreg (
+    .i_clk_rd    (i_clk_bus),
+    .i_rst_n_rd  (i_rst_n_bus),
+    .i_lib_empty (w_lib_empty),
+    .i_lib_blk   (w_lib_blk),
+    .i_lib_data  (w_lib_data),
+    .o_lib_rd_en (w_lib_rd_en),
+    .i_rd_en     (w_rd_en),
+    .o_rd_data   (w_rd_data),
+    .o_empty     (o_empty),
+    .o_cnt       (w_stage_cnt)
+  );
+
+  // Occupancy flag of the unpacker with the stage: the stage entries are not in the library, so
+  // the threshold given to the library is reduced by the stage count and, below the stage count,
+  // the answer is fixed (the occupancy is above the threshold). The asynchronous library compares
+  // the threshold with the occupancy in the same clock, so the stage count is exact. The
+  // synchronous library loads its flag from the occupancy after the edge (look-ahead), when the
+  // stage count may be one lower after a pop: the count minus one never makes the flag false too
+  // early (conservative). Without the stage the count is 0 and the flag is the library flag.
+  if (PARA_CLK_ASYNC == 1) begin : gen_adj_async
+    // Exact stage count.
+    assign w_stage_adj = w_stage_cnt;
+  end else begin : gen_adj_sync
+    // Stage count minus one, saturating at 0.
+    assign w_stage_adj = (w_stage_cnt == 2'd0) ? 2'd0 : (w_stage_cnt - 2'd1);
+  end
+  // Reduced threshold given to the library, and the flag returned to the unpacker.
+  assign w_thr_below      = (w_empty_thr < LPARA_THR_W'(w_stage_adj));
+  assign w_lib_thr        = w_thr_below ? '0 : (w_empty_thr - LPARA_THR_W'(w_stage_adj));
+  assign w_empty_thr_flag = w_lib_blk | (~w_thr_below & w_lib_thr_flag);
 
   // Block count of the entry written in this clock: the prefix mask holds the valid blocks in its
   // low bits, so the count is the index of the highest set bit plus one.
@@ -185,7 +242,8 @@ module m_aesgcm_fifo_out #(
         .o_rd_data     (w_cnt_rd_data),
         .o_empty       (w_cnt_empty),
         .o_empty_thr   (),
-        .o_underflow   ()
+        .o_underflow   (),
+        .o_rd_blk      ()
       );
     end else begin : gen_sync_cnt
       m_vlsit_sfifo_top #(
@@ -211,7 +269,8 @@ module m_aesgcm_fifo_out #(
         .o_rd_data     (w_cnt_rd_data),
         .o_empty       (w_cnt_empty),
         .o_empty_thr   (),
-        .o_underflow   ()
+        .o_underflow   (),
+        .o_rd_blk      ()
       );
     end
     // The writer stops when either FIFO is full; the count FIFO stops it two entries early, so

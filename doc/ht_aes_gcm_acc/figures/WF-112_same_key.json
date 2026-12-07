@@ -1,0 +1,53 @@
+{
+ "head": {
+  "text": "WF-112 Two messages with the same key back to back: key bundle count and no key change (core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p.....|.......|..."
+  },
+  {
+   "name": "i_cfg_valid",
+   "wave": "010000|0010000|000"
+  },
+  {
+   "name": "key changed",
+   "wave": "010000|0000000|000"
+  },
+  {
+   "name": "state des",
+   "wave": "=.=.==.====.==.===",
+   "data": [
+    "IDLE",
+    "WAIT",
+    "LOAD",
+    "RND",
+    "FIN",
+    "EMIT",
+    "IDLE",
+    "WAIT",
+    "LOAD",
+    "RND",
+    "FIN",
+    "EMIT",
+    "IDLE"
+   ]
+  },
+  {
+   "name": "block count (TDES encrypt)",
+   "wave": "=.....|.=.....|.=.",
+   "data": [
+    "0",
+    "1",
+    "2"
+   ]
+  }
+ ],
+ "foot": {
+  "text": "Triple DES encryption of one block per message. The block count of the key bundle is kept across messages and cleared only by key_new, a key change, zeroize or reset (REQ-SEC-103)."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="630" viewBox="230 370 1580 630" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="230" y="370" width="1580" height="630" fill="#FFFFFF"/>
+<rect x="540" y="400" width="1060" height="410" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<rect x="950" y="690" width="240" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1070" y="726" text-anchor="middle">u_des_eng</text>
+<text x="1070" y="748" text-anchor="middle">(m_aesgcm_des_eng)</text>
+<rect x="580" y="500" width="240" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="700" y="536" text-anchor="middle">u_des_mode</text>
+<text x="700" y="558" text-anchor="middle">(m_aesgcm_des_mode)</text>
+<rect x="950" y="500" width="240" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1070" y="536" text-anchor="middle">u_des_rnd</text>
+<text x="1070" y="558" text-anchor="middle">(m_aesgcm_des_rnd)</text>
+<rect x="1320" y="500" width="240" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1440" y="536" text-anchor="middle">u_des_ks</text>
+<text x="1440" y="558" text-anchor="middle">(m_aesgcm_des_ks)</text>
+<rect x="1320" y="690" width="240" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1440" y="726" text-anchor="middle">u_des_kchk</text>
+<text x="1440" y="748" text-anchor="middle">(m_aesgcm_des_kchk)</text>
+<text x="1070" y="941" text-anchor="middle">ERR</text>
+<text x="1070" y="963" text-anchor="middle">o_err_*, i_err_ready</text>
+<text x="390" y="481" text-anchor="middle">BATI</text>
+<text x="390" y="503" text-anchor="middle">i_batch_*, o_batch_ready</text>
+<text x="390" y="591" text-anchor="middle">BATO</text>
+<text x="390" y="613" text-anchor="middle">o_batch_*, i_batch_ready</text>
+<text x="1715" y="726" text-anchor="middle">STS</text>
+<text x="1715" y="748" text-anchor="middle">o_sts_flags</text>
+<text x="1578" y="441" text-anchor="end">DES CORE</text>
+<text x="1578" y="463" text-anchor="end">(m_aesgcm_des_core)</text>
+<text x="700" y="758" text-anchor="middle">MCTL</text>
+<text x="1068" y="612" text-anchor="middle">RCTL</text>
+<text x="1158" y="612" text-anchor="middle">RDON</text>
+<text x="1248" y="592" text-anchor="middle">KCTL</text>
+<text x="1230" y="506" text-anchor="middle">SKEY</text>
+<text x="845" y="506" text-anchor="middle">BLK</text>
+<text x="845" y="588" text-anchor="middle">RES</text>
+<text x="1255" y="696" text-anchor="middle">CHK</text>
+<text x="1230" y="778" text-anchor="middle">FLAG</text>
+<text x="1478" y="612" text-anchor="middle">KEYS</text>
+<text x="860" y="856" text-anchor="middle">CFGI</text>
+<text x="860" y="878" text-anchor="middle">i_cfg_*, o_cfg_ready</text>
+<text x="1325" y="856" text-anchor="middle">ZERO</text>
+<text x="1325" y="878" text-anchor="middle">i_zeroize_req, o_zeroize_done</text>
+<path d="M 980 860 L 980 770" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="980,770 986,782 974,782" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1160 860 L 1160 770" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1160,770 1166,782 1154,782" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1070 770 L 1070 920" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1070,920 1064,908 1076,908" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 490 520 L 580 520" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="580,520 568,526 568,514" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 580 560 L 490 560" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="490,560 502,554 502,566" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1560 730 L 1650 730" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1650,730 1638,736 1638,724" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1030 690 L 1030 580" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1030,580 1036,592 1024,592" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1120 580 L 1120 690" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1120,690 1114,678 1126,678" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1320 520 L 1190 520" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1190,520 1202,514 1202,526" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 820 520 L 950 520" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="950,520 938,526 938,514" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 950 560 L 820 560" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="820,560 832,554 832,566" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1320 750 L 1190 750" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1190,750 1202,744 1202,756" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1440 580 L 1440 690" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1440,690 1434,678 1446,678" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1190 730 L 1210 730 L 1210 710 L 1320 710" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1320,710 1308,716 1308,704" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1190 710 L 1210 710 L 1210 560 L 1320 560" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1320,560 1308,566 1308,554" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 950 730 L 700 730 L 700 580" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="700,580 706,592 694,592" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

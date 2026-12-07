@@ -53,6 +53,11 @@
 `else
   localparam int C_ASYNC = 1;
 `endif
+`ifdef TB_FIFO_RDREG
+  localparam int C_RDREG = `TB_FIFO_RDREG;
+`else
+  localparam int C_RDREG = 1;
+`endif
 `ifdef TB_GHASH_PIPE
   localparam int C_PIPE = `TB_GHASH_PIPE;
 `else

@@ -1,0 +1,66 @@
+{
+ "head": {
+  "text": "WF-104 CTR counter exhaustion with the counter low word at 0xFFFFFFFF (core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p..|........."
+  },
+  {
+   "name": "state des",
+   "wave": "===|..===..==",
+   "data": [
+    "WAIT",
+    "LOAD",
+    "RND",
+    "FIN",
+    "LOAD",
+    "ERR",
+    "ZERO",
+    "IDLE"
+   ]
+  },
+  {
+   "name": "counter low word",
+   "wave": "=..|....=....",
+   "data": [
+    "FFFFFFFF",
+    "wrap"
+   ]
+  },
+  {
+   "name": "ctr_wrap",
+   "wave": "000|000100000"
+  },
+  {
+   "name": "o_err_valid",
+   "wave": "000|000011000"
+  },
+  {
+   "name": "o_err_code",
+   "wave": "x..|....=.x..",
+   "data": [
+    "3"
+   ]
+  },
+  {
+   "name": "i_err_ready",
+   "wave": "000|000001000"
+  },
+  {
+   "name": "i_zeroize_req",
+   "wave": "000|000000111"
+  },
+  {
+   "name": "o_zeroize_done",
+   "wave": "000|000000001"
+  }
+ ],
+ "foot": {
+  "text": "The first block uses counter value 0xFFFFFFFF and is legal; the second block would carry out of bit 31, so the engine reports error code 3 (CTR_EXHAUST) and waits in ERR until the sequencer requests the clean-up."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

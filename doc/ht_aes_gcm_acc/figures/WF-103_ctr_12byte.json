@@ -1,0 +1,72 @@
+{
+ "head": {
+  "text": "WF-103 Single DES CTR with a payload of 12 bytes (core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p.......|............."
+  },
+  {
+   "name": "i_batch_valid",
+   "wave": "10000000|0000000000000"
+  },
+  {
+   "name": "i_batch_last",
+   "wave": "10000000|0000000000000"
+  },
+  {
+   "name": "i_batch_half_last",
+   "wave": "00000000|0000000000000"
+  },
+  {
+   "name": "state des",
+   "wave": "=.==....|===....===...",
+   "data": [
+    "WAIT",
+    "LOAD",
+    "RND",
+    "FIN",
+    "LOAD",
+    "RND",
+    "FIN",
+    "EMIT",
+    "IDLE"
+   ]
+  },
+  {
+   "name": "counter low word",
+   "wave": "=.......|..=.....=....",
+   "data": [
+    "T0",
+    "T0+1",
+    "T0+2"
+   ]
+  },
+  {
+   "name": "block index",
+   "wave": "x.=.....|..=......x...",
+   "data": [
+    "0",
+    "1"
+   ]
+  },
+  {
+   "name": "o_batch_valid",
+   "wave": "00000000|0000000000100"
+  },
+  {
+   "name": "o_batch_data",
+   "wave": "x.......|..........=.x",
+   "data": [
+    "D xor KS"
+   ]
+  }
+ ],
+ "foot": {
+  "text": "Two blocks in one lane (8 bytes and 4 bytes): the counter low word increments once per block after the block is loaded; the formatter drops the last 4 bytes of the second block."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

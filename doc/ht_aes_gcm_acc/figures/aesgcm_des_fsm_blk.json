@@ -1,0 +1,129 @@
+{
+  "page_name": "FSM_DES_BLK",
+  "out_name": "aesgcm_des_fsm_blk.drawio",
+  "function": "DES engine, block view",
+  "initial": "ENUM_ST_DES_LOAD",
+  "states": [
+    {
+      "name": "ENUM_ST_DES_LOAD",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_RND",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_FIN",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_EMIT",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_DES_ERR",
+      "conditional_exit": true,
+      "hold_conditions": []
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_DES_RND",
+      "dst": "ENUM_ST_DES_RND",
+      "label": "",
+      "route_side": "right"
+    },
+    {
+      "src": "ENUM_ST_DES_ERR",
+      "dst": "ENUM_ST_DES_ERR",
+      "label": "",
+      "route_side": "right"
+    },
+    {
+      "src": "ENUM_ST_DES_LOAD",
+      "dst": "ENUM_ST_DES_RND",
+      "label": "load done"
+    },
+    {
+      "src": "ENUM_ST_DES_LOAD",
+      "dst": "ENUM_ST_DES_ERR",
+      "label": "counter wrap"
+    },
+    {
+      "src": "ENUM_ST_DES_RND",
+      "dst": "ENUM_ST_DES_FIN",
+      "label": "rounds done"
+    },
+    {
+      "src": "ENUM_ST_DES_FIN",
+      "dst": "ENUM_ST_DES_LOAD",
+      "label": "more blocks"
+    },
+    {
+      "src": "ENUM_ST_DES_FIN",
+      "dst": "ENUM_ST_DES_EMIT",
+      "label": "entry done"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "load done",
+      "expression": "!w_ctr_wrap"
+    },
+    {
+      "label": "counter wrap",
+      "expression": "w_ctr_wrap"
+    },
+    {
+      "label": "rounds done",
+      "expression": "w_rnd_last && w_stage_last"
+    },
+    {
+      "label": "more blocks",
+      "expression": "!w_blk_last"
+    },
+    {
+      "label": "entry done",
+      "expression": "w_blk_last"
+    }
+  ],
+  "global_overrides": [],
+  "layout": {
+    "margin": 160,
+    "positions": {
+      "ENUM_ST_DES_LOAD": [
+        1200,
+        160
+      ],
+      "ENUM_ST_DES_RND": [
+        1720,
+        460
+      ],
+      "ENUM_ST_DES_FIN": [
+        680,
+        460
+      ],
+      "ENUM_ST_DES_EMIT": [
+        680,
+        760
+      ],
+      "ENUM_ST_DES_ERR": [
+        160,
+        460
+      ]
+    }
+  },
+  "continuation": {
+    "entries": [
+      {
+        "from_view": "FSM_DES_MSG",
+        "entry": "ENUM_ST_DES_LOAD",
+        "side": "left"
+      }
+    ]
+  }
+}

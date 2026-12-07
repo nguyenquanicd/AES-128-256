@@ -1,0 +1,52 @@
+{
+ "head": {
+  "text": "WF-109 Stored round keys: precompute for a new key, none for the same key (core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p...|.....|........"
+  },
+  {
+   "name": "i_cfg_valid",
+   "wave": "0100|00000|00001000"
+  },
+  {
+   "name": "key changed",
+   "wave": "0100|00000|00000000"
+  },
+  {
+   "name": "state des",
+   "wave": "=.=.|.=.==|.===.=.=",
+   "data": [
+    "IDLE",
+    "KS",
+    "WAIT",
+    "LOAD",
+    "RND",
+    "FIN",
+    "EMIT",
+    "IDLE",
+    "WAIT",
+    "LOAD"
+   ]
+  },
+  {
+   "name": "round key counter",
+   "wave": "x.=.|.x...|........",
+   "data": [
+    "0 to 15"
+   ]
+  },
+  {
+   "name": "stored keys valid",
+   "wave": "0000|01111|11111111"
+  }
+ ],
+ "foot": {
+  "text": "Single DES, one key: 16 clocks of precompute after a changed key. The second message uses the same key, so the engine goes from IDLE to WAIT at once (DEC-067)."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

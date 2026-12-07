@@ -24,7 +24,7 @@ reviews are pending.
 | `tb_keymgr_clk.svh` | Key manager (side-load, spec 6.3.5), clock generators (async or sync ratios), reset sequencer |
 | `tb_aesgcm_lib.svh`, `tb_aesgcm_helpers.svh` | Harness: PRNG, check bookkeeping, vector loading, software sequence of spec 11.2, data movement |
 | `tb_aesgcm_tests_tc.svh`, `tb_aesgcm_tests_tc2.svh` | Integrated testcases TC-01..TC-15 with R-095 headers |
-| `tb_aesgcm_tests_ft.svh` | Focused testcases FT-011..FT-036 |
+| `tb_aesgcm_tests_ft.svh` | Focused testcases FT-011..FT-036, FT-050 |
 | `tb_aesgcm_wf.svh` | Waveform scenarios WF-001..WF-023 |
 | `tb_aesgcm_assert.sv` | 107 clocked assertions (APB4 27, AXI4 34, DMA four-phase 24, spec/cross 22) |
 | `tb_wf_view.sv` | Observation module whose ports are the rows of the figures (the dumped scope) |
@@ -67,7 +67,7 @@ verilator --binary --timing --trace -Wno-fatal -f rtl/ht_aes_gcm_acc/filelist_si
 verilator --binary --timing --trace -Wno-fatal +define+TB_CFG_LINK -f rtl/ht_aes_gcm_acc/filelist.f \
   -f verification/ht_aes_gcm_acc/tb_files.f --top-module tb_aesgcm_top -Mdir obj_link
 # optional: +define+TB_CFG_MIN, +define+TB_CFG_EXPORT, +define+TB_CFG_LEGACY,
-#           +define+TB_CLK_ASYNC=0 (sync), +define+TB_GHASH_PIPE=1,
+#           +define+TB_CLK_ASYNC=0 (sync), +define+TB_GHASH_PIPE=1, +define+TB_FIFO_RDREG=0 (no read stage),
 #           +define+TB_AXI_DATA_W=128 +define+TB_AES_LANE_NUM=1 (TEST-036 Example 5)
 ```
 

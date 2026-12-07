@@ -1,0 +1,54 @@
+{
+ "head": {
+  "text": "WF-108 APB decoder: AES window, DES window and an unmapped address (BUS clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_bus",
+   "wave": "p.........."
+  },
+  {
+   "name": "i_apb_psel",
+   "wave": "01111111100"
+  },
+  {
+   "name": "i_apb_penable",
+   "wave": "00110110100"
+  },
+  {
+   "name": "i_apb_paddr",
+   "wave": "x=..=..=.x.",
+   "data": [
+    "0x0040",
+    "0x1008",
+    "0x2000"
+   ]
+  },
+  {
+   "name": "psel to AES CSR",
+   "wave": "01110000000"
+  },
+  {
+   "name": "psel to DES CSR",
+   "wave": "00001110000"
+  },
+  {
+   "name": "o_apb_pready",
+   "wave": "00010010100"
+  },
+  {
+   "name": "o_apb_pslverr",
+   "wave": "00000000100"
+  },
+  {
+   "name": "i_slverr_en",
+   "wave": "11111111111"
+  }
+ ],
+ "foot": {
+  "text": "The CSRs answer after one wait state; the unmapped access is answered by the decoder in the first access cycle with PSLVERR (i_slverr_en = 1, DEC-065). The DES CSR sees the rebased offset 0x008."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

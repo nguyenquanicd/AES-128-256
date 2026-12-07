@@ -1,0 +1,72 @@
+{
+ "head": {
+  "text": "WF-102 Triple DES CBC encryption of two blocks of one lane (core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p......|..|..|.....|..."
+  },
+  {
+   "name": "i_cfg_valid",
+   "wave": "0100000|00|00|00000|000"
+  },
+  {
+   "name": "i_batch_valid",
+   "wave": "0010000|00|00|00000|000"
+  },
+  {
+   "name": "state des",
+   "wave": "=.=.==.|..|..|===..|===",
+   "data": [
+    "IDLE",
+    "WAIT",
+    "LOAD",
+    "RND",
+    "FIN",
+    "LOAD",
+    "RND",
+    "FIN",
+    "EMIT",
+    "IDLE"
+   ]
+  },
+  {
+   "name": "stage counter",
+   "wave": "x....=.|=.|=.|x.=..|x..",
+   "data": [
+    "0",
+    "1",
+    "2",
+    "0 to 2"
+   ]
+  },
+  {
+   "name": "block index",
+   "wave": "x...=..|..|..|=....|x..",
+   "data": [
+    "0",
+    "1"
+   ]
+  },
+  {
+   "name": "chain",
+   "wave": "=......|..|..|.=...|.=.",
+   "data": [
+    "IV",
+    "C0",
+    "C1"
+   ]
+  },
+  {
+   "name": "o_batch_valid",
+   "wave": "0000000|00|00|00000|010"
+  }
+ ],
+ "foot": {
+  "text": "Each gap hides rounds of a stage that are not drawn (16 clocks per stage, 50 clocks per block). The chain register takes the block result at FIN and is the pre-whitening input of the next block (REQ-FUNC-108)."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

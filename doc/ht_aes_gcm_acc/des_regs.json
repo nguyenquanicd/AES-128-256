@@ -1,0 +1,257 @@
+{
+  "module": "m_vlsit_csr_des",
+  "prefix": "des",
+  "async": 0,
+  "event_sideband": 0,
+  "ip_version": {
+    "major": 1,
+    "minor": 0
+  },
+  "registers": [
+    {
+      "name": "des_version",
+      "offset": "0x0",
+      "description": "DES option version register. Reports the IP major and minor version numbers.",
+      "fields": [
+        {
+          "name": "major",
+          "bits": "[31:16]",
+          "type": "ro",
+          "reset": "0x1",
+          "description": "Major version number of the DES and Triple DES option. Software reads it to select a compatible driver.\n\nUsage: Read after reset; software never writes this field.\n\nValues:\n0x1 major version 1 (reset value).\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "minor",
+          "bits": "[15:0]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Minor version number of the DES and Triple DES option. Software reads it to detect compatible additions.\n\nUsage: Read after reset; software never writes this field.\n\nValues:\n0x0 minor version 0 (reset value).\n\nUnit: none.\n\nLimits: none."
+        }
+      ]
+    },
+    {
+      "name": "des_cap",
+      "offset": "0x4",
+      "description": "DES option capability register. Reports the elaboration parameters of this instance.",
+      "fields": [
+        {
+          "name": "des_en",
+          "bits": "[0]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Single DES supported flag. Reads 1 when the instance was built with PARA_DES_EN equal to 1.\n\nUsage: Read before selecting des_cfg.cipher equal to 0x1; the value reflects the build, not a run-time state.\n\nValues:\n0x0 single DES not built (reset value);\n0x1 single DES built.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "tdes_en",
+          "bits": "[1]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Triple DES supported flag. Reads 1 when the instance was built with PARA_TDES_EN equal to 1.\n\nUsage: Read before selecting des_cfg.cipher equal to 0x2; the value reflects the build, not a run-time state.\n\nValues:\n0x0 Triple DES not built (reset value);\n0x1 Triple DES built.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "rnd2",
+          "bits": "[2]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "DES rounds per clock. Reads 1 when PARA_DES_RND_CLK equals 2, 0 when it equals 1.\n\nUsage: Read to estimate the DES and Triple DES throughput of the instance.\n\nValues:\n0x0 one DES round per core clock (reset value);\n0x1 two DES rounds per core clock.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "dir_mode",
+          "bits": "[5:4]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "DES cipher direction built into the instance. Reads the value of PARA_DES_DIR_MODE.\n\nUsage: Read before programming a decryption or an encryption with des_cfg.cipher not equal to 0x0.\n\nValues:\n0x0 both directions built (reset value);\n0x1 encryption only;\n0x2 decryption only;\n0x3 reserved.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "ks_mode",
+          "bits": "[6]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "DES key schedule structure. Reads the value of PARA_DES_KS_MODE.\n\nUsage: Read to learn whether round keys are generated during the rounds or precomputed at configuration.\n\nValues:\n0x0 round keys generated during the rounds (reset value);\n0x1 round keys precomputed and stored.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "kchk_en",
+          "bits": "[7]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Key check built flag. Reads 1 when PARA_DES_KCHK_EN equals 1.\n\nUsage: Read before relying on des_sts weak key flags and the usage limit flag.\n\nValues:\n0x0 key checks not built (reset value);\n0x1 key checks built.\n\nUnit: none.\n\nLimits: none."
+        }
+      ]
+    },
+    {
+      "name": "des_cfg",
+      "offset": "0x8",
+      "description": "DES option configuration register. Selects the block cipher and the Triple DES keying option.",
+      "fields": [
+        {
+          "name": "cipher",
+          "bits": "[1:0]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Block cipher selection of the next message. Chooses the AES core, the single DES engine or the Triple DES sequence.\n\nUsage: Program before writing aesgcm_ctrl.start; the value is captured at start and a change during a message has no effect. The shared aesgcm_cfg.mode field then selects ECB, CBC or CTR.\n\nValues:\n0x0 AES core (reset value);\n0x1 single DES;\n0x2 Triple DES;\n0x3 reserved.\n\nUnit: none.\n\nLimits: 0x1 needs des_cap.des_en equal to 0x1; 0x2 needs des_cap.tdes_en equal to 0x1; other combinations raise CFG_ERR."
+        },
+        {
+          "name": "tdes_ko",
+          "bits": "[2]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Triple DES keying option. Selects three independent keys or two keys with Key3 equal to Key1.\n\nUsage: Used only when des_cfg.cipher equals 0x2; program before aesgcm_ctrl.start.\n\nValues:\n0x0 three-key Triple DES, Key1, Key2 and Key3 are key bytes 0 to 7, 8 to 15 and 16 to 23 (reset value);\n0x1 two-key Triple DES for legacy data, Key3 equals Key1, key bytes 0 to 15 are used.\n\nUnit: none.\n\nLimits: none."
+        }
+      ]
+    },
+    {
+      "name": "des_sts",
+      "offset": "0xC",
+      "description": "DES option status register. Reports the key check results: bits wk_k1, wk_k2, wk_k3 and kdeg of the current message from the end of its first block, bit klim of the last finished message.",
+      "fields": [
+        {
+          "name": "wk_k1",
+          "bits": "[0]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Key1 weak flag. Set when Key1 of the last message is a weak, semi-weak or possibly weak DES key.\n\nUsage: Read after the interrupt of the first block or after DONE; valid only when des_cap.kchk_en equals 0x1; cleared at zeroize and replaced at the end of the first block of every DES or Triple DES message.\n\nValues:\n0x0 not weak or not checked (reset value);\n0x1 weak key found.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "wk_k2",
+          "bits": "[1]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Key2 weak flag. Set when Key2 of the last Triple DES message is a weak, semi-weak or possibly weak DES key.\n\nUsage: Read after the interrupt of the first block or after DONE; valid only for des_cfg.cipher equal to 0x2 and des_cap.kchk_en equal to 0x1.\n\nValues:\n0x0 not weak or not checked (reset value);\n0x1 weak key found.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "wk_k3",
+          "bits": "[2]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Key3 weak flag. Set when Key3 of the last three-key Triple DES message is a weak, semi-weak or possibly weak DES key.\n\nUsage: Read after the interrupt of the first block or after DONE; valid only for des_cfg.cipher equal to 0x2, des_cfg.tdes_ko equal to 0x0 and des_cap.kchk_en equal to 0x1.\n\nValues:\n0x0 not weak or not checked (reset value);\n0x1 weak key found.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "kdeg",
+          "bits": "[3]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Key bundle degenerate flag. Set when the Triple DES key bundle breaks the rule that Key1, Key2 and Key3 are pairwise different.\n\nUsage: Read after the interrupt of the first block or after DONE; a three-key bundle with two equal keys, or any two-key bundle with Key1 equal to Key2, sets it.\n\nValues:\n0x0 bundle accepted (reset value);\n0x1 bundle degenerate.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "klim",
+          "bits": "[4]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Usage limit flag. Set when the blocks processed with the current key bundle reached 2^20 blocks.\n\nUsage: Read after DONE; software replaces the key before the next message when it is set; valid only when des_cap.kchk_en equals 0x1.\n\nValues:\n0x0 below the limit or not checked (reset value);\n0x1 limit reached.\n\nUnit: none.\n\nLimits: none."
+        }
+      ]
+    },
+    {
+      "name": "des_irq_raw",
+      "offset": "0x10",
+      "description": "DES option raw interrupt register. Holds the sticky event causes.",
+      "fields": [
+        {
+          "name": "kwk",
+          "bits": "[0]",
+          "type": "w1c",
+          "reset": "0x0",
+          "description": "KEY_WEAK raw event. A weak, semi-weak or possibly weak key was found in a message. Hardware sets it, software clears it by writing 1.\n\nUsage: Write 1 to clear after servicing; hardware sets it again for a new event; a set and a clear in the same cycle keep the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "kdg",
+          "bits": "[1]",
+          "type": "w1c",
+          "reset": "0x0",
+          "description": "KEY_DEGEN raw event. A degenerate Triple DES key bundle (two keys equal) was found in a message. Hardware sets it, software clears it by writing 1.\n\nUsage: Write 1 to clear after servicing; hardware sets it again for a new event; a set and a clear in the same cycle keep the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "klim",
+          "bits": "[2]",
+          "type": "w1c",
+          "reset": "0x0",
+          "description": "KEY_LIMIT raw event. The blocks processed with one key bundle reached 2^20. Hardware sets it, software clears it by writing 1.\n\nUsage: Write 1 to clear after servicing; hardware sets it again for a new event; a set and a clear in the same cycle keep the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        }
+      ]
+    },
+    {
+      "name": "des_irq_en",
+      "offset": "0x14",
+      "description": "DES option interrupt enable register. Selects which causes drive the interrupt.",
+      "fields": [
+        {
+          "name": "kwk",
+          "bits": "[0]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "KEY_WEAK interrupt enable. Lets the raw event KEY_WEAK reach the interrupt output o_int_des.\n\nUsage: Program before the first message; write 0 to mask the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "kdg",
+          "bits": "[1]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "KEY_DEGEN interrupt enable. Lets the raw event KEY_DEGEN reach the interrupt output o_int_des.\n\nUsage: Program before the first message; write 0 to mask the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "klim",
+          "bits": "[2]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "KEY_LIMIT interrupt enable. Lets the raw event KEY_LIMIT reach the interrupt output o_int_des.\n\nUsage: Program before the first message; write 0 to mask the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        }
+      ]
+    },
+    {
+      "name": "des_irq_inj",
+      "offset": "0x18",
+      "description": "DES option interrupt injection register. Raises causes for software tests.",
+      "fields": [
+        {
+          "name": "kwk",
+          "bits": "[0]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "KEY_WEAK event injection. A rising edge raises the raw event KEY_WEAK for software testing.\n\nUsage: Write 1 to inject, then 0; the IP raises the raw event on the rising edge.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "kdg",
+          "bits": "[1]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "KEY_DEGEN event injection. A rising edge raises the raw event KEY_DEGEN for software testing.\n\nUsage: Write 1 to inject, then 0; the IP raises the raw event on the rising edge.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "klim",
+          "bits": "[2]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "KEY_LIMIT event injection. A rising edge raises the raw event KEY_LIMIT for software testing.\n\nUsage: Write 1 to inject, then 0; the IP raises the raw event on the rising edge.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        }
+      ]
+    },
+    {
+      "name": "des_irq_sts",
+      "offset": "0x1C",
+      "description": "DES option masked interrupt status register. Shows the enabled causes.",
+      "fields": [
+        {
+          "name": "kwk",
+          "bits": "[0]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "KEY_WEAK masked status. Reads the raw event KEY_WEAK AND its enable.\n\nUsage: Read in the interrupt service routine to find the cause.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "kdg",
+          "bits": "[1]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "KEY_DEGEN masked status. Reads the raw event KEY_DEGEN AND its enable.\n\nUsage: Read in the interrupt service routine to find the cause.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "klim",
+          "bits": "[2]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "KEY_LIMIT masked status. Reads the raw event KEY_LIMIT AND its enable.\n\nUsage: Read in the interrupt service routine to find the cause.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+        }
+      ]
+    }
+  ]
+}

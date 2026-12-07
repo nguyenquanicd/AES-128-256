@@ -1,0 +1,367 @@
+{
+    "Project": "AES-GCM Accelerator",
+    "Module": "JSON debug file",
+    "Function": "Used to check the configuration after generation",
+    "Author": "Nguyen Hung Quan and Claude (user)",
+    "Generator": "PC",
+    "Generator version": "3.7",
+    "Page": "VLSI Technology",
+    "Table - Configuration": [
+        {
+            "Module Name": "m_vlsit_csr_des",
+            "Address Width": "16",
+            "Data Width": "32",
+            "Protocol": "APB4",
+            "Asynchronous": "0",
+            "Strobe Mode": "HONOR",
+            "AXI Outstanding Mode": "SINGLE",
+            "AXI Read Depth": "2",
+            "AXI Write Depth": "2",
+            "AHB Endian": "LITTLE",
+            "Register Event Sideband": "0"
+        }
+    ],
+    "Table - Register Definition": [
+        {
+            "Register Name": "des_version",
+            "Offset": "0x0000",
+            "Repeat Mode": "NONE",
+            "Count or Default": "1",
+            "Offset Stride": "4",
+            "Maximum Count": "1",
+            "Reset Value": "0x00010000",
+            "Description": "DES option version register. Reports the IP major and minor version numbers.",
+            "Bits": [
+                {
+                    "Bit Name": "major",
+                    "Bit Type": "ro",
+                    "Bit Field": "[31:16]",
+                    "Reset Value": "0x1",
+                    "Description": "Major version number of the DES and Triple DES option. Software reads it to select a compatible driver.\n\nUsage: Read after reset; software never writes this field.\n\nValues:\n0x1 major version 1 (reset value).\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "minor",
+                    "Bit Type": "ro",
+                    "Bit Field": "[15:0]",
+                    "Reset Value": "0x0",
+                    "Description": "Minor version number of the DES and Triple DES option. Software reads it to detect compatible additions.\n\nUsage: Read after reset; software never writes this field.\n\nValues:\n0x0 minor version 0 (reset value).\n\nUnit: none.\n\nLimits: none."
+                }
+            ]
+        },
+        {
+            "Register Name": "des_cap",
+            "Offset": "0x0004",
+            "Repeat Mode": "NONE",
+            "Count or Default": "1",
+            "Offset Stride": "4",
+            "Maximum Count": "1",
+            "Reset Value": "0x00000000",
+            "Description": "DES option capability register. Reports the elaboration parameters of this instance.",
+            "Bits": [
+                {
+                    "Bit Name": "reserved",
+                    "Bit Type": "ro",
+                    "Bit Field": "[31:8]",
+                    "Reset Value": "0x0",
+                    "Description": "This field is unused.\nRead-as-zero and write-ignored."
+                },
+                {
+                    "Bit Name": "kchk_en",
+                    "Bit Type": "ro",
+                    "Bit Field": "[7]",
+                    "Reset Value": "0x0",
+                    "Description": "Key check built flag. Reads 1 when PARA_DES_KCHK_EN equals 1.\n\nUsage: Read before relying on des_sts weak key flags and the usage limit flag.\n\nValues:\n0x0 key checks not built (reset value);\n0x1 key checks built.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "ks_mode",
+                    "Bit Type": "ro",
+                    "Bit Field": "[6]",
+                    "Reset Value": "0x0",
+                    "Description": "DES key schedule structure. Reads the value of PARA_DES_KS_MODE.\n\nUsage: Read to learn whether round keys are generated during the rounds or precomputed at configuration.\n\nValues:\n0x0 round keys generated during the rounds (reset value);\n0x1 round keys precomputed and stored.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "dir_mode",
+                    "Bit Type": "ro",
+                    "Bit Field": "[5:4]",
+                    "Reset Value": "0x0",
+                    "Description": "DES cipher direction built into the instance. Reads the value of PARA_DES_DIR_MODE.\n\nUsage: Read before programming a decryption or an encryption with des_cfg.cipher not equal to 0x0.\n\nValues:\n0x0 both directions built (reset value);\n0x1 encryption only;\n0x2 decryption only;\n0x3 reserved.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "reserved",
+                    "Bit Type": "ro",
+                    "Bit Field": "[3]",
+                    "Reset Value": "0x0",
+                    "Description": "This field is unused.\nRead-as-zero and write-ignored."
+                },
+                {
+                    "Bit Name": "rnd2",
+                    "Bit Type": "ro",
+                    "Bit Field": "[2]",
+                    "Reset Value": "0x0",
+                    "Description": "DES rounds per clock. Reads 1 when PARA_DES_RND_CLK equals 2, 0 when it equals 1.\n\nUsage: Read to estimate the DES and Triple DES throughput of the instance.\n\nValues:\n0x0 one DES round per core clock (reset value);\n0x1 two DES rounds per core clock.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "tdes_en",
+                    "Bit Type": "ro",
+                    "Bit Field": "[1]",
+                    "Reset Value": "0x0",
+                    "Description": "Triple DES supported flag. Reads 1 when the instance was built with PARA_TDES_EN equal to 1.\n\nUsage: Read before selecting des_cfg.cipher equal to 0x2; the value reflects the build, not a run-time state.\n\nValues:\n0x0 Triple DES not built (reset value);\n0x1 Triple DES built.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "des_en",
+                    "Bit Type": "ro",
+                    "Bit Field": "[0]",
+                    "Reset Value": "0x0",
+                    "Description": "Single DES supported flag. Reads 1 when the instance was built with PARA_DES_EN equal to 1.\n\nUsage: Read before selecting des_cfg.cipher equal to 0x1; the value reflects the build, not a run-time state.\n\nValues:\n0x0 single DES not built (reset value);\n0x1 single DES built.\n\nUnit: none.\n\nLimits: none."
+                }
+            ]
+        },
+        {
+            "Register Name": "des_cfg",
+            "Offset": "0x0008",
+            "Repeat Mode": "NONE",
+            "Count or Default": "1",
+            "Offset Stride": "4",
+            "Maximum Count": "1",
+            "Reset Value": "0x00000000",
+            "Description": "DES option configuration register. Selects the block cipher and the Triple DES keying option.",
+            "Bits": [
+                {
+                    "Bit Name": "reserved",
+                    "Bit Type": "ro",
+                    "Bit Field": "[31:3]",
+                    "Reset Value": "0x0",
+                    "Description": "This field is unused.\nRead-as-zero and write-ignored."
+                },
+                {
+                    "Bit Name": "tdes_ko",
+                    "Bit Type": "rw",
+                    "Bit Field": "[2]",
+                    "Reset Value": "0x0",
+                    "Description": "Triple DES keying option. Selects three independent keys or two keys with Key3 equal to Key1.\n\nUsage: Used only when des_cfg.cipher equals 0x2; program before aesgcm_ctrl.start.\n\nValues:\n0x0 three-key Triple DES, Key1, Key2 and Key3 are key bytes 0 to 7, 8 to 15 and 16 to 23 (reset value);\n0x1 two-key Triple DES for legacy data, Key3 equals Key1, key bytes 0 to 15 are used.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "cipher",
+                    "Bit Type": "rw",
+                    "Bit Field": "[1:0]",
+                    "Reset Value": "0x0",
+                    "Description": "Block cipher selection of the next message. Chooses the AES core, the single DES engine or the Triple DES sequence.\n\nUsage: Program before writing aesgcm_ctrl.start; the value is captured at start and a change during a message has no effect. The shared aesgcm_cfg.mode field then selects ECB, CBC or CTR.\n\nValues:\n0x0 AES core (reset value);\n0x1 single DES;\n0x2 Triple DES;\n0x3 reserved.\n\nUnit: none.\n\nLimits: 0x1 needs des_cap.des_en equal to 0x1; 0x2 needs des_cap.tdes_en equal to 0x1; other combinations raise CFG_ERR."
+                }
+            ]
+        },
+        {
+            "Register Name": "des_sts",
+            "Offset": "0x000c",
+            "Repeat Mode": "NONE",
+            "Count or Default": "1",
+            "Offset Stride": "4",
+            "Maximum Count": "1",
+            "Reset Value": "0x00000000",
+            "Description": "DES option status register. Reports the key check results: bits wk_k1, wk_k2, wk_k3 and kdeg of the current message from the end of its first block, bit klim of the last finished message.",
+            "Bits": [
+                {
+                    "Bit Name": "reserved",
+                    "Bit Type": "ro",
+                    "Bit Field": "[31:5]",
+                    "Reset Value": "0x0",
+                    "Description": "This field is unused.\nRead-as-zero and write-ignored."
+                },
+                {
+                    "Bit Name": "klim",
+                    "Bit Type": "ro",
+                    "Bit Field": "[4]",
+                    "Reset Value": "0x0",
+                    "Description": "Usage limit flag. Set when the blocks processed with the current key bundle reached 2^20 blocks.\n\nUsage: Read after DONE; software replaces the key before the next message when it is set; valid only when des_cap.kchk_en equals 0x1.\n\nValues:\n0x0 below the limit or not checked (reset value);\n0x1 limit reached.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "kdeg",
+                    "Bit Type": "ro",
+                    "Bit Field": "[3]",
+                    "Reset Value": "0x0",
+                    "Description": "Key bundle degenerate flag. Set when the Triple DES key bundle breaks the rule that Key1, Key2 and Key3 are pairwise different.\n\nUsage: Read after the interrupt of the first block or after DONE; a three-key bundle with two equal keys, or any two-key bundle with Key1 equal to Key2, sets it.\n\nValues:\n0x0 bundle accepted (reset value);\n0x1 bundle degenerate.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "wk_k3",
+                    "Bit Type": "ro",
+                    "Bit Field": "[2]",
+                    "Reset Value": "0x0",
+                    "Description": "Key3 weak flag. Set when Key3 of the last three-key Triple DES message is a weak, semi-weak or possibly weak DES key.\n\nUsage: Read after the interrupt of the first block or after DONE; valid only for des_cfg.cipher equal to 0x2, des_cfg.tdes_ko equal to 0x0 and des_cap.kchk_en equal to 0x1.\n\nValues:\n0x0 not weak or not checked (reset value);\n0x1 weak key found.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "wk_k2",
+                    "Bit Type": "ro",
+                    "Bit Field": "[1]",
+                    "Reset Value": "0x0",
+                    "Description": "Key2 weak flag. Set when Key2 of the last Triple DES message is a weak, semi-weak or possibly weak DES key.\n\nUsage: Read after the interrupt of the first block or after DONE; valid only for des_cfg.cipher equal to 0x2 and des_cap.kchk_en equal to 0x1.\n\nValues:\n0x0 not weak or not checked (reset value);\n0x1 weak key found.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "wk_k1",
+                    "Bit Type": "ro",
+                    "Bit Field": "[0]",
+                    "Reset Value": "0x0",
+                    "Description": "Key1 weak flag. Set when Key1 of the last message is a weak, semi-weak or possibly weak DES key.\n\nUsage: Read after the interrupt of the first block or after DONE; valid only when des_cap.kchk_en equals 0x1; cleared at zeroize and replaced at the end of the first block of every DES or Triple DES message.\n\nValues:\n0x0 not weak or not checked (reset value);\n0x1 weak key found.\n\nUnit: none.\n\nLimits: none."
+                }
+            ]
+        },
+        {
+            "Register Name": "des_irq_raw",
+            "Offset": "0x0010",
+            "Repeat Mode": "NONE",
+            "Count or Default": "1",
+            "Offset Stride": "4",
+            "Maximum Count": "1",
+            "Reset Value": "0x00000000",
+            "Description": "DES option raw interrupt register. Holds the sticky event causes.",
+            "Bits": [
+                {
+                    "Bit Name": "reserved",
+                    "Bit Type": "ro",
+                    "Bit Field": "[31:3]",
+                    "Reset Value": "0x0",
+                    "Description": "This field is unused.\nRead-as-zero and write-ignored."
+                },
+                {
+                    "Bit Name": "klim",
+                    "Bit Type": "w1c",
+                    "Bit Field": "[2]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_LIMIT raw event. The blocks processed with one key bundle reached 2^20. Hardware sets it, software clears it by writing 1.\n\nUsage: Write 1 to clear after servicing; hardware sets it again for a new event; a set and a clear in the same cycle keep the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "kdg",
+                    "Bit Type": "w1c",
+                    "Bit Field": "[1]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_DEGEN raw event. A degenerate Triple DES key bundle (two keys equal) was found in a message. Hardware sets it, software clears it by writing 1.\n\nUsage: Write 1 to clear after servicing; hardware sets it again for a new event; a set and a clear in the same cycle keep the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "kwk",
+                    "Bit Type": "w1c",
+                    "Bit Field": "[0]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_WEAK raw event. A weak, semi-weak or possibly weak key was found in a message. Hardware sets it, software clears it by writing 1.\n\nUsage: Write 1 to clear after servicing; hardware sets it again for a new event; a set and a clear in the same cycle keep the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                }
+            ]
+        },
+        {
+            "Register Name": "des_irq_en",
+            "Offset": "0x0014",
+            "Repeat Mode": "NONE",
+            "Count or Default": "1",
+            "Offset Stride": "4",
+            "Maximum Count": "1",
+            "Reset Value": "0x00000000",
+            "Description": "DES option interrupt enable register. Selects which causes drive the interrupt.",
+            "Bits": [
+                {
+                    "Bit Name": "reserved",
+                    "Bit Type": "ro",
+                    "Bit Field": "[31:3]",
+                    "Reset Value": "0x0",
+                    "Description": "This field is unused.\nRead-as-zero and write-ignored."
+                },
+                {
+                    "Bit Name": "klim",
+                    "Bit Type": "rw",
+                    "Bit Field": "[2]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_LIMIT interrupt enable. Lets the raw event KEY_LIMIT reach the interrupt output o_int_des.\n\nUsage: Program before the first message; write 0 to mask the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "kdg",
+                    "Bit Type": "rw",
+                    "Bit Field": "[1]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_DEGEN interrupt enable. Lets the raw event KEY_DEGEN reach the interrupt output o_int_des.\n\nUsage: Program before the first message; write 0 to mask the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "kwk",
+                    "Bit Type": "rw",
+                    "Bit Field": "[0]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_WEAK interrupt enable. Lets the raw event KEY_WEAK reach the interrupt output o_int_des.\n\nUsage: Program before the first message; write 0 to mask the event.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                }
+            ]
+        },
+        {
+            "Register Name": "des_irq_inj",
+            "Offset": "0x0018",
+            "Repeat Mode": "NONE",
+            "Count or Default": "1",
+            "Offset Stride": "4",
+            "Maximum Count": "1",
+            "Reset Value": "0x00000000",
+            "Description": "DES option interrupt injection register. Raises causes for software tests.",
+            "Bits": [
+                {
+                    "Bit Name": "reserved",
+                    "Bit Type": "ro",
+                    "Bit Field": "[31:3]",
+                    "Reset Value": "0x0",
+                    "Description": "This field is unused.\nRead-as-zero and write-ignored."
+                },
+                {
+                    "Bit Name": "klim",
+                    "Bit Type": "rw",
+                    "Bit Field": "[2]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_LIMIT event injection. A rising edge raises the raw event KEY_LIMIT for software testing.\n\nUsage: Write 1 to inject, then 0; the IP raises the raw event on the rising edge.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "kdg",
+                    "Bit Type": "rw",
+                    "Bit Field": "[1]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_DEGEN event injection. A rising edge raises the raw event KEY_DEGEN for software testing.\n\nUsage: Write 1 to inject, then 0; the IP raises the raw event on the rising edge.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "kwk",
+                    "Bit Type": "rw",
+                    "Bit Field": "[0]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_WEAK event injection. A rising edge raises the raw event KEY_WEAK for software testing.\n\nUsage: Write 1 to inject, then 0; the IP raises the raw event on the rising edge.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                }
+            ]
+        },
+        {
+            "Register Name": "des_irq_sts",
+            "Offset": "0x001c",
+            "Repeat Mode": "NONE",
+            "Count or Default": "1",
+            "Offset Stride": "4",
+            "Maximum Count": "1",
+            "Reset Value": "0x00000000",
+            "Description": "DES option masked interrupt status register. Shows the enabled causes.",
+            "Bits": [
+                {
+                    "Bit Name": "reserved",
+                    "Bit Type": "ro",
+                    "Bit Field": "[31:3]",
+                    "Reset Value": "0x0",
+                    "Description": "This field is unused.\nRead-as-zero and write-ignored."
+                },
+                {
+                    "Bit Name": "klim",
+                    "Bit Type": "ro",
+                    "Bit Field": "[2]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_LIMIT masked status. Reads the raw event KEY_LIMIT AND its enable.\n\nUsage: Read in the interrupt service routine to find the cause.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "kdg",
+                    "Bit Type": "ro",
+                    "Bit Field": "[1]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_DEGEN masked status. Reads the raw event KEY_DEGEN AND its enable.\n\nUsage: Read in the interrupt service routine to find the cause.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                },
+                {
+                    "Bit Name": "kwk",
+                    "Bit Type": "ro",
+                    "Bit Field": "[0]",
+                    "Reset Value": "0x0",
+                    "Description": "KEY_WEAK masked status. Reads the raw event KEY_WEAK AND its enable.\n\nUsage: Read in the interrupt service routine to find the cause.\n\nValues:\n0x0 inactive (reset value);\n0x1 active.\n\nUnit: none.\n\nLimits: none."
+                }
+            ]
+        }
+    ]
+}

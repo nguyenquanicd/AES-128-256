@@ -1,0 +1,98 @@
+{
+ "head": {
+  "text": "WF-113 Four-lane entry of 7 blocks, last lane half (ECB, core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p.............................."
+  },
+  {
+   "name": "i_batch_lane_valid[3:0] = 1111",
+   "wave": "1000000000000000000000000000000"
+  },
+  {
+   "name": "i_batch_half_last",
+   "wave": "1000000000000000000000000000000"
+  },
+  {
+   "name": "state des",
+   "wave": "===.===.===.===.===.===.===.===",
+   "data": [
+    "WAIT",
+    "LOAD",
+    "RND",
+    "FIN",
+    "LOAD",
+    "RND",
+    "FIN",
+    "LOAD",
+    "RND",
+    "FIN",
+    "LOAD",
+    "RND",
+    "FIN",
+    "LOAD",
+    "RND",
+    "FIN",
+    "LOAD",
+    "RND",
+    "FIN",
+    "LOAD",
+    "RND",
+    "FIN",
+    "EMIT",
+    "IDLE"
+   ]
+  },
+  {
+   "name": "lane",
+   "wave": "x=...=...=...=...=...=...=...x.",
+   "data": [
+    "0",
+    "0",
+    "1",
+    "1",
+    "2",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "name": "half of lane",
+   "wave": "x=...=...=...=...=...=...=...x.",
+   "data": [
+    "upper",
+    "lower",
+    "upper",
+    "lower",
+    "upper",
+    "lower",
+    "upper"
+   ]
+  },
+  {
+   "name": "block index",
+   "wave": "x=...=...=...=...=...=...=...x.",
+   "data": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "name": "o_batch_valid",
+   "wave": "0000000000000000000000000000010"
+  }
+ ],
+ "foot": {
+  "text": "Payload of 56 bytes on four lanes: lane 3 holds only its upper block, so seven blocks are processed and the lower block of lane 3 is never loaded (REQ-FUNC-111). The rounds of every block are drawn compressed."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

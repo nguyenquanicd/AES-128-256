@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="208" viewBox="0 0 1070 208" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12" y="20" font-size="14" font-weight="bold">WF-112 Two messages with the same key back to back: key bundle count and no key change (core clock)</text>
+<line x1="194" y1="30" x2="194" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="242" y1="30" x2="242" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="290" y1="30" x2="290" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="338" y1="30" x2="338" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="386" y1="30" x2="386" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="434" y1="30" x2="434" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="482" y1="30" x2="482" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="530" y1="30" x2="530" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="578" y1="30" x2="578" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="626" y1="30" x2="626" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="674" y1="30" x2="674" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="722" y1="30" x2="722" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="770" y1="30" x2="770" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="818" y1="30" x2="818" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="866" y1="30" x2="866" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="914" y1="30" x2="914" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="962" y1="30" x2="962" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="1010" y1="30" x2="1010" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="1058" y1="30" x2="1058" y2="180" stroke="#ccc" stroke-dasharray="2,3"/>
+<text x="186" y="49" font-size="12" text-anchor="end">i_clk_core</text>
+<polyline points="194.0,51.0 194.0,33.0 218.0,33.0 218.0,51.0 242.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="242.0,51.0 242.0,33.0 266.0,33.0 266.0,51.0 290.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="290.0,51.0 290.0,33.0 314.0,33.0 314.0,51.0 338.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="338.0,51.0 338.0,33.0 362.0,33.0 362.0,51.0 386.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="386.0,51.0 386.0,33.0 410.0,33.0 410.0,51.0 434.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="434.0,51.0 434.0,33.0 458.0,33.0 458.0,51.0 482.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="482.0" y="46.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="482.0,51.0 482.0,33.0 506.0,33.0 506.0,51.0 530.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="530.0,51.0 530.0,33.0 554.0,33.0 554.0,51.0 578.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="578.0,51.0 578.0,33.0 602.0,33.0 602.0,51.0 626.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="626.0,51.0 626.0,33.0 650.0,33.0 650.0,51.0 674.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="674.0,51.0 674.0,33.0 698.0,33.0 698.0,51.0 722.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="722.0,51.0 722.0,33.0 746.0,33.0 746.0,51.0 770.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="770.0,51.0 770.0,33.0 794.0,33.0 794.0,51.0 818.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="818.0,51.0 818.0,33.0 842.0,33.0 842.0,51.0 866.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="866.0" y="46.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="866.0,51.0 866.0,33.0 890.0,33.0 890.0,51.0 914.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="914.0,51.0 914.0,33.0 938.0,33.0 938.0,51.0 962.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="962.0,51.0 962.0,33.0 986.0,33.0 986.0,51.0 1010.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1010.0,51.0 1010.0,33.0 1034.0,33.0 1034.0,51.0 1058.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="186" y="79" font-size="12" text-anchor="end">i_cfg_valid</text>
+<polyline points="194.0,81.0 242.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="242.0,81.0 242.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="242.0,63.0 290.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="290.0,63.0 290.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="290.0,81.0 338.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="338.0,81.0 386.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="386.0,81.0 434.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="434.0,81.0 482.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="482.0" y="76.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="482.0,81.0 530.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="530.0,81.0 578.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="578.0,81.0 626.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="626.0,81.0 626.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="626.0,63.0 674.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="674.0,63.0 674.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="674.0,81.0 722.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="722.0,81.0 770.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="770.0,81.0 818.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="818.0,81.0 866.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="866.0" y="76.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="866.0,81.0 914.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="914.0,81.0 962.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="962.0,81.0 1010.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1010.0,81.0 1058.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="186" y="109" font-size="12" text-anchor="end">key changed</text>
+<polyline points="194.0,111.0 242.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="242.0,111.0 242.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="242.0,93.0 290.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="290.0,93.0 290.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="290.0,111.0 338.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="338.0,111.0 386.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="386.0,111.0 434.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="434.0,111.0 482.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="482.0" y="106.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="482.0,111.0 530.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="530.0,111.0 578.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="578.0,111.0 626.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="626.0,111.0 674.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="674.0,111.0 722.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="722.0,111.0 770.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="770.0,111.0 818.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="818.0,111.0 866.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="866.0" y="106.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="866.0,111.0 914.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="914.0,111.0 962.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="962.0,111.0 1010.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1010.0,111.0 1058.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="186" y="139" font-size="12" text-anchor="end">state des</text>
+<polygon points="198.0,123.0 286.0,123.0 290.0,132.0 286.0,141.0 198.0,141.0 194.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="242.0" y="136.0" text-anchor="middle" font-size="11">IDLE</text>
+<polygon points="294.0,123.0 382.0,123.0 386.0,132.0 382.0,141.0 294.0,141.0 290.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="338.0" y="136.0" text-anchor="middle" font-size="11">WAIT</text>
+<polygon points="390.0,123.0 430.0,123.0 434.0,132.0 430.0,141.0 390.0,141.0 386.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="410.0" y="136.0" text-anchor="middle" font-size="11">LOAD</text>
+<polygon points="438.0,123.0 526.0,123.0 530.0,132.0 526.0,141.0 438.0,141.0 434.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="482.0" y="136.0" text-anchor="middle" font-size="11">RND</text>
+<polygon points="534.0,123.0 574.0,123.0 578.0,132.0 574.0,141.0 534.0,141.0 530.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="554.0" y="136.0" text-anchor="middle" font-size="11">FIN</text>
+<polygon points="582.0,123.0 622.0,123.0 626.0,132.0 622.0,141.0 582.0,141.0 578.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="602.0" y="136.0" text-anchor="middle" font-size="11">EMIT</text>
+<polygon points="630.0,123.0 670.0,123.0 674.0,132.0 670.0,141.0 630.0,141.0 626.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="650.0" y="136.0" text-anchor="middle" font-size="11">IDLE</text>
+<polygon points="678.0,123.0 766.0,123.0 770.0,132.0 766.0,141.0 678.0,141.0 674.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="722.0" y="136.0" text-anchor="middle" font-size="11">WAIT</text>
+<polygon points="774.0,123.0 814.0,123.0 818.0,132.0 814.0,141.0 774.0,141.0 770.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="794.0" y="136.0" text-anchor="middle" font-size="11">LOAD</text>
+<polygon points="822.0,123.0 910.0,123.0 914.0,132.0 910.0,141.0 822.0,141.0 818.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="866.0" y="136.0" text-anchor="middle" font-size="11">RND</text>
+<polygon points="918.0,123.0 958.0,123.0 962.0,132.0 958.0,141.0 918.0,141.0 914.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="938.0" y="136.0" text-anchor="middle" font-size="11">FIN</text>
+<polygon points="966.0,123.0 1006.0,123.0 1010.0,132.0 1006.0,141.0 966.0,141.0 962.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="986.0" y="136.0" text-anchor="middle" font-size="11">EMIT</text>
+<polygon points="1014.0,123.0 1054.0,123.0 1058.0,132.0 1054.0,141.0 1014.0,141.0 1010.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="1034.0" y="136.0" text-anchor="middle" font-size="11">IDLE</text>
+<text x="186" y="169" font-size="12" text-anchor="end">block count (TDES encrypt)</text>
+<text x="482.0" y="166.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polygon points="198.0,153.0 574.0,153.0 578.0,162.0 574.0,171.0 198.0,171.0 194.0,162.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="386.0" y="166.0" text-anchor="middle" font-size="11">0</text>
+<text x="866.0" y="166.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polygon points="582.0,153.0 958.0,153.0 962.0,162.0 958.0,171.0 582.0,171.0 578.0,162.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="770.0" y="166.0" text-anchor="middle" font-size="11">1</text>
+<polygon points="966.0,153.0 1054.0,153.0 1058.0,162.0 1054.0,171.0 966.0,171.0 962.0,162.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="1010.0" y="166.0" text-anchor="middle" font-size="11">2</text>
+<text x="12" y="200" font-size="11" fill="#444">Triple DES encryption of one block per message. The block count of the key bundle is kept across messages and cleared only by key_new, a key change, zeroize or reset (REQ-SEC-103).</text>
+</svg>

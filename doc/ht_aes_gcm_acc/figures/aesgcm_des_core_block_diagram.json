@@ -1,0 +1,363 @@
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "aesgcm_des_core_block_diagram.drawio",
+  "table_suffix": "",
+  "layout": {
+    "gap_h": 130,
+    "gap_v": 110,
+    "margin": 40,
+    "block_h": 80
+  },
+  "top": {
+    "frame_label": [
+      "DES CORE",
+      "(m_aesgcm_des_core)"
+    ],
+    "block_label": [
+      "DES CORE",
+      "(m_aesgcm_des_core)"
+    ],
+    "block_row": [
+      "DES CORE (m_aesgcm_des_core)",
+      "Structural top of the DES and Triple DES engine of the core domain.",
+      "Section 14.2"
+    ]
+  },
+  "frame_row": [
+    "DES CORE (m_aesgcm_des_core) frame",
+    "Structural top of the DES and Triple DES engine. It sits in the core domain beside the AES core and uses the same configuration, batch, error and zeroize interface shape as the AES core.",
+    "Section 14.2"
+  ],
+  "frame_interfaces": [
+    "CFGI",
+    "BATI",
+    "BATO",
+    "ERR",
+    "ZERO",
+    "STS"
+  ],
+  "blocks": [
+    {
+      "key": "E",
+      "label": [
+        "u_des_eng",
+        "(m_aesgcm_des_eng)"
+      ],
+      "width": 240,
+      "row": 1,
+      "col": 1,
+      "row_name": "u_des_eng (m_aesgcm_des_eng)",
+      "function": "Engine control. It holds the control state machine, steps through the blocks of an entry and through the two halves of a lane, counts rounds and passes, handles the batch handshake, reports an error and clears all key-dependent state on a zeroize request.",
+      "source": "Section 10.1, 14.2"
+    },
+    {
+      "key": "M",
+      "label": [
+        "u_des_mode",
+        "(m_aesgcm_des_mode)"
+      ],
+      "width": 240,
+      "row": 0,
+      "col": 0,
+      "row_name": "u_des_mode (m_aesgcm_des_mode)",
+      "function": "Mode datapath. It implements electronic codebook, cipher block chaining and counter chaining, holds the initial value and the previous ciphertext block, increments the 32-bit counter, performs the input and output exclusive-or and holds the input and output entry buffers.",
+      "source": "Section 9.3, 10.2"
+    },
+    {
+      "key": "R",
+      "label": [
+        "u_des_rnd",
+        "(m_aesgcm_des_rnd)"
+      ],
+      "width": 240,
+      "row": 0,
+      "col": 1,
+      "row_name": "u_des_rnd (m_aesgcm_des_rnd)",
+      "function": "Round datapath. It applies the initial permutation, then the expansion, the key mixing, the eight substitution boxes, the permutation and the Feistel exchange for one or two rounds per clock, and applies the final permutation to the result.",
+      "source": "Section 9.3, 10.2"
+    },
+    {
+      "key": "K",
+      "label": [
+        "u_des_ks",
+        "(m_aesgcm_des_ks)"
+      ],
+      "width": 240,
+      "row": 0,
+      "col": 2,
+      "row_name": "u_des_ks (m_aesgcm_des_ks)",
+      "function": "Key schedule. It holds a copy of the key bundle and delivers the round key of every round of every pass, either generated while the rounds run or precomputed once at configuration and stored, as selected at elaboration. It reverses the order for decryption.",
+      "source": "Section 10.2, 10.5"
+    },
+    {
+      "key": "Q",
+      "label": [
+        "u_des_kchk",
+        "(m_aesgcm_des_kchk)"
+      ],
+      "width": 240,
+      "row": 1,
+      "col": 2,
+      "row_name": "u_des_kchk (m_aesgcm_des_kchk)",
+      "function": "Key checks. It tests each key of the bundle against the weak, semi-weak and possibly weak keys, tests the Triple DES bundle for equal keys and counts the blocks processed with the bundle against the limit of 2^20 blocks. It examines one key per clock.",
+      "source": "Section 10.2, 18"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "MCTL",
+      "src": "E",
+      "src_side": "L",
+      "dst": "M",
+      "dst_side": "B"
+    },
+    {
+      "id": "RCTL",
+      "src": "E",
+      "src_side": "T",
+      "dst": "R",
+      "dst_side": "B"
+    },
+    {
+      "id": "RDON",
+      "src": "R",
+      "src_side": "B",
+      "dst": "E",
+      "dst_side": "T"
+    },
+    {
+      "id": "KCTL",
+      "src": "E",
+      "src_side": "R",
+      "dst": "K",
+      "dst_side": "L"
+    },
+    {
+      "id": "SKEY",
+      "src": "K",
+      "src_side": "L",
+      "dst": "R",
+      "dst_side": "R"
+    },
+    {
+      "id": "BLK",
+      "src": "M",
+      "src_side": "R",
+      "dst": "R",
+      "dst_side": "L"
+    },
+    {
+      "id": "RES",
+      "src": "R",
+      "src_side": "L",
+      "dst": "M",
+      "dst_side": "R"
+    },
+    {
+      "id": "CHK",
+      "src": "E",
+      "src_side": "R",
+      "dst": "Q",
+      "dst_side": "L"
+    },
+    {
+      "id": "FLAG",
+      "src": "Q",
+      "src_side": "L",
+      "dst": "E",
+      "dst_side": "R"
+    },
+    {
+      "id": "KEYS",
+      "src": "K",
+      "src_side": "B",
+      "dst": "Q",
+      "dst_side": "T"
+    }
+  ],
+  "externals": [
+    {
+      "id": "CFGI",
+      "block": "E",
+      "side": "B",
+      "dir": "in",
+      "pos": -80,
+      "text": [
+        "CFGI",
+        "i_cfg_*, o_cfg_ready"
+      ]
+    },
+    {
+      "id": "BATI",
+      "block": "M",
+      "side": "L",
+      "dir": "in",
+      "pos": -20,
+      "text": [
+        "BATI",
+        "i_batch_*, o_batch_ready"
+      ]
+    },
+    {
+      "id": "BATO",
+      "block": "M",
+      "side": "L",
+      "dir": "out",
+      "pos": 20,
+      "text": [
+        "BATO",
+        "o_batch_*, i_batch_ready"
+      ]
+    },
+    {
+      "id": "ERR",
+      "block": "E",
+      "side": "B",
+      "dir": "out",
+      "pos": 0,
+      "text": [
+        "ERR",
+        "o_err_*, i_err_ready"
+      ]
+    },
+    {
+      "id": "ZERO",
+      "block": "E",
+      "side": "B",
+      "dir": "in",
+      "pos": 80,
+      "text": [
+        "ZERO",
+        "i_zeroize_req, o_zeroize_done"
+      ]
+    },
+    {
+      "id": "STS",
+      "block": "Q",
+      "side": "R",
+      "dir": "out",
+      "pos": 0,
+      "text": [
+        "STS",
+        "o_sts_flags"
+      ]
+    }
+  ],
+  "nets": [],
+  "interfaces": [
+    {
+      "id": "CFGI",
+      "name": "Configuration handshake from the sequencer",
+      "category": "custom handshake",
+      "active": "sequencer -> u_des_eng",
+      "signals": "sequencer -> u_des_eng: i_cfg_valid, i_cfg_cipher, i_cfg_ko, i_cfg_mode, i_cfg_decipher, i_cfg_key, i_cfg_iv; u_des_eng -> sequencer: o_cfg_ready"
+    },
+    {
+      "id": "BATI",
+      "name": "Batch input entry",
+      "category": "custom handshake",
+      "active": "sequencer -> u_des_mode",
+      "signals": "sequencer -> u_des_mode: i_batch_valid, i_batch_data, i_batch_lane_valid, i_batch_last, i_batch_half_last; u_des_mode -> sequencer: o_batch_ready"
+    },
+    {
+      "id": "BATO",
+      "name": "Batch output entry",
+      "category": "custom handshake",
+      "active": "u_des_mode -> sequencer",
+      "signals": "u_des_mode -> sequencer: o_batch_valid, o_batch_data, o_batch_lane_valid, o_batch_last; sequencer -> u_des_mode: i_batch_ready"
+    },
+    {
+      "id": "ERR",
+      "name": "Error report",
+      "category": "custom handshake",
+      "active": "u_des_eng -> sequencer",
+      "signals": "u_des_eng -> sequencer: o_err_valid, o_err_code; sequencer -> u_des_eng: i_err_ready"
+    },
+    {
+      "id": "ZERO",
+      "name": "Zeroize request and completion",
+      "category": "custom handshake",
+      "active": "sequencer -> u_des_eng",
+      "signals": "sequencer -> u_des_eng: i_zeroize_req; u_des_eng -> sequencer: o_zeroize_done"
+    },
+    {
+      "id": "STS",
+      "name": "Key check flags for the status bundle",
+      "category": "custom",
+      "active": "u_des_kchk -> sequencer",
+      "signals": "u_des_kchk -> sequencer: o_sts_flags, o_sts_early_vld"
+    },
+    {
+      "id": "MCTL",
+      "name": "Mode control",
+      "category": "custom",
+      "active": "u_des_eng -> u_des_mode",
+      "signals": "u_des_eng -> u_des_mode: load, store, step and chain controls; u_des_mode -> u_des_eng: entry status and counter wrap indication"
+    },
+    {
+      "id": "RCTL",
+      "name": "Round control",
+      "category": "custom",
+      "active": "u_des_eng -> u_des_rnd",
+      "signals": "u_des_eng -> u_des_rnd: start, pass direction, round count; "
+    },
+    {
+      "id": "RDON",
+      "name": "Pass completion",
+      "category": "custom",
+      "active": "u_des_rnd -> u_des_eng",
+      "signals": "u_des_rnd -> u_des_eng: pass done"
+    },
+    {
+      "id": "KCTL",
+      "name": "Key schedule control",
+      "category": "custom",
+      "active": "u_des_eng -> u_des_ks",
+      "signals": "u_des_eng -> u_des_ks: key select, load, step, direction, precompute start; u_des_ks -> u_des_eng: precompute done"
+    },
+    {
+      "id": "SKEY",
+      "name": "Round key",
+      "category": "custom",
+      "active": "u_des_ks -> u_des_rnd",
+      "signals": "u_des_ks -> u_des_rnd: 48-bit round key"
+    },
+    {
+      "id": "BLK",
+      "name": "Block to process",
+      "category": "custom",
+      "active": "u_des_mode -> u_des_rnd",
+      "signals": "u_des_mode -> u_des_rnd: 64-bit block"
+    },
+    {
+      "id": "RES",
+      "name": "Processed block",
+      "category": "custom",
+      "active": "u_des_rnd -> u_des_mode",
+      "signals": "u_des_rnd -> u_des_mode: 64-bit block"
+    },
+    {
+      "id": "CHK",
+      "name": "Key check start",
+      "category": "custom",
+      "active": "u_des_eng -> u_des_kchk",
+      "signals": "u_des_eng -> u_des_kchk: check start, block count increment"
+    },
+    {
+      "id": "FLAG",
+      "name": "Key check result",
+      "category": "custom",
+      "active": "u_des_kchk -> u_des_eng",
+      "signals": "u_des_kchk -> u_des_eng: check done, flags"
+    },
+    {
+      "id": "KEYS",
+      "name": "Keys of the bundle",
+      "category": "custom",
+      "active": "u_des_ks -> u_des_kchk",
+      "signals": "u_des_ks -> u_des_kchk: 64-bit key, one key per clock"
+    }
+  ],
+  "legend_note": "The enclosing frame is the top module; blocks inside are its instances. The interfaces on the frame boundary connect to the sequencer of the core domain of the accelerator.",
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}

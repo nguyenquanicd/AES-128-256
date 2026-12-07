@@ -1,0 +1,47 @@
+{
+ "head": {
+  "text": "WF-107 Backpressure on the result entry (core clock)"
+ },
+ "signal": [
+  {
+   "name": "i_clk_core",
+   "wave": "p..........."
+  },
+  {
+   "name": "state des",
+   "wave": "=....===....",
+   "data": [
+    "EMIT",
+    "WAIT",
+    "LOAD",
+    "RND"
+   ]
+  },
+  {
+   "name": "o_batch_valid",
+   "wave": "111110000000"
+  },
+  {
+   "name": "i_batch_ready",
+   "wave": "000010000000"
+  },
+  {
+   "name": "input buffer full",
+   "wave": "111111100000"
+  },
+  {
+   "name": "o_batch_ready",
+   "wave": "000000011111"
+  },
+  {
+   "name": "output buffer full",
+   "wave": "111110000000"
+  }
+ ],
+ "foot": {
+  "text": "Entry A waits in the output buffer until the consumer takes it; entry B is already in the input buffer (accepted while A was processed) and starts the clock after the output buffer is free."
+ },
+ "config": {
+  "hscale": 1
+ }
+}

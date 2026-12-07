@@ -70,7 +70,8 @@ module tb_aesgcm_top;
     .PARA_GCM_CTX_NUM    (C_CTX_NUM),
     .PARA_KEY_SIDE_EN    (C_KEY_SIDE),
     .PARA_CLK_ASYNC      (C_ASYNC),
-    .PARA_FIFO_DEPTH     (C_DEPTH)
+    .PARA_FIFO_DEPTH     (C_DEPTH),
+    .PARA_FIFO_RDREG     (C_RDREG)
   ) u_dut (
     .i_clk_bus          (clk_bus),
     .i_rst_n_bus        (rst_n_bus),
@@ -135,6 +136,7 @@ module tb_aesgcm_top;
     .PARA_KEY_SIDE_EN    (C_KEY_SIDE),
     .PARA_CLK_ASYNC      (C_ASYNC),
     .PARA_FIFO_DEPTH     (C_DEPTH),
+    .PARA_FIFO_RDREG     (C_RDREG),
     .PARA_AXI_DATA_W     (C_DW),
     .PARA_AXI_ID_W       (C_IW),
     .PARA_AXI_ADDR_W     (C_AW)
@@ -218,6 +220,7 @@ module tb_aesgcm_top;
     .PARA_KEY_SIDE_EN    (C_KEY_SIDE),
     .PARA_CLK_ASYNC      (C_ASYNC),
     .PARA_FIFO_DEPTH     (C_DEPTH),
+    .PARA_FIFO_RDREG     (C_RDREG),
     .PARA_AXI_DATA_W     (C_DW),
     .PARA_AXI_ID_W       (C_IW),
     .PARA_AXI_ADDR_W     (C_AW)
@@ -406,7 +409,7 @@ module tb_aesgcm_top;
   `include "tb_aesgcm_wf.svh"
 
   // ------------------------------------------------------------------------------ dispatcher
-  localparam int NTESTS = 54;
+  localparam int NTESTS = 55;
   string test_list [0:NTESTS-1];
   initial begin
     test_list[0]  = "TC-01"; test_list[1]  = "TC-02"; test_list[2]  = "TC-03";
@@ -419,7 +422,8 @@ module tb_aesgcm_top;
     test_list[21] = "FT-018"; test_list[22] = "FT-026"; test_list[23] = "FT-028";
     test_list[24] = "FT-029"; test_list[25] = "FT-030"; test_list[26] = "FT-031";
     test_list[27] = "FT-033"; test_list[28] = "FT-036"; test_list[29] = "FT-037"; test_list[30] = "FT-038";
-    for (int i = 0; i < 23; i++) test_list[31 + i] = $sformatf("WF-%03d", i + 1);
+    test_list[31] = "FT-050";
+    for (int i = 0; i < 23; i++) test_list[32 + i] = $sformatf("WF-%03d", i + 1);
   end
 
   time test_t0 = 0;
@@ -472,6 +476,7 @@ module tb_aesgcm_top;
     else if (id == "FT-036") ft036();
     else if (id == "FT-037") ft037();
     else if (id == "FT-038") ft038();
+    else if (id == "FT-050") ft050();
     else if (id == "WF-001") wf001();
     else if (id == "WF-002") wf002();
     else if (id == "WF-003") wf003();

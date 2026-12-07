@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="238" viewBox="0 0 1086 238" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12" y="20" font-size="14" font-weight="bold">WF-109 Stored round keys: precompute for a new key, none for the same key (core clock)</text>
+<line x1="162" y1="30" x2="162" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="210" y1="30" x2="210" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="258" y1="30" x2="258" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="306" y1="30" x2="306" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="354" y1="30" x2="354" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="402" y1="30" x2="402" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="450" y1="30" x2="450" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="498" y1="30" x2="498" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="546" y1="30" x2="546" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="594" y1="30" x2="594" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="642" y1="30" x2="642" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="690" y1="30" x2="690" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="738" y1="30" x2="738" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="786" y1="30" x2="786" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="834" y1="30" x2="834" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="882" y1="30" x2="882" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="930" y1="30" x2="930" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="978" y1="30" x2="978" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="1026" y1="30" x2="1026" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="1074" y1="30" x2="1074" y2="210" stroke="#ccc" stroke-dasharray="2,3"/>
+<text x="154" y="49" font-size="12" text-anchor="end">i_clk_core</text>
+<polyline points="162.0,51.0 162.0,33.0 186.0,33.0 186.0,51.0 210.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,51.0 210.0,33.0 234.0,33.0 234.0,51.0 258.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="258.0,51.0 258.0,33.0 282.0,33.0 282.0,51.0 306.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,51.0 306.0,33.0 330.0,33.0 330.0,51.0 354.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="354.0" y="46.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="354.0,51.0 354.0,33.0 378.0,33.0 378.0,51.0 402.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,51.0 402.0,33.0 426.0,33.0 426.0,51.0 450.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,51.0 450.0,33.0 474.0,33.0 474.0,51.0 498.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,51.0 498.0,33.0 522.0,33.0 522.0,51.0 546.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,51.0 546.0,33.0 570.0,33.0 570.0,51.0 594.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="594.0,51.0 594.0,33.0 618.0,33.0 618.0,51.0 642.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="642.0" y="46.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="642.0,51.0 642.0,33.0 666.0,33.0 666.0,51.0 690.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="690.0,51.0 690.0,33.0 714.0,33.0 714.0,51.0 738.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="738.0,51.0 738.0,33.0 762.0,33.0 762.0,51.0 786.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="786.0,51.0 786.0,33.0 810.0,33.0 810.0,51.0 834.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="834.0,51.0 834.0,33.0 858.0,33.0 858.0,51.0 882.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="882.0,51.0 882.0,33.0 906.0,33.0 906.0,51.0 930.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="930.0,51.0 930.0,33.0 954.0,33.0 954.0,51.0 978.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="978.0,51.0 978.0,33.0 1002.0,33.0 1002.0,51.0 1026.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1026.0,51.0 1026.0,33.0 1050.0,33.0 1050.0,51.0 1074.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="154" y="79" font-size="12" text-anchor="end">i_cfg_valid</text>
+<polyline points="162.0,81.0 210.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,81.0 210.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,63.0 258.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="258.0,63.0 258.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="258.0,81.0 306.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,81.0 354.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="354.0" y="76.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="354.0,81.0 402.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,81.0 450.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,81.0 498.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,81.0 546.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,81.0 594.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="594.0,81.0 642.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="642.0" y="76.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="642.0,81.0 690.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="690.0,81.0 738.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="738.0,81.0 786.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="786.0,81.0 834.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="834.0,81.0 882.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="882.0,81.0 882.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="882.0,63.0 930.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="930.0,63.0 930.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="930.0,81.0 978.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="978.0,81.0 1026.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1026.0,81.0 1074.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="154" y="109" font-size="12" text-anchor="end">key changed</text>
+<polyline points="162.0,111.0 210.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,111.0 210.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,93.0 258.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="258.0,93.0 258.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="258.0,111.0 306.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,111.0 354.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="354.0" y="106.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="354.0,111.0 402.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,111.0 450.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,111.0 498.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,111.0 546.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,111.0 594.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="594.0,111.0 642.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="642.0" y="106.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="642.0,111.0 690.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="690.0,111.0 738.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="738.0,111.0 786.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="786.0,111.0 834.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="834.0,111.0 882.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="882.0,111.0 930.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="930.0,111.0 978.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="978.0,111.0 1026.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1026.0,111.0 1074.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="154" y="139" font-size="12" text-anchor="end">state des</text>
+<polygon points="166.0,123.0 254.0,123.0 258.0,132.0 254.0,141.0 166.0,141.0 162.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="210.0" y="136.0" text-anchor="middle" font-size="11">IDLE</text>
+<text x="354.0" y="136.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polygon points="262.0,123.0 446.0,123.0 450.0,132.0 446.0,141.0 262.0,141.0 258.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="354.0" y="136.0" text-anchor="middle" font-size="11">KS</text>
+<polygon points="454.0,123.0 542.0,123.0 546.0,132.0 542.0,141.0 454.0,141.0 450.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="498.0" y="136.0" text-anchor="middle" font-size="11">WAIT</text>
+<polygon points="550.0,123.0 590.0,123.0 594.0,132.0 590.0,141.0 550.0,141.0 546.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="570.0" y="136.0" text-anchor="middle" font-size="11">LOAD</text>
+<text x="642.0" y="136.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polygon points="598.0,123.0 734.0,123.0 738.0,132.0 734.0,141.0 598.0,141.0 594.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="666.0" y="136.0" text-anchor="middle" font-size="11">RND</text>
+<polygon points="742.0,123.0 782.0,123.0 786.0,132.0 782.0,141.0 742.0,141.0 738.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="762.0" y="136.0" text-anchor="middle" font-size="11">FIN</text>
+<polygon points="790.0,123.0 830.0,123.0 834.0,132.0 830.0,141.0 790.0,141.0 786.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="810.0" y="136.0" text-anchor="middle" font-size="11">EMIT</text>
+<polygon points="838.0,123.0 926.0,123.0 930.0,132.0 926.0,141.0 838.0,141.0 834.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="882.0" y="136.0" text-anchor="middle" font-size="11">IDLE</text>
+<polygon points="934.0,123.0 1022.0,123.0 1026.0,132.0 1022.0,141.0 934.0,141.0 930.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="978.0" y="136.0" text-anchor="middle" font-size="11">WAIT</text>
+<polygon points="1030.0,123.0 1070.0,123.0 1074.0,132.0 1070.0,141.0 1030.0,141.0 1026.0,132.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="1050.0" y="136.0" text-anchor="middle" font-size="11">LOAD</text>
+<text x="154" y="169" font-size="12" text-anchor="end">round key counter</text>
+<rect x="162.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="#000"/>
+<rect x="210.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<text x="354.0" y="166.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polygon points="262.0,153.0 446.0,153.0 450.0,162.0 446.0,171.0 262.0,171.0 258.0,162.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="354.0" y="166.0" text-anchor="middle" font-size="11">0 to 15</text>
+<rect x="450.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="#000"/>
+<rect x="498.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="546.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="594.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<text x="642.0" y="166.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<rect x="642.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="690.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="738.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="786.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="834.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="882.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="930.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="978.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<rect x="1026.0" y="153.0" width="48.0" height="18.0" fill="#ddd" stroke="none"/>
+<text x="154" y="199" font-size="12" text-anchor="end">stored keys valid</text>
+<polyline points="162.0,201.0 210.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="210.0,201.0 258.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="258.0,201.0 306.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,201.0 354.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="354.0" y="196.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="354.0,201.0 402.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="402.0,201.0 450.0,201.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,201.0 450.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,183.0 498.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="498.0,183.0 546.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="546.0,183.0 594.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="594.0,183.0 642.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="642.0" y="196.0" text-anchor="middle" font-size="14" fill="#555">//</text>
+<polyline points="642.0,183.0 690.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="690.0,183.0 738.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="738.0,183.0 786.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="786.0,183.0 834.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="834.0,183.0 882.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="882.0,183.0 930.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="930.0,183.0 978.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="978.0,183.0 1026.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1026.0,183.0 1074.0,183.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="12" y="230" font-size="11" fill="#444">Single DES, one key: 16 clocks of precompute after a changed key. The second message uses the same key, so the engine goes from IDLE to WAIT at once (DEC-067).</text>
+</svg>

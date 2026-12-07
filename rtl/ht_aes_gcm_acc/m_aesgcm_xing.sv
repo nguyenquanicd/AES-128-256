@@ -25,6 +25,10 @@ module m_aesgcm_xing #(
   // Parameter values: 8, 16, 32, 64, 128 or 256; default is 16.
   // Parameter unit: entry
   parameter logic [31:0] PARA_FIFO_DEPTH = 16,
+  // Parameter Description: read-side output stage of the data FIFOs (DEC-053); 1 = two-entry stage.
+  // Parameter values: 0 or 1; default is 1.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_FIFO_RDREG = 1,
   localparam logic [31:0] LPARA_BLK_W = 128,
   localparam logic [31:0] LPARA_CFG_W = 611,
   localparam logic [31:0] LPARA_CMD_W = 6,
@@ -225,7 +229,8 @@ module m_aesgcm_xing #(
   m_aesgcm_fifo_in #(
     .PARA_LANE_NUM   (PARA_AES_LANE_NUM),
     .PARA_FIFO_DEPTH (PARA_FIFO_DEPTH),
-    .PARA_CLK_ASYNC  (PARA_CLK_ASYNC)
+    .PARA_CLK_ASYNC  (PARA_CLK_ASYNC),
+    .PARA_FIFO_RDREG (PARA_FIFO_RDREG)
   ) u_fifo_in (
     .i_clk_bus    (i_clk_bus),
     .i_rst_n_bus  (i_rst_n_bus),
@@ -257,7 +262,8 @@ module m_aesgcm_xing #(
   m_aesgcm_fifo_out #(
     .PARA_LANE_NUM   (PARA_AES_LANE_NUM),
     .PARA_FIFO_DEPTH (PARA_FIFO_DEPTH),
-    .PARA_CLK_ASYNC  (PARA_CLK_ASYNC)
+    .PARA_CLK_ASYNC  (PARA_CLK_ASYNC),
+    .PARA_FIFO_RDREG (PARA_FIFO_RDREG)
   ) u_fifo_out (
     .i_clk_core    (i_clk_core),
     .i_rst_n_core  (i_rst_n_core),
