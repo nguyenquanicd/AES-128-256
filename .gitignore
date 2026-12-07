@@ -40,3 +40,6 @@ __pycache__/
 !verification/ht_aes128_256/logs/*.log
 !verification/ht_aes128_256/reports/*.log
 !verification/ht_aes128_256/waveforms_sim/*.vcd
+
+# Downloaded third-party sources of the DES research (licences not stated); see vlsit_source_manifest.csv
+doc/des_tdes_research/vlsit_sources/
